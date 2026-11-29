@@ -44,9 +44,18 @@ This workflow uses the [microsoft/PR-Metrics](https://github.com/microsoft/PR-Me
 
 You can find the workflow at [SSWConsulting/SSW.GitHub.Template/.github/workflows/pr-metrics.yml](https://github.com/SSWConsulting/SSW.GitHub.Template/blob/main/.github/workflows/pr-metrics.yml)
 
-**Tip:** This action is customizable to cater for repositories where different file extensions are considered "code" and how to size the PR. For example, the SSW.Rules repository considers Markdown to be code and has custom sizing configured to help us review PRs - see [SSWConsulting/SSW.Rules.Content/.github/workflows/pr-metrics.yml](https://github.com/SSWConsulting/SSW.Rules.Content/blob/main/.github/workflows/pr-metrics.yml)
+**Tip:** This action is customizable to cater for repositories where different file extensions are considered "code" and how to size the PR.
 
 ## Manage stale PRs
+
+<boxEmbed
+  style="info"
+  body={<>
+    At SSW, [SSW Dory](https://www.sswdory.com) emails people about their open PRs. Use this workflow for repos that don't have Dory.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
 
 Pull requests that sit open for days turn into [merge debt](/merge-debt): they drift from the main branch, pick up conflicts, and get harder to review. A scheduled reminder nudges the author to finish the pull request or close it.
 
@@ -91,7 +100,7 @@ jobs:
 
             This PR has been here a while.
 
-            [Did you know you should avoid merge debt?](https://www.ssw.com.au/rules/merge-debt/)
+            [Did you know you should avoid merge debt?](https://www.ssw.com.au/rules/merge-debt)
 
             Please review and merge or close.
 
