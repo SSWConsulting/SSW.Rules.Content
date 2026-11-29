@@ -113,6 +113,10 @@ For a new or recategorized rule:
 
 The category-sync validator can update the reciprocal category indexes.
 
+## Pull requests
+
+Fill out [the pull request template](.github/pull_request_template.md) completely for every pull request, so reviewers get the context and detail they need. Replace each `INSTRUCTIONS` comment with your answer, and fill in every section, including Merge Danger.
+
 ## Validation
 
 Validate only the files relevant to the change. Install script-local dependencies when their `node_modules` directory is absent.
