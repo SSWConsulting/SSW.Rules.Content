@@ -1,0 +1,199 @@
+---
+type: rule
+title: Do you increase the chances of success by giving reasons to requests?
+uri: give-reasons-for-requests
+categories:
+  - category: categories/communication/rules-to-better-communication.mdx
+authors:
+  - title: Tiago Araujo
+    url: https://www.ssw.com.au/people/tiago-araujo
+related:
+  - rule: public/uploads/rules/add-context-reasoning-to-emails/rule.mdx
+  - rule: public/uploads/rules/provide-the-reason-behind-rules/rule.mdx
+  - rule: public/uploads/rules/explain-deleted-or-modified-appointments/rule.mdx
+  - rule: public/uploads/rules/meaningful-pbi-titles/rule.mdx
+  - rule: public/uploads/rules/easy-questions/rule.mdx
+  - rule: public/uploads/rules/asking-questions/rule.mdx
+guid: 2025f5fc-51fa-4506-b0ab-c31c2de0859e
+seoDescription: Add a reason to your requests, even small ones. "Because" helps people understand urgency and priorities, and makes them more likely to say yes.
+created: 2026-11-30T20:26:25.000Z
+---
+
+When you ask someone for something, it's tempting to keep it short: "Can you review this PR?" But without a reason, the other person has to guess why it matters, how urgent it is, and where it fits in their day.
+
+Adding a reason, even a short one, makes your request easier to understand and more likely to get a "yes".
+
+<endIntro />
+
+## The photocopier experiment
+
+<youtubeEmbed url="https://www.youtube.com/watch?v=eTbYpQ1yWKY" description="Video: The Power of Because! Ellen Langer's photocopier experiment (2 min)" />
+
+In 1978, psychologist Ellen Langer and her colleagues ran a simple experiment. A researcher asked people waiting at a photocopier if they could go ahead of them to copy 5 pages. They tried 3 versions of the request:
+
+* **No reason** - "Excuse me, I have 5 pages. May I use the Xerox machine?" - 60% said yes
+* **Redundant reason** - "...May I use the Xerox machine, because I have to make copies?" - 93% said yes
+* **Genuine reason** - "...May I use the Xerox machine, because I'm in a rush?" - 94% said yes
+
+<imageEmbed
+  alt="Bar chart of the 1978 photocopier experiment: 60% said yes with no reason, 93% with a redundant reason, and 94% with a genuine reason"
+  size="large"
+  showBorder={true}
+  figurePrefix="none"
+  figure="Just adding a reason made people far more likely to say yes to a small request"
+  src="/uploads/rules/give-reasons-for-requests/reasons-for-requests-experiment.png"
+/>
+
+For a small request, almost any reason helped, even one that added no new information. But when the researchers asked to copy 20 pages, the redundant reason stopped working. Only a genuine reason made a difference.
+
+The lesson: **small requests often only need a short reason. Bigger requests need a real, meaningful one.**
+
+<boxEmbed
+  body={<>
+    **Note:** These numbers come from one experiment in 1978. They show how much a reason can help, not what will happen every time you ask a colleague for something.
+  </>}
+  figurePrefix="none"
+  figure=""
+  style="info"
+/>
+
+## Why it matters in software development
+
+In a software team, people are juggling PRs, PBIs, meetings, and support requests. A reason helps them:
+
+* **Understand urgency** - Is it needed today, or can it wait until tomorrow?
+* **Set priorities** - How does it compare to what they're already working on?
+* **See dependencies** - Who else is blocked or waiting?
+* **See the business value** - Why does this matter to the client or the product?
+
+It also cuts down the back-and-forth. If you don't give a reason, the first reply is often "Why?" or "How urgent is this?". That's an extra round trip, a delay, and sometimes frustration on both sides.
+
+## Examples
+
+### Pull requests
+
+<boxEmbed
+  body={<>
+    "Can you review this PR today?"
+  </>}
+  figurePrefix="bad"
+  figure="The reviewer can't tell if today really matters"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    "Can you review this PR today, because we need to deploy before tomorrow's client demo?"
+  </>}
+  figurePrefix="good"
+  figure="The reviewer knows why it's urgent and can plan around it"
+  style="greybox"
+/>
+
+### Meetings
+
+<boxEmbed
+  body={<>
+    "Can we move our meeting to tomorrow?"
+  </>}
+  figurePrefix="bad"
+  figure="No reason, so it can feel like the meeting isn't important to you"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    "Can we move our meeting to tomorrow, because I need to resolve a production issue today?"
+  </>}
+  figurePrefix="good"
+  figure="A clear reason makes it easy to say yes"
+  style="greybox"
+/>
+
+### Design approvals
+
+<boxEmbed
+  body={<>
+    "Can you approve this design today?"
+  </>}
+  figurePrefix="bad"
+  figure="The approver doesn't know anyone is waiting"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    "Can you approve this design today, because the developers are waiting to start implementation?"
+  </>}
+  figurePrefix="good"
+  figure="The approver can see the cost of delaying"
+  style="greybox"
+/>
+
+### Task prioritization
+
+<boxEmbed
+  body={<>
+    "Can you prioritize this PBI?"
+  </>}
+  figurePrefix="bad"
+  figure="The Product Owner has nothing to weigh it against"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    "Can you prioritize this PBI, because it's blocking two other developers?"
+  </>}
+  figurePrefix="good"
+  figure="The Product Owner can see the impact and decide quickly"
+  style="greybox"
+/>
+
+### Technical decisions
+
+<boxEmbed
+  body={<>
+    "Please use this component instead."
+  </>}
+  figurePrefix="bad"
+  figure="Sounds like a personal preference"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    "Please use this component instead, because it's already part of our [design system](/design-system) and supports [accessibility](/rules-to-better-accessibility)."
+  </>}
+  figurePrefix="good"
+  figure="The developer understands the benefit and is more likely to follow it next time"
+  style="greybox"
+/>
+
+## Make it a habit: Request + Because + Reason
+
+Before you send a request, check it follows this simple formula:
+
+**Request** + **because** + **reason**
+
+* **Small requests often only need a short reason** - One sentence is usually enough
+* **Larger requests need more context** - Explain the impact, the deadline, or what happens if it doesn't get done
+* **A reason helps people make informed decisions** - They can prioritize your request against their other work
+* **Give the reason upfront** - It saves a "Why?" reply and an extra loop
+* **Don't assume it's obvious** - Even if the reason seems obvious to you, it may not be obvious to the other person
+
+This is about clear communication and better collaboration, not about manipulating people. Don't invent reasons to get your way. Give the real one.
+
+<boxEmbed
+  body={<>
+    **Don't just tell people what you need. Tell them why you need it.**
+  </>}
+  figurePrefix="none"
+  figure=""
+  style="tips"
+/>
+
+## References
+
+* Inspiration: [Mark Bunting on TikTok](https://www.tiktok.com/@mark_bunting_open_comms/video/7698070784115346696)
+* Original research: Ellen Langer, Arthur Blank, and Benzion Chanowitz (1978), [The Mindlessness of Ostensibly Thoughtful Action](https://doi.org/10.1037/0022-3514.36.6.635)
