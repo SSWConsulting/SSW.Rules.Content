@@ -1,0 +1,92 @@
+---
+type: rule
+title: Do you use AI for taking notes on your meetings?
+uri: ai-meeting-note-takers
+categories:
+  - category: categories/communication/rules-to-better-meetings.mdx
+authors:
+  - title: Josh Berman
+    url: 'https://www.ssw.com.au/people/josh-berman'
+related:
+  - rule: public/uploads/rules/transcribe-calls-for-ai-context/rule.mdx
+  - rule: public/uploads/rules/consent-to-record/rule.mdx
+  - rule: public/uploads/rules/store-sensitive-information-securely/rule.mdx
+guid: c2eb5477-b9ef-469f-a7cd-c1610c4eb838
+seoDescription: Run your own AI note-taker on every call, even when the meeting is recorded. Compares Yogurt, Granola, Wispr Flow, Plaud and Microsoft Teams with Copilot, and shows where to keep transcripts.
+created: 2026-12-01T23:27:48.000Z
+createdBy: 'Josh Berman [SSW]'
+createdByEmail: 137844305+joshbermanssw@users.noreply.github.com
+---
+
+Your client runs the Teams call, and it is recorded. A week later you ask for the transcript, and there isn't one. Or there is one, but only the client's organizer can download it. The decision you needed is in a call nobody on your side can search.
+
+Run your own AI note-taker on every call. You get the full transcript as text, ready for your AI agent, whoever organized the meeting.
+
+<endIntro />
+
+## Why run your own note-taker when the meeting is recorded?
+
+A Teams recording does not mean you can get the transcript:
+
+* **Transcription is the organizer's setting** - [The organizer must have transcription turned on](https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions). On a call organized in another tenant, there may be no transcript at all
+* **Only organizers can download it** - By default, [only the meeting organizer and co-organizers can download the transcript](https://support.microsoft.com/en-us/teams/meetings/start-stop-and-download-live-transcripts-in-microsoft-teams-meetings). On a call the client organized, that is the client. People from another organization can see the live transcript, but can't view or download it afterwards
+* **It comes as `.docx` or `.vtt`** - Both need converting before an agent can read them easily
+* **You have to wait** - You can't hand it to your agent while the call is still running
+
+## Which note-taker should you use?
+
+The approach matters more than the tool. Pick one that hands you the full transcript as text, on the free tier, without sending a bot into the client's meeting.
+
+Free tiers as of November 2026. They change often, so check the linked page before you commit.
+
+* **[Yogurt](https://yogurt.so) (Recommended)** - Unlimited and open source, with no account. Laptop audio, no bot, and it runs fully on your machine. Copy the transcript, save it as Markdown, or use the local MCP server. It never trains on your calls
+* **[Granola](https://www.granola.ai/pricing)** - No meeting cap stated, with 30 days of history. Laptop audio, no bot, on Mac and Windows. Copy from the app or get a [CSV export](https://docs.granola.ai/help-center/sharing/exporting-notes). [Transcripts over MCP need a paid plan](https://docs.granola.ai/help-center/sharing/integrations/mcp). [It trains on your anonymized data unless you opt out](https://docs.granola.ai/help-center/consent-security-privacy/security-privacy-data-faqs)
+* **[Wispr Flow](https://wisprflow.ai/pricing)** - Notetaker is included, with a weekly meeting limit that is not published. Laptop audio, no bot. Copy the transcript as Markdown, and MCP access is included on free. [It may train on your data unless you switch it off](https://wisprflow.ai/data-controls), and the Notetaker is still labelled beta
+* **[Plaud](https://www.plaud.ai/pages/plaud-ai-plan-pricing)** - 300 minutes a month, built around the Plaud hardware recorder. [Exports `.txt`, `.srt`, `.docx` and `.pdf`](https://support.plaud.ai/hc/en-us/articles/51023259082393-Export-recordings-transcripts-and-summaries). Best for in-person conversations, not a company-wide default
+* **[Microsoft Teams (+ Copilot)](https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions)** - Built in with no bot, but transcription is a policy, not a free tier. Only organizers and co-organizers can download it, and it may not exist on calls another organization runs. The AI recap needs a [Teams Premium or Copilot license](https://learn.microsoft.com/en-us/microsoftteams/intelligent-recap-calls-meetings)
+
+### Why do we recommend Yogurt?
+
+[Yogurt](https://yogurt.so) has the best free tier for this job:
+
+* **No limits** - No minute caps, no history window, no paid tier to be pushed towards
+* **The full transcript, 3 ways** - Copy it, save it as Markdown, or let your agent read it through the local MCP server
+* **Nothing leaves your laptop** - Transcription and summaries run on local models, so client conversations are never sent to a vendor or used for training
+* **No bot** - Nothing joins the client's meeting
+
+<boxEmbed
+  style="warning"
+  body={<>
+    Yogurt needs 8 GB RAM. It runs on Apple silicon Macs, Windows 10 or later and Ubuntu 22.04 or later, so no Intel Macs and no mobile app. It is a young open-source project with no vendor behind it and no security certification. Its MCP server is off by default, and while it is on, any app running under your account can read your transcripts. Turn it on only when you need it.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+If your laptop can't run Yogurt, use Granola and opt out of model training. For in-person conversations, use a Plaud recorder.
+
+## Where should you keep transcripts?
+
+Calls contain things that should not spread: pricing, people's names, opinions about a vendor, sometimes a password read out loud. Keep transcripts on your machine, in a local folder per client, outside any repository:
+
+```text
+~/notes/
+  northwind/
+    2026-11-19-spec-review-kickoff.md
+    2026-11-21-integration-walkthrough.md
+  contoso/
+    2026-11-20-sprint-review.md
+```
+
+* **One file per call** - Name it with the date and the topic
+* **Don't commit raw transcripts** - Anything in a repository is shared with everyone who can clone it. If a transcript belongs with the code, like a [Sprint Review](/keep-the-why-from-ai-assisted-development), review it and remove anything confidential first
+* **Follow the client's rules** - If the client restricts where their data can go, that covers transcripts too. See [Do you store sensitive information securely?](/store-sensitive-information-securely)
+
+***
+
+### Learn more
+
+* [Do you transcribe your calls and give the transcripts to your AI agent?](/transcribe-calls-for-ai-context) - What to do with the transcript once you have it
+* [Do you ask for consent to record a Teams meeting?](/consent-to-record) - Always tell people before you transcribe
+* [Do you store sensitive information securely?](/store-sensitive-information-securely)
+* [Teams meeting transcription and captions](https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions) - Microsoft docs
