@@ -78,7 +78,25 @@ Tell everyone on the call that you are transcribing it and why, and wait for a y
 
 ## Which note-taker should you use?
 
-Run your own note-taker even when the meeting is recorded, because a Teams transcript often isn't yours to download. See [Do you use AI for taking notes on your meetings?](/ai-meeting-note-takers) for how the tools compare, why we recommend Yogurt, and where to keep transcripts (a local folder per client, like `~/notes/<client>/`, outside any repository).
+Run your own note-taker even when the meeting is recorded, because a Teams transcript often isn't yours to download. See [Do you use AI for taking notes on your meetings?](/ai-meeting-note-takers) for how the tools compare and why we recommend Yogurt.
+
+## Keep transcripts on your machine
+
+Calls contain things that should not spread: pricing, people's names, opinions about a vendor, sometimes a password read out loud. Keep transcripts in a local folder per client, outside any repository:
+
+```text
+~/notes/
+  northwind/
+    2026-11-19-spec-review-kickoff.md
+    2026-11-21-integration-walkthrough.md
+  contoso/
+    2026-11-20-sprint-review.md
+```
+
+* **One file per call** - Name it with the date and the topic
+* **Don't commit raw transcripts** - Anything in a repository is shared with everyone who can clone it. If a transcript belongs with the code, like a [Sprint Review](/keep-the-why-from-ai-assisted-development), review it and remove anything confidential first
+* **Follow the client's rules** - If the client restricts where their data can go, that covers transcripts too. See [Do you store sensitive information securely?](/store-sensitive-information-securely)
+
 
 ## Point your AI agent at the folder
 
