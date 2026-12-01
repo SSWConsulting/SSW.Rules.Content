@@ -7,6 +7,14 @@ categories:
 authors:
   - title: Josh Berman
     url: 'https://www.ssw.com.au/people/josh-berman'
+  - title: Anton Polkanov
+    url: https://www.ssw.com.au/people/anton-polkanov
+  - title: Penny Walker
+    url: https://www.ssw.com.au/people/penny-walker
+  - title: Hajir Lesani
+    url: https://www.ssw.com.au/people/hajir-lesani
+  - title: Tiago Araujo
+    url: https://www.ssw.com.au/people/tiago-araujo
 related:
   - rule: public/uploads/rules/transcribe-calls-for-ai-context/rule.mdx
   - rule: public/uploads/rules/consent-to-record/rule.mdx
@@ -35,13 +43,13 @@ A Teams recording does not mean you can get the transcript:
 
 ## Which note-taker should you use?
 
-The approach matters more than the tool. Pick one that hands you the full transcript as text, on the free tier, without sending a bot into the client's meeting.
+The approach matters more than the tool. Pick one that hands you the full transcript as text, on the free tier, without sending a bot into the client's meeting. A visible bot joining the call is the quickest way to make a client uncomfortable.
 
 Free tiers as of November 2026. They change often, so check the linked page before you commit.
 
 * **[Yogurt](https://yogurt.so) (Recommended)** - Unlimited and open source, with no account. Laptop audio, no bot, and it runs fully on your machine. Copy the transcript, save it as Markdown, or use the local MCP server. It never trains on your calls
 * **[Granola](https://www.granola.ai/pricing)** - No meeting cap stated, with 30 days of history. Laptop audio, no bot, on Mac and Windows. Copy from the app or get a [CSV export](https://docs.granola.ai/help-center/sharing/exporting-notes). [Transcripts over MCP need a paid plan](https://docs.granola.ai/help-center/sharing/integrations/mcp). [It trains on your anonymized data unless you opt out](https://docs.granola.ai/help-center/consent-security-privacy/security-privacy-data-faqs)
-* **[Wispr Flow](https://wisprflow.ai/pricing)** - Notetaker is included, with a weekly meeting limit that is not published. Laptop audio, no bot. Copy the transcript as Markdown, and MCP access is included on free. [It may train on your data unless you switch it off](https://wisprflow.ai/data-controls), and the Notetaker is still labelled beta
+* **[Wispr Flow](https://wisprflow.ai/pricing)** - Notetaker is included, with a weekly meeting limit that is not published. Laptop audio, no bot, but [transcription runs in the cloud](https://wisprflow.ai/data-controls). Copy the transcript as Markdown, and MCP access is included on free. [It may train on your data unless you switch it off](https://wisprflow.ai/data-controls), and the Notetaker is still labelled beta
 * **[Plaud](https://www.plaud.ai/pages/plaud-ai-plan-pricing)** - 300 minutes a month, built around the Plaud hardware recorder. [Exports `.txt`, `.srt`, `.docx` and `.pdf`](https://support.plaud.ai/hc/en-us/articles/51023259082393-Export-recordings-transcripts-and-summaries). Best for in-person conversations, not a company-wide default
 * **[Microsoft Teams (+ Copilot)](https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions)** - Built in with no bot, but transcription is a policy, not a free tier. Only organizers and co-organizers can download it, and it may not exist on calls another organization runs. The AI recap needs a [Teams Premium or Copilot license](https://learn.microsoft.com/en-us/microsoftteams/intelligent-recap-calls-meetings)
 
@@ -57,13 +65,13 @@ Free tiers as of November 2026. They change often, so check the linked page befo
 <boxEmbed
   style="warning"
   body={<>
-    Yogurt needs 8 GB RAM. It runs on Apple silicon Macs, Windows 10 or later and Ubuntu 22.04 or later, so no Intel Macs and no mobile app. It is a young open-source project with no vendor behind it and no security certification. Its MCP server is off by default, and while it is on, any app running under your account can read your transcripts. Turn it on only when you need it.
+    Yogurt needs 8 GB RAM. It runs on Apple silicon Macs, Windows 10 or later and Ubuntu 22.04 or later, so no Intel Macs and no mobile app. Accuracy depends on your laptop and is weaker outside English. It is a young open-source project with no vendor behind it and no security certification. Its MCP server is off by default, and while it is on, any app running under your account can read your transcripts. Turn it on only when you need it.
   </>}
   figurePrefix="none"
   figure=""
 />
 
-If your laptop can't run Yogurt, use Granola and opt out of model training. For in-person conversations, use a Plaud recorder.
+If your laptop can't run Yogurt, use Granola and opt out of model training. For in-person conversations, use a Plaud recorder or the note-taker on your laptop.
 
 ## Where should you keep transcripts?
 
