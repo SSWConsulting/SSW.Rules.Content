@@ -1,19 +1,19 @@
 ---
 type: rule
-title: Do you transcribe your calls and give the transcripts to your AI agent?
+title: Do you transcribe your calls for AI?
 uri: transcribe-calls-for-ai-context
 categories:
   - category: categories/communication/rules-to-better-meetings.mdx
   - category: categories/artificial-intelligence/rules-to-better-agentic-engineering.mdx
 authors:
   - title: Anton Polkanov
-    url: https://www.ssw.com.au/people/anton-polkanov
+    url: 'https://www.ssw.com.au/people/anton-polkanov'
   - title: Penny Walker
-    url: https://www.ssw.com.au/people/penny-walker
+    url: 'https://www.ssw.com.au/people/penny-walker'
   - title: Hajir Lesani
-    url: https://www.ssw.com.au/people/hajir-lesani
+    url: 'https://www.ssw.com.au/people/hajir-lesani'
   - title: Tiago Araujo
-    url: https://www.ssw.com.au/people/tiago-araujo
+    url: 'https://www.ssw.com.au/people/tiago-araujo'
 related:
   - rule: public/uploads/rules/ai-meeting-note-takers/rule.mdx
   - rule: public/uploads/rules/consent-to-record/rule.mdx
@@ -22,8 +22,11 @@ related:
   - rule: public/uploads/rules/keep-the-why-from-ai-assisted-development/rule.mdx
   - rule: public/uploads/rules/store-sensitive-information-securely/rule.mdx
 guid: af723550-eaa2-44fd-a41e-fea63caafc6a
-seoDescription: Run an AI note-taker on every call, keep the full transcript on your machine and point your AI agent at it.
+seoDescription: 'Run an AI note-taker on every call, keep the full transcript on your machine and point your AI agent at it.'
 created: 2026-11-24T22:46:51.000Z
+createdBy: Gordon Beeming
+lastUpdated: 2026-12-03T05:21:23.219Z
+lastUpdatedBy: Gordon Beeming
 archivedreason: null
 ---
 
@@ -53,7 +56,7 @@ A summary is someone else's guess at what mattered. The detail you need 3 weeks 
     **Summary:** The client described their current architecture and integration points. Action: the team to review.
   </>}
   figurePrefix="bad"
-  figure="Bad example - A summary loses the detail, so nobody can answer 'which system sends the orders?' later"
+  figure="A summary loses the detail, so nobody can answer 'which system sends the orders?' later"
 />
 
 <boxEmbed
@@ -62,7 +65,7 @@ A summary is someone else's guess at what mattered. The detail you need 3 weeks 
     The client is still explaining their system on the call. A developer gives the transcript so far to their AI agent and asks for an architecture diagram, then shares it with the team in the back channel. Everyone is on the same page before the call ends.
   </>}
   figurePrefix="good"
-  figure="Good example - The full transcript gives the agent enough to draw the client's system while the call is still running"
+  figure="The full transcript gives the agent enough to draw the client's system while the call is still running"
 />
 
 The summary still has a job. Send it to the attendees after the call so everyone has the same [agreed actions](/end-conversations-with-an-action). Keep the transcript for yourself and your agent.
@@ -78,7 +81,7 @@ Tell everyone on the call that you are transcribing it and why, and wait for a y
 
 ## Which note-taker should you use?
 
-Run your own note-taker even when the meeting is recorded, because a Teams transcript often isn't yours to download. See [Do you use AI for taking notes on your meetings?](/ai-meeting-note-takers) for how the tools compare and why we recommend Yogurt.
+See [Do you use AI note-takers in your meetings?](/ai-meeting-note-takers) for how the tools compare and why we recommend Yogurt.
 
 ## Keep transcripts on your machine
 
@@ -97,10 +100,11 @@ Calls contain things that should not spread: pricing, people's names, opinions a
 * **Don't commit raw transcripts** - Anything in a repository is shared with everyone who can clone it. If a transcript belongs with the code, like a [Sprint Review](/keep-the-why-from-ai-assisted-development), review it and remove anything confidential first
 * **Follow the client's rules** - If the client restricts where their data can go, that covers transcripts too. See [Do you store sensitive information securely?](/store-sensitive-information-securely)
 
-
 ## Point your AI agent at the folder
 
-Transcripts only help if your agent reads them. Tell it where they are in your [personal instructions file](/claude-local-md), not the shared [AGENTS.md](/write-agents-md), because the folder exists only on your machine:
+Transcripts only help if your agent reads them. They can also include passwords or other sensitive information spoken on the call. Pointing your agent at the folder means that text may be sent to the model, so review the files and redact secrets first.
+
+Tell it where they are in your [personal instructions file](/claude-local-md), not the shared [AGENTS.md](/write-agents-md), because the folder exists only on your machine:
 
 ```markdown
 ## Client context
@@ -112,9 +116,9 @@ Transcripts only help if your agent reads them. Tell it where they are in your [
   style="greybox"
   body={<>
     **Prompt:** Draft the integration options for the order sync.
-
+    
     The agent searches the transcripts, finds that the client ruled out nightly batch jobs in the kickoff call, and proposes only event-based options.
   </>}
   figurePrefix="good"
-  figure="Good example - The agent already knows what the client said, so nobody has to repeat it"
+  figure="The agent already knows what the client said, so nobody has to repeat it"
 />
