@@ -1,0 +1,123 @@
+---
+type: rule
+title: Do you clean up your container registry without breaking running apps?
+seoDescription: Purging old images from Azure Container Registry can take a running Container App down days later. Learn how to clean up safely by keeping deployed and rollback images.
+guid: 9eef3035-8656-47f4-8ee4-4869419c0158
+uri: clean-up-container-registry-safely
+created: 2026-12-03T00:00:00.000Z
+authors:
+  - title: Anton Polkanov
+    url: https://www.ssw.com.au/people/anton-polkanov
+  - title: Gordon Beeming
+    url: https://www.ssw.com.au/people/gordon-beeming
+related:
+  - rule: public/uploads/rules/what-is-a-container/rule.mdx
+  - rule: public/uploads/rules/manage-costs-azure/rule.mdx
+  - rule: public/uploads/rules/do-you-set-retention-policy/rule.mdx
+categories:
+  - category: categories/infrastructure-and-networking/rules-to-better-azure.mdx
+archivedreason: null
+isArchived: false
+---
+
+Every deployment pushes a new image to your container registry, so the registry keeps growing and you keep paying for the storage. The obvious fix is to purge old images, but if the purge deletes an image that a running app still uses, nothing breaks straight away. The app keeps working until a replica starts on a new machine, and then it goes down, even though nobody deployed anything.
+
+<endIntro />
+
+## Why the app breaks days after the purge
+
+A running container already has its image on the machine it runs on, so deleting the image from the registry doesn't stop it. The problem starts when the platform starts a new copy of the container. Azure Container Apps checks the registry every time a container starts (its image pull policy is "always"). See [Azure Container Apps image pull with managed identity](https://learn.microsoft.com/en-us/azure/container-apps/managed-identity-image-pull).
+
+A new container starts when:
+
+* Azure moves replicas to other machines during platform maintenance
+* The app scales out, or scales up from zero
+* A replica crashes and restarts
+* Someone restarts the revision
+* A Container Apps Job runs, because every execution starts a new container
+
+If the image is gone, the pull fails with `ErrImagePull` and the replica can't start. You also lose the ability to roll back, because an older revision needs its image to still exist.
+
+The same applies to any host that runs your containers, such as App Service or AKS. When a container starts on a machine that doesn't have the image yet, it has to pull it from the registry.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Monday:** We purged every image older than 7 days from the registry. We checked the app and it worked.
+
+    **Wednesday:** Azure moved the app to another machine during maintenance. The production image was 3 weeks old, so the purge had deleted it. The new replica couldn't pull it, and the app went down with no deployment or config change.
+  </>}
+  figurePrefix="bad"
+  figure="Bad example - An age-based purge deleted the image production was still running"
+/>
+
+## How to clean up safely
+
+### 1. Deploy immutable tags
+
+Tag each image with the commit SHA and deploy that tag, not `latest` or a branch name. Then each revision points at one exact image, and you can tell which images are still in use.
+
+### 2. Never delete an image that a revision or job still uses
+
+Before any cleanup, list the images your active revisions and jobs use, in every environment. Production often runs an image that is weeks or months old, so "older than X days" is not the same as "unused".
+
+To protect them, lock the deployed image when you deploy it. `acr purge` skips locked images by default.
+
+```bash
+az acr repository update \
+  --name myregistry \
+  --image myapp:3f2a9c1 \
+  --delete-enabled false \
+  --write-enabled false
+```
+
+**Figure: Lock the image you just deployed so a purge can't delete it**
+
+When a newer image replaces it in that environment, unlock the old one (`--delete-enabled true --write-enabled true`) so it can be cleaned up later.
+
+### 3. Keep the last few images for rollback
+
+Use `--keep` so each repository always keeps its most recent images, even when they are older than the `--ago` limit.
+
+### 4. Run a dry run first
+
+Run the purge with `--dry-run` and read the list before you delete anything. The output shows what would be deleted and why.
+
+### 5. Run it on a schedule
+
+Run `acr purge` as a scheduled ACR Task, so cleanup happens on its own and follows the same rules every time. See [Automatically purge images from an Azure container registry](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-auto-purge).
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    ```bash
+    PURGE_CMD="acr purge --filter 'myapp:.*' --ago 30d --keep 10 --untagged"
+
+    az acr task create \
+      --name purgeOldImages \
+      --registry myregistry \
+      --cmd "$PURGE_CMD" \
+      --schedule "0 3 * * Sun" \
+      --context /dev/null
+    ```
+  </>}
+  figurePrefix="good"
+  figure="Good example - A weekly purge that keeps the latest 10 images per repository and never deletes locked (deployed) images"
+/>
+
+<boxEmbed
+  style="info"
+  body={<>
+    **Tip:** The ACR retention policy for untagged manifests (Premium SKU) is a safe start. It only deletes images that no tag points at, so an image you deploy by tag is never touched. It doesn't clean up old tagged images though, so your registry still grows. ACR doesn't allow the retention policy and the soft delete policy to be enabled at the same time. See [Recover deleted artifacts with the soft delete policy](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-soft-delete-policy).
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+## Checklist
+
+* ✅ Deployments use immutable tags (commit SHA)
+* ✅ Images used by any active revision or job are locked
+* ✅ The purge keeps the latest few images per repository for rollback
+* ✅ A dry run was checked before the first real purge
+* ✅ Cleanup runs as a scheduled ACR Task, not by hand
