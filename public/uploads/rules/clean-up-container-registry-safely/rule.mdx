@@ -38,7 +38,7 @@ A new container starts when:
 
 If the image is gone, the pull fails with `ErrImagePull` and the replica can't start. You also lose the ability to roll back, because an older revision needs its image to still exist.
 
-The same applies to any host that runs your containers, such as App Service or AKS. When a container starts on a machine that doesn't have the image yet, it has to pull it from the registry.
+The same applies to the other Azure services that run your containers from a registry: App Service (custom containers), Azure Kubernetes Service (AKS) and Azure Container Instances. When a container starts on a machine that doesn't have the image yet, it has to pull it from the registry. On App Service that happens on scale-out and whenever the app moves to another instance. On AKS it happens when node upgrades or autoscaling move pods to new nodes.
 
 <boxEmbed
   style="greybox"
