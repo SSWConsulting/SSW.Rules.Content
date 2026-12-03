@@ -1,6 +1,7 @@
 ---
 type: rule
-title: Do you use AI for taking notes on your meetings?
+createdByEmail: 137844305+joshbermanssw@users.noreply.github.com
+title: Do you use AI note-takers in your meetings?
 uri: ai-meeting-note-takers
 categories:
   - category: categories/communication/rules-to-better-meetings.mdx
@@ -8,22 +9,23 @@ authors:
   - title: Josh Berman
     url: 'https://www.ssw.com.au/people/josh-berman'
   - title: Anton Polkanov
-    url: https://www.ssw.com.au/people/anton-polkanov
+    url: 'https://www.ssw.com.au/people/anton-polkanov'
   - title: Penny Walker
-    url: https://www.ssw.com.au/people/penny-walker
+    url: 'https://www.ssw.com.au/people/penny-walker'
   - title: Hajir Lesani
-    url: https://www.ssw.com.au/people/hajir-lesani
+    url: 'https://www.ssw.com.au/people/hajir-lesani'
   - title: Tiago Araujo
-    url: https://www.ssw.com.au/people/tiago-araujo
+    url: 'https://www.ssw.com.au/people/tiago-araujo'
 related:
   - rule: public/uploads/rules/transcribe-calls-for-ai-context/rule.mdx
   - rule: public/uploads/rules/consent-to-record/rule.mdx
   - rule: public/uploads/rules/store-sensitive-information-securely/rule.mdx
 guid: c2eb5477-b9ef-469f-a7cd-c1610c4eb838
-seoDescription: Run your own AI note-taker on every call, even when the meeting is recorded. Compares Yogurt, Granola, Wispr Flow, Plaud and Microsoft Teams with Copilot.
+seoDescription: 'Run your own AI note-taker on every call, even when the meeting is recorded. Compares Yogurt, Granola, Wispr Flow, Plaud and Microsoft Teams with Copilot.'
 created: 2026-12-01T23:27:48.000Z
 createdBy: 'Josh Berman [SSW]'
-createdByEmail: 137844305+joshbermanssw@users.noreply.github.com
+lastUpdated: 2026-12-03T05:11:59.046Z
+lastUpdatedBy: Gordon Beeming
 ---
 
 Your client runs the Teams call, and it is recorded. A week later you ask for the transcript, and there isn't one. Or there is one, but only the client's organizer can download it. The decision you needed is in a call nobody on your side can search.
@@ -47,8 +49,8 @@ The approach matters more than the tool. Pick one that hands you the full transc
 
 Free tiers as of November 2026. They change often, so check the linked page before you commit.
 
-* **[Yogurt](https://yogurt.so) (Recommended)** - Unlimited and open source, with no account. Laptop audio, no bot, and it runs fully on your machine. Copy the transcript, save it as Markdown, or use the local MCP server. It never trains on your calls
-* **[Granola](https://www.granola.ai/pricing)** - No meeting cap stated, with 30 days of history. Laptop audio, no bot, on Mac and Windows. Copy from the app or get a [CSV export](https://docs.granola.ai/help-center/sharing/exporting-notes). [Transcripts over MCP need a paid plan](https://docs.granola.ai/help-center/sharing/integrations/mcp). [It trains on your anonymized data unless you opt out](https://docs.granola.ai/help-center/consent-security-privacy/security-privacy-data-faqs)
+* **[Yogurt](https://yogurt.so) (free and recommended)** - Unlimited and open source, with no account. Laptop audio, no bot, and it runs fully on your machine. Copy the transcript, save it as Markdown, or use the local MCP server. It never trains on your calls
+* [Granola](https://www.granola.ai/pricing) (free and paid) - Laptop audio, no bot, on Mac and Windows. The free plan includes meeting notes, [shared-screen snapshots](https://docs.granola.ai/help-center/taking-notes/capture-shared-screens) (when enabled), [MCP](https://docs.granola.ai/help-center/sharing/integrations/mcp) access to notes from the last 30 days, and copy or [CSV export](https://docs.granola.ai/help-center/sharing/exporting-notes). A paid plan adds unlimited note history and full-transcript access through MCP. [It trains on your anonymized data unless you opt out](https://docs.granola.ai/help-center/consent-security-privacy/security-privacy-data-faqs)
 * **[Wispr Flow](https://wisprflow.ai/pricing)** - Notetaker is included, with a weekly meeting limit that is not published. Laptop audio, no bot, but [transcription runs in the cloud](https://wisprflow.ai/data-controls). Copy the transcript as Markdown, and MCP access is included on free. [It may train on your data unless you switch it off](https://wisprflow.ai/data-controls), and the Notetaker is still labelled beta
 * **[Plaud](https://www.plaud.ai/pages/plaud-ai-plan-pricing)** - 300 minutes a month, built around the Plaud hardware recorder. [Exports `.txt`, `.srt`, `.docx` and `.pdf`](https://support.plaud.ai/hc/en-us/articles/51023259082393-Export-recordings-transcripts-and-summaries). Best for in-person conversations, not a company-wide default
 * **[Microsoft Teams (+ Copilot)](https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions)** - Built in with no bot, but transcription is a policy, not a free tier. Only organizers and co-organizers can download it, and it may not exist on calls another organization runs. The AI recap needs a [Teams Premium or Copilot license](https://learn.microsoft.com/en-us/microsoftteams/intelligent-recap-calls-meetings)
@@ -62,22 +64,15 @@ Free tiers as of November 2026. They change often, so check the linked page befo
 * **Nothing leaves your laptop** - Transcription and summaries run on local models, so client conversations are never sent to a vendor or used for training
 * **No bot** - Nothing joins the client's meeting
 
-<boxEmbed
-  style="warning"
-  body={<>
-    Yogurt needs 8 GB RAM. It runs on Apple silicon Macs, Windows 10 or later and Ubuntu 22.04 or later, so no Intel Macs and no mobile app. Accuracy depends on your laptop and is weaker outside English. It is a young open-source project with no vendor behind it and no security certification. Its MCP server is off by default, and while it is on, any app running under your account can read your transcripts. Turn it on only when you need it.
-  </>}
-  figurePrefix="none"
-  figure=""
-/>
+The trade-off is where the work happens. Yogurt processes locally and uses your machine's resources. Granola stores data in the cloud.
 
-If your laptop can't run Yogurt, use Granola and opt out of model training. For in-person conversations, use a Plaud recorder or the note-taker on your laptop.
+If Yogurt doesn't suit your machine, use Granola and opt out of model training. For in-person conversations, use a Plaud recorder or the note-taker on your laptop.
 
 ***
 
 ### Learn more
 
-* [Do you transcribe your calls and give the transcripts to your AI agent?](/transcribe-calls-for-ai-context) - Where to keep transcripts and how to point your agent at them
+* [Do you transcribe your calls for AI?](/transcribe-calls-for-ai-context) - Where to keep transcripts and how to point your agent at them
 * [Do you ask for consent to record a Teams meeting?](/consent-to-record) - Always tell people before you transcribe
 * [Do you store sensitive information securely?](/store-sensitive-information-securely)
 * [Teams meeting transcription and captions](https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions) - Microsoft docs
