@@ -48,7 +48,7 @@ The same applies to the other Azure services that run your containers from a reg
     **Wednesday:** Azure moved the app to another machine during maintenance. The production image was 3 weeks old, so the purge had deleted it. The new replica couldn't pull it, and the app went down with no deployment or config change.
   </>}
   figurePrefix="bad"
-  figure="Bad example - An age-based purge deleted the image production was still running"
+  figure="An age-based purge deleted the image production was still running"
 />
 
 ## How to clean up safely
@@ -73,7 +73,7 @@ az acr repository update \
 
 **Figure: Lock the image you just deployed so a purge can't delete it**
 
-When a newer image replaces it in that environment, unlock the old one (`--delete-enabled true --write-enabled true`) so it can be cleaned up later.
+Unlock an image (`--delete-enabled true --write-enabled true`) only when no environment, revision or job still uses it. If you promote the same image from staging to production, a newer staging build doesn't free it, because production may still run it.
 
 ### 3. Keep the last few images for rollback
 
@@ -102,7 +102,7 @@ Run `acr purge` as a scheduled ACR Task, so cleanup happens on its own and follo
     ```
   </>}
   figurePrefix="good"
-  figure="Good example - A weekly purge that keeps the latest 10 images per repository and never deletes locked (deployed) images"
+  figure="A weekly purge that keeps the latest 10 images per repository and never deletes locked (deployed) images"
 />
 
 <boxEmbed
