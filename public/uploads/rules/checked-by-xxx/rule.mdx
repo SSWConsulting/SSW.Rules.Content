@@ -26,7 +26,7 @@ guid: 1aedc867-366f-47d3-aae8-9ff6d74da7ba
 seoDescription: 'Do you use ''Checked by xxx''? This rule emphasizes the importance of having someone review your emails before sending them to ensure accuracy, clarity, and professionalism.'
 created: 2010-03-01T06:05:18.000Z
 createdBy: Jeoffrey Fischer
-lastUpdated: 2026-12-04T23:34:18.461Z
+lastUpdated: 2026-12-04T23:39:49.106Z
 lastUpdatedBy: Harley Jackson
 archivedreason: null
 ---
@@ -97,7 +97,7 @@ Simply ask the person to come over and check it on your computer, or call them a
     
     ## Hi Bob
     
-    &#123;&#123; EMAIL CONTENT &#125;&#125;
+    {{ EMAIL CONTENT }}
     
     Regards,
     Dave
@@ -119,7 +119,7 @@ Waiting for the 'checked by' may slow down your email to be sent... a proactive 
 
 <boxEmbed
   body={<>
-    **Tip:** if you are unsure about something in your email, highlight the confusing part in yellow or add a “TODO - Clarify with Adam”
+    **Tip:** if you are unsure about something in your email, <mark style={{ backgroundColor: "#FEF08A" }}>highlight the confusing part in yellow</mark> or add a “TODO - Clarify with Adam”
   </>}
   figurePrefix="none"
   figure=""
