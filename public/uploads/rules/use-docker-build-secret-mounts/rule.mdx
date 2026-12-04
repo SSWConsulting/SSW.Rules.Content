@@ -1,0 +1,94 @@
+---
+type: rule
+title: Do you pass secrets to Docker builds with secret mounts, not build args?
+seoDescription: Pass tokens and keys to docker build with BuildKit secret mounts, because build argument values are saved in the image's provenance attestation and ENV copies stay in the image.
+guid: 5f3c0740-8d8b-4f63-b654-cfa9f326c90c
+uri: use-docker-build-secret-mounts
+created: 2026-12-04T00:25:25.000Z
+authors:
+  - title: Anton Polkanov
+    url: https://www.ssw.com.au/people/anton-polkanov
+related:
+  - rule: public/uploads/rules/separate-secrets-from-variables/rule.mdx
+  - rule: public/uploads/rules/mask-secrets-in-github-actions/rule.mdx
+  - rule: public/uploads/rules/store-your-secrets-securely/rule.mdx
+categories:
+  - category: categories/project-delivery/rules-to-better-devops.mdx
+  - category: categories/project-delivery/rules-to-better-devops-using-github.mdx
+  - category: categories/infrastructure-and-networking/rules-to-better-security.mdx
+archivedreason: null
+isArchived: false
+---
+
+A token passed to `docker build` as a build argument doesn't stay in the build. BuildKit can save build argument values in the image's provenance attestation, which is pushed to the registry with the image, and a value copied into `ENV` stays in the image itself. Anyone who can pull the image can read the secret, for as long as the image exists.
+
+<endIntro />
+
+## Where build arguments end up
+
+* **The provenance attestation** - Provenance is a record of how the image was built, stored next to the image in the registry. In `mode=max` it includes the values of every build argument. `docker/build-push-action` adds `mode=max` provenance automatically when the GitHub repository is public. See [Provenance attestations](https://docs.docker.com/build/metadata/attestations/slsa-provenance/) and [Attestations with GitHub Actions](https://docs.docker.com/build/ci/github-actions/attestations/).
+* **The image** - Docker's own guidance says build arguments and environment variables are "inappropriate for passing secrets to your build, because they persist in the final image". See [Build secrets](https://docs.docker.com/build/building/secrets/).
+* **The build log** - CI masks a secret's exact text, but not a changed copy of it. A base64-encoded key passed as a build argument can appear in the log unmasked. See [Do you know how to mask secrets from GitHub Actions logs?](/mask-secrets-in-github-actions)
+
+A private repository gets `mode=min` by default, which leaves build argument values out. That isn't a fix: switching to `mode=max`, making the repository public, or copying the value into `ENV` exposes the secret again.
+
+## Pass secrets as secret mounts
+
+A secret mount gives a value to one `RUN` step while it runs. It isn't written to a layer, and Docker says secret mounts "are never included in provenance attestations".
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    ```dockerfile
+    ARG NUGET_TOKEN
+    ENV NUGET_TOKEN=$NUGET_TOKEN
+    RUN dotnet restore
+    ```
+  </>}
+  figurePrefix="bad"
+  figure="The token is saved in the provenance attestation and in the image's environment"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    ```dockerfile
+    # syntax=docker/dockerfile:1
+    RUN --mount=type=secret,id=NUGET_TOKEN,env=NUGET_TOKEN \
+        dotnet restore
+    ```
+  </>}
+  figurePrefix="good"
+  figure="The token exists only while dotnet restore runs"
+/>
+
+In GitHub Actions, pass the value with the `secrets` input instead of `build-args`. Put a multi-line value, such as a PEM key, in double quotes, or the action keeps only its first line. See [Using secrets with GitHub Actions](https://docs.docker.com/build/ci/github-actions/secrets/).
+
+```yaml
+- uses: docker/build-push-action@v6
+  with:
+    push: true
+    tags: ${{ steps.meta.outputs.tags }}
+    secrets: |
+      NUGET_TOKEN=${{ secrets.NUGET_TOKEN }}
+      "SIGNING_KEY=${{ secrets.SIGNING_KEY }}"
+```
+
+On the command line, use `docker build --secret id=NUGET_TOKEN,env=NUGET_TOKEN .`
+
+## Fix an existing build
+
+1. Search the Dockerfile and the pipeline for secrets passed as `ARG`, `ENV`, `--build-arg` or `build-args`.
+2. Mount each secret only on the `RUN` step that needs it, and delete its `ARG` and `ENV` lines.
+3. Give the running app its secrets at run time, from app settings or Key Vault, not from the image.
+4. Check what the registry holds: `docker buildx imagetools inspect <image> --format '{{ json .Provenance.SLSA }}'` lists the build arguments saved with an image.
+5. Rotate every secret that was ever passed as a build argument. Older images in the registry keep the old value until they are deleted.
+
+<boxEmbed
+  style="info"
+  body={<>
+    A secret mount keeps the value out of the image, but your build can still copy it into its output, for example into a generated config or client file. After the change, search the built image for the secret.
+  </>}
+  figurePrefix="none"
+  figure="Check the build output, not just the build settings"
+/>
