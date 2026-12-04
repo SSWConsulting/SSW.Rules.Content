@@ -1,0 +1,126 @@
+---
+type: rule
+title: Do you remove role assignments when you delete the resource that needed them?
+seoDescription: >-
+  Deleting an Azure resource or managed identity doesn't delete its role
+  assignments. Remove them in the same teardown, because orphaned assignments
+  count toward the subscription limit, break redeployments and hide who has
+  access.
+guid: dbd9af05-a2dc-4af9-a67c-af53610efa1b
+uri: remove-role-assignments-with-the-resource
+created: 2026-12-04T00:00:00.000Z
+authors:
+  - title: Anton Polkanov
+    url: https://www.ssw.com.au/people/anton-polkanov
+related:
+  - rule: public/uploads/rules/use-managed-identity-in-azure/rule.mdx
+  - rule: public/uploads/rules/ephemeral-environments/rule.mdx
+  - rule: public/uploads/rules/entra-group-access-reviews/rule.mdx
+  - rule: public/uploads/rules/clean-up-container-registry-safely/rule.mdx
+categories:
+  - category: categories/infrastructure-and-networking/rules-to-better-azure.mdx
+  - category: categories/infrastructure-and-networking/rules-to-better-cloud-security.mdx
+archivedreason: null
+isArchived: false
+---
+
+Your pipeline creates short-lived Azure resources, such as a deployment slot for each pull request or a test environment, and gives each one access with a role assignment so it can pull images or read secrets. When the pull request closes, the pipeline deletes the resource. If that's all it deletes, the role assignments stay behind.
+
+<endIntro />
+
+## Why deleting the resource isn't enough
+
+A role assignment belongs to the scope it grants access to, such as a container registry or a Key Vault, not to the identity that receives it. So deleting the identity, or the app or slot that owns it, leaves the assignment in place. Microsoft says so directly: "Role assignments aren't automatically deleted when either system-assigned or user-assigned managed identities are deleted." See [Managed identity best practice recommendations](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/managed-identity-best-practice-recommendations).
+
+The Azure portal lists these orphaned assignments as **Identity not found**, with the type **Unknown**.
+
+## Why orphaned role assignments are a problem
+
+Nobody can use an orphaned assignment, so it's tempting to leave it. It still costs you in four ways.
+
+### 1. They can block every deployment in the subscription
+
+Azure allows up to 5,000 role assignments per subscription. Microsoft recommends deleting orphaned assignments "so the limit of role assignments per subscription isn't exceeded." Once the limit is reached, every new assignment fails with `RoleAssignmentLimitExceeded`. See [Troubleshoot Azure RBAC limits](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshoot-limits).
+
+The limit is shared by everyone who deploys to the subscription. A pipeline that leaks two assignments per pull request doesn't only hurt its own project: the next deployment that needs a role assignment fails, whichever team owns it.
+
+### 2. They can break your next deployment
+
+If an identity is deleted and created again, the new identity gets a different principal ID. When your template gives the role assignment a name that doesn't include the principal ID, the deployment sees the old orphaned assignment and tries to update it. It fails with `RoleAssignmentUpdateNotPermitted`. See [Troubleshoot Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting).
+
+### 3. They hide who really has access
+
+An access review should answer "who can read these secrets?" at a glance. When most of the rows say **Identity not found**, the live entries that matter are buried, and every review has to check each row by hand.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    A Key Vault had 45 role assignments. 34 of them pointed at identities from preview slots that had already been deleted. The 11 real ones, including a deployment identity with wide access, were hard to spot among them.
+  </>}
+  figurePrefix="bad"
+  figure="Orphaned assignments bury the access you actually need to review"
+/>
+
+### 4. They show a teardown gap
+
+Microsoft calls it "a good practice to remove any role assignments that aren't being used." A pipeline that forgets them has a teardown step that doesn't undo everything its setup did. Fix the teardown rather than cleaning up after it.
+
+## Remove the assignments in the same teardown
+
+The teardown step should remove every role assignment the setup step created, **before** it deletes the identity. Afterwards the assignments are much harder to find, because the identity's name is gone.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    ```bash
+    # PR closed: delete the preview slot
+    az webapp deployment slot delete \
+      --resource-group my-rg --name my-app --slot "pr-$PR_NUMBER"
+    ```
+  </>}
+  figurePrefix="bad"
+  figure="Deleting only the slot leaves its AcrPull and Key Vault Secrets User assignments behind"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    ```bash
+    # PR closed: remove the slot's access first, then delete the slot
+    PRINCIPAL_ID=$(az webapp identity show \
+      --resource-group my-rg --name my-app --slot "pr-$PR_NUMBER" \
+      --query principalId --output tsv)
+
+    for SCOPE in "$ACR_ID" "$KEY_VAULT_ID"; do
+      az role assignment delete --assignee-object-id "$PRINCIPAL_ID" --scope "$SCOPE"
+    done
+
+    az webapp deployment slot delete \
+      --resource-group my-rg --name my-app --slot "pr-$PR_NUMBER"
+    ```
+  </>}
+  figurePrefix="good"
+  figure="The teardown removes the slot's role assignments before it deletes the slot"
+/>
+
+Remove assignments only for an identity the teardown owns, such as the slot's own system-assigned identity. If several environments share one user-assigned identity, deleting its assignments when one environment closes cuts off the others.
+
+**Tip:** Giving all preview environments one shared user-assigned identity avoids the problem entirely: there's nothing to create or remove per pull request. Only do this when every preview environment should have the same access.
+
+## Clean up the ones you already have
+
+Run a check on a schedule to catch what teardowns missed. Microsoft documents this Azure PowerShell query:
+
+```powershell
+Get-AzRoleAssignment | Where-Object { $_.ObjectType -eq "Unknown" }
+```
+
+1. Run it as an account that can read Microsoft Entra ID, and check that a known live identity appears with its name. If names can't be looked up, live identities look orphaned too.
+2. Read the list before you remove anything.
+3. Remove the reviewed assignments with `Remove-AzRoleAssignment`. If one object ID matches several assignments, pass `-Scope` as well.
+
+## Checklist
+
+* ✅ Every teardown removes the role assignments its setup created, before it deletes the identity
+* ✅ Teardowns only remove assignments for identities they own
+* ✅ A scheduled check lists assignments with **Identity not found**, and someone reviews them before they're removed
