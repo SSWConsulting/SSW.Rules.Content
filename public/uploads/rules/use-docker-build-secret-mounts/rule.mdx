@@ -57,9 +57,10 @@ The build works, but the token is now stored in places you didn't intend:
 
 * **The provenance attestation** - Provenance is a record of how the image was built, pushed to the registry next to the image. In `mode=max` it includes the value of every build argument. `docker/build-push-action` adds `mode=max` provenance automatically when the GitHub repository is public. See [Provenance attestations](https://docs.docker.com/build/metadata/attestations/slsa-provenance) and [Attestations with GitHub Actions](https://docs.docker.com/build/ci/github-actions/attestations)
 * **The image** - Docker's guidance says build arguments and environment variables are "inappropriate for passing secrets to your build, because they persist in the final image". See [Build secrets](https://docs.docker.com/build/building/secrets)
+* **The build record** - `docker/build-push-action` uploads a build record to every workflow run as a downloadable artifact. Its build summary lists the build's inputs, including build arguments. In a public repository, anyone signed in to GitHub can download it from the run page. Set `DOCKER_BUILD_RECORD_UPLOAD: false` to stop the upload. See [GitHub Actions build summary](https://docs.docker.com/build/ci/github-actions/build-summary)
 * **The build log** - CI masks a secret's exact text, but not a changed copy of it. A base64-encoded key passed as a build argument can appear in the log unmasked. See [Do you know how to mask secrets from GitHub Actions logs?](/mask-secrets-in-github-actions)
 
-Anyone who can pull the image can read the token, for as long as the image exists. A private repository gets `mode=min` provenance by default, which leaves build argument values out, but that isn't a fix: switching to `mode=max`, making the repository public, or copying the value into `ENV` exposes the secret again.
+Anyone who can pull the image or open the run's artifacts can read the token, for as long as they exist. A private repository gets `mode=min` provenance by default, which leaves build argument values out, but that isn't a fix: switching to `mode=max`, making the repository public, or copying the value into `ENV` exposes the secret again.
 
 ## Right: passing a secret as a secret mount
 
@@ -82,6 +83,8 @@ In GitHub Actions, pass the value with the `secrets` input instead of `build-arg
 
 ```yaml
 - uses: docker/build-push-action@v6
+  env:
+    DOCKER_BUILD_RECORD_UPLOAD: false
   with:
     push: true
     tags: ${{ steps.meta.outputs.tags }}
@@ -106,4 +109,5 @@ On the command line, use `docker build --secret id=NUGET_TOKEN,env=NUGET_TOKEN .
 1. Search the Dockerfile and the pipeline for secrets passed as `ARG`, `ENV`, `--build-arg` or `build-args`
 2. Move run-time secrets to the host's settings, and mount build-time secrets only on the `RUN` step that needs them. Delete their `ARG` and `ENV` lines
 3. Check what the registry holds: `docker buildx imagetools inspect <image> --format '{{ json .Provenance.SLSA }}'` lists the build arguments saved with an image
-4. Rotate every secret that was ever passed as a build argument. Older images in the registry keep the old value until they are deleted
+4. Delete old build record artifacts from past workflow runs
+5. After the fixed build is deployed, rotate every secret that was ever passed as a build argument. Older images and artifacts keep the old value until they are deleted, and a secret rotated before the fix leaks again on the next build
