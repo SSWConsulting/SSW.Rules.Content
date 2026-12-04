@@ -28,15 +28,15 @@ Your app runs in a Docker container and needs secrets: an API key, a database pa
 
 First decide when the secret is needed.
 
-* **Run time** - The app reads the secret when it starts or handles a request. Don't put it in the image at all. Give it to the container through the host's settings, such as App Service app settings or Key Vault.
-* **Build time** - A build step needs the secret, for example `dotnet restore` from a private feed, or a static site generator fetching content. Pass it to the build with a secret mount, as shown below.
+* **Run time** - The app reads the secret when it starts or handles a request. Don't put it in the image at all. Give it to the container through the host's settings, such as App Service app settings or Key Vault
+* **Build time** - A build step needs the secret, for example `dotnet restore` from a private feed, or a static site generator fetching content. Pass it to the build with a secret mount, as shown below
 
 ## Two ways to pass a value to the build
 
 `docker build` runs on BuildKit, Docker's build engine. BuildKit takes values in two ways:
 
-* **Build arguments** (`ARG` in the Dockerfile, `--build-arg` or `build-args`) are for ordinary settings like versions and URLs. BuildKit records them.
-* **Secret mounts** (`RUN --mount=type=secret`, `--secret` or `secrets`) are for secrets. A secret mount gives the value to one `RUN` step while it runs, and BuildKit doesn't record it.
+* **Build arguments** (`ARG` in the Dockerfile, `--build-arg` or `build-args`) are for ordinary settings like versions and URLs. BuildKit records them
+* **Secret mounts** (`RUN --mount=type=secret`, `--secret` or `secrets`) are for secrets. A secret mount gives the value to one `RUN` step while it runs, and BuildKit doesn't record it
 
 ## Wrong: passing a secret as a build argument
 
@@ -55,8 +55,8 @@ First decide when the secret is needed.
 
 The build works, but the token is now stored in places you didn't intend:
 
-* **The provenance attestation** - Provenance is a record of how the image was built, pushed to the registry next to the image. In `mode=max` it includes the value of every build argument. `docker/build-push-action` adds `mode=max` provenance automatically when the GitHub repository is public. See [Provenance attestations](https://docs.docker.com/build/metadata/attestations/slsa-provenance/) and [Attestations with GitHub Actions](https://docs.docker.com/build/ci/github-actions/attestations/).
-* **The image** - Docker's guidance says build arguments and environment variables are "inappropriate for passing secrets to your build, because they persist in the final image". See [Build secrets](https://docs.docker.com/build/building/secrets/).
+* **The provenance attestation** - Provenance is a record of how the image was built, pushed to the registry next to the image. In `mode=max` it includes the value of every build argument. `docker/build-push-action` adds `mode=max` provenance automatically when the GitHub repository is public. See [Provenance attestations](https://docs.docker.com/build/metadata/attestations/slsa-provenance) and [Attestations with GitHub Actions](https://docs.docker.com/build/ci/github-actions/attestations)
+* **The image** - Docker's guidance says build arguments and environment variables are "inappropriate for passing secrets to your build, because they persist in the final image". See [Build secrets](https://docs.docker.com/build/building/secrets)
 * **The build log** - CI masks a secret's exact text, but not a changed copy of it. A base64-encoded key passed as a build argument can appear in the log unmasked. See [Do you know how to mask secrets from GitHub Actions logs?](/mask-secrets-in-github-actions)
 
 Anyone who can pull the image can read the token, for as long as the image exists. A private repository gets `mode=min` provenance by default, which leaves build argument values out, but that isn't a fix: switching to `mode=max`, making the repository public, or copying the value into `ENV` exposes the secret again.
@@ -78,7 +78,7 @@ Anyone who can pull the image can read the token, for as long as the image exist
 
 The value isn't written to a layer, and Docker says secret mounts "are never included in provenance attestations".
 
-In GitHub Actions, pass the value with the `secrets` input instead of `build-args`. Put a multi-line value, such as a PEM key, in double quotes, or the action keeps only its first line. See [Using secrets with GitHub Actions](https://docs.docker.com/build/ci/github-actions/secrets/).
+In GitHub Actions, pass the value with the `secrets` input instead of `build-args`. Put a multi-line value, such as a PEM key, in double quotes, or the action keeps only its first line. See [Using secrets with GitHub Actions](https://docs.docker.com/build/ci/github-actions/secrets).
 
 ```yaml
 - uses: docker/build-push-action@v6
@@ -103,7 +103,7 @@ On the command line, use `docker build --secret id=NUGET_TOKEN,env=NUGET_TOKEN .
 
 ## Fix an existing build
 
-1. Search the Dockerfile and the pipeline for secrets passed as `ARG`, `ENV`, `--build-arg` or `build-args`.
-2. Move run-time secrets to the host's settings, and mount build-time secrets only on the `RUN` step that needs them. Delete their `ARG` and `ENV` lines.
-3. Check what the registry holds: `docker buildx imagetools inspect <image> --format '{{ json .Provenance.SLSA }}'` lists the build arguments saved with an image.
-4. Rotate every secret that was ever passed as a build argument. Older images in the registry keep the old value until they are deleted.
+1. Search the Dockerfile and the pipeline for secrets passed as `ARG`, `ENV`, `--build-arg` or `build-args`
+2. Move run-time secrets to the host's settings, and mount build-time secrets only on the `RUN` step that needs them. Delete their `ARG` and `ENV` lines
+3. Check what the registry holds: `docker buildx imagetools inspect <image> --format '{{ json .Provenance.SLSA }}'` lists the build arguments saved with an image
+4. Rotate every secret that was ever passed as a build argument. Older images in the registry keep the old value until they are deleted
