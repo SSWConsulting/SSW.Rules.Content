@@ -113,7 +113,14 @@ The teardown step should remove every role assignment the setup step created, **
 
 The script stops on any failure, so the slot is only deleted once its access is gone. It also stops if the slot has no identity: an empty ID would delete every assignment at that scope. Remove assignments only for an identity the teardown owns, such as the slot's own system-assigned identity. If several environments share one user-assigned identity, deleting its assignments when one environment closes cuts off the others.
 
-**Tip:** Giving all preview environments one shared user-assigned identity avoids the problem entirely: there's nothing to create or remove per pull request. Only do this when every preview environment should have the same access.
+<boxEmbed
+  style="tips"
+  body={<>
+    **Tip:** Giving all preview environments one shared user-assigned identity avoids the problem entirely: there's nothing to create or remove per pull request. Only do this when every preview environment should have the same access.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
 
 ## Clean up the ones you already have
 
