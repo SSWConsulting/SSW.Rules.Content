@@ -1,0 +1,204 @@
+---
+type: rule
+title: Do you know how to choose the right setup for your software factory?
+seoDescription: Use this software factory decision tree to choose how much autonomy your AI delivery loop gets, where it runs, what it may spend and which checks gate every release.
+guid: dd924a42-238f-4bce-bbed-4fd1d73a2f39
+uri: software-factory-decision-tree
+created: 2026-12-02T00:00:00.000Z
+authors:
+  - title: Eddie Kranz
+    url: https://www.ssw.com.au/people/eddie-kranz
+related:
+  - rule: public/uploads/rules/software-architecture-decision-tree/rule.mdx
+  - rule: public/uploads/rules/utilize-back-pressure-for-agents/rule.mdx
+  - rule: public/uploads/rules/cloud-ai-agents/rule.mdx
+  - rule: public/uploads/rules/persistent-event-driven-agents/rule.mdx
+  - rule: public/uploads/rules/agent-safe-write-operations/rule.mdx
+  - rule: public/uploads/rules/run-retros-on-your-ai-agent/rule.mdx
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-agentic-engineering.mdx
+archivedreason: null
+isArchived: false
+---
+
+A software factory turns work items into tested pull requests with AI agents doing most of the work. Give it too much freedom and an agent picks up an issue at 3am, writes to production data and burns through the month's AI budget before anyone wakes up. Give it too little and someone babysits every step, which is slower than writing the code themselves.
+
+Most of the risk is decided before the factory writes any code: how much autonomy it gets, where it runs, what it may spend and which checks must pass. Make those choices deliberately, starting small and adding autonomy as the factory earns it.
+
+<endIntro />
+
+## What is a software factory?
+
+A software factory is a repeatable delivery loop with explicit context, tools, owners, evidence and human decisions. Each work item moves through the same phases:
+
+**Intake → Plan → Build → Verify → Release → Learn**
+
+Every phase has gates. A required check that hasn't run, failed, or ran against a different revision blocks the next phase. A passing gate is evidence, not permission. Merging and deploying stay human decisions unless the team deliberately accepts the risk of shipping without them, and only the last mode in the tree does that.
+
+A single AI worker is a valid factory. Don't add a platform, a swarm of agents or another AI provider just to make it look complete.
+
+## Factory operating modes
+
+The first decision is how the factory operates. The modes run from no factory at all to one that merges and deploys its own work. Each step adds autonomy, and each step needs more controls before it is safe.
+
+### No factory
+
+A factory pays off when the same kind of work arrives again and again. For a one-off task, such as a spike, a migration script or a single bug fix, use an AI coding agent directly. The setup, gates and records of a factory cost more than they save. See [Do you know the best practices to start vibe coding?](/start-vibe-coding-best-practices)
+
+### Design preview only
+
+The factory is designed but nothing is written to the repository. This suits a team exploring the idea, or one that needs approval before any tooling lands in the codebase.
+
+### Supervised local factory
+
+The factory is scaffolded into the repository and runs on a developer's machine. A person starts each pass from their AI coding tool, watches it work, and reviews the result. It costs no more than the AI coding subscription the team already has, and nothing happens while nobody is watching.
+
+This is the right starting point for most teams.
+
+### On-demand headless factory
+
+The factory runs without anyone watching, for example from a CLI in a CI pipeline or on a cloud agent. A person still starts each run, usually by assigning or labelling a specific issue. This needs verified headless tooling and identities, because nobody is there to answer a permission prompt. See [Do you know when to use AI agents in the cloud?](/cloud-ai-agents)
+
+### Continuous factory
+
+The factory polls for, or is triggered by, eligible issues and picks them up around the clock. It only runs safely with bounded controls: a kill switch, a rate limit, a list of who may submit work, and explicit authority to schedule runs. See [Do you run persistent, event-driven AI agents?](/persistent-event-driven-agents)
+
+### Fully autonomous factory
+
+The factory picks up work, and when every required gate passes it merges and deploys without a person approving. This is the far end of the spectrum, and it suits only a narrow band of work where a bad change is cheap: dependency patch updates, documentation fixes, copy changes or internal tools behind feature flags.
+
+It needs everything the continuous factory needs, plus:
+
+* **Strong automated checks** - Tests that would catch a bad change, because no reviewer will
+* **Cheap, automatic recovery** - Progressive delivery (feature flags, canary or staged rollouts), production monitoring, and a rollback that fires without waiting for a person
+* **An appetite for downtime** - The people accountable for the product agree that an occasional outage or broken feature, until the rollback fires, is an acceptable price for shipping without waiting for a person
+* **A narrow scope** - Allowed change types and file paths are listed, and anything outside them, or anything high risk, goes back to a person for approval
+* **An audit trail** - Every automatic merge and deploy records the revision, the gate results and the run that produced it
+
+Keep the fully autonomous scope small, and let the rest of the work flow through a mode where a person approves each merge.
+
+## Software factory decision tree
+
+<imageEmbed
+  alt="Decision tree that first routes questions about one-off work, supervision, data approval, verified headless tools, continuous pickup controls, automatic rollback and tolerance for downtime to no factory, a design preview, or a supervised local, on-demand headless, continuous or fully autonomous software factory, then sets nine dials for context, identity, cost, risk, verification and release"
+  size="large"
+  showBorder={false}
+  figurePrefix="none"
+  figure="Software factory decision tree"
+  src="/uploads/rules/software-factory-decision-tree/software-factory-decision-tree.svg"
+/>
+
+In the supervised, on-demand and continuous modes, a person approves each merge and deploy. In those modes, more autonomy means the factory does more work between approvals, not that it approves itself. Only the fully autonomous mode removes the approval, and only for work where the team accepts that a bad change can reach users.
+
+## Factors to consider when choosing a mode
+
+* **Is it a one-off piece of work?**\
+  If the work won't repeat, skip the factory and use an AI coding agent directly.
+* **Do you only want to see a design?**\
+  A design preview lets stakeholders review the proposed phases, gates and budget before anything is written to the repository.
+* **Must it run without you watching?**\
+  If a person is happy to start and watch each pass, a supervised local factory is enough. Unattended runs need everything below.
+* **Is the data approved for external AI providers?**\
+  Production data, personal information and regulated data change where the work may be processed. If the factory only touches fictional or public data, the answer is yes. Keep external AI workers disabled until the data boundary and the AI providers are approved. Until then, run the factory supervised and locally with fictional data.
+* **Are headless tools and identities verified?**\
+  An unattended worker needs a known headless command, structured output, sandbox and tool restrictions, and an authenticated account with the right scope. A tool on the PATH is not proof that it is authenticated. If any of these are unverified, stay supervised.
+* **Should it pick up issues by itself?**\
+  If a person still decides when each run starts, use an on-demand headless factory. Continuous pickup suits a steady stream of well-defined, low-risk issues.
+* **Are a kill switch, rate limit and allowed submitters agreed?**\
+  Without them, anyone who can create an issue can start paid AI work. If any control is missing, stay on demand.
+* **Is a bad release cheap and rolled back automatically?**\
+  If a bad change needs a person to notice it, diagnose it and roll it back, a person needs to approve it first. Stay continuous.
+* **Can you accept occasional downtime?**\
+  This is your risk appetite. Gates only catch the problems they were written to check, so sooner or later a bad change reaches production. Without a person approving each merge, users see the outage or broken feature until the rollback fires. If a few minutes of that is acceptable, for an internal tool, a non-critical feature or work with a tolerant service level agreement (SLA), full autonomy is an option. If it isn't, for payments, safety-critical systems or a strict SLA, stay continuous.
+
+## Setting the dials
+
+Once the mode is chosen, set the dials. The red boxes in the tree are the safe defaults when you are unsure. The white boxes need explicit approval or extra setup before they are used.
+
+### Context and identity
+
+* **Existing repository** - Reuse its stack, tests, CI and instructions such as `AGENTS.md`. For a new project, pick a small stack and make the first task a smoke test that proves the app starts.
+* **Existing automation** - If bots, agents or workflows already act on the repository, decide whether the factory coexists with, replaces or wraps them before enabling it. Two loops that act on the same issues make conflicting changes.
+* **Commits and pull requests** - Before the first commit, confirm the Git author and the platform account the factory acts as, and its organization and repository scope. See [Do you sign AI-generated PRs and issues with the model name?](/sign-ai-prs-and-issues)
+
+### Cost and risk
+
+* **Paid execution** - Start with no paid runs. When paid execution is approved, set a cost ceiling, a time ceiling, a maximum number of repair attempts (2 is a sensible start) and a stopping condition. See [Do you monitor AI cost and usage?](/monitor-ai-cost-and-usage)
+* **Parallel workers** - Start with one worker. Add parallel workers only when tasks don't share files, and give each worker one task in its own isolated copy of the code. See [Do you use Git worktrees?](/git-worktrees)
+* **Code review** - Require one independent review of every change. Add extra reviewers or a review panel for high-risk changes such as authentication, payments or data migrations. If you choose to make review optional, keep the review step visible as waived rather than removing it. In a fully autonomous factory, automated review replaces the human approver, so high-risk changes must leave the autonomous path and go to a person.
+
+### Verification and release
+
+* **Checks that write data** - Prefer read-only checks. If a check must write data, run it against a disposable target, or limit writes to fictional data created for that run, with a named cleanup owner and teardown that records what was left behind. See [Do you prevent duplicate writes when AI agents retry?](/agent-safe-write-operations)
+* **Deployment target** - If the work is deployed, smoke test the exact deployed revision after release. If there is no deployment target yet, end the loop at a release handoff rather than inventing credentials or access.
+* **Done videos** - If stakeholders want to see shipped work, have the factory produce a short narrated video of the real feature. See [Do you get AI to create your Done Videos/screenshots?](/done-video-by-ai)
+
+## Start small and earn autonomy
+
+Treat the decision tree as a staircase, not a one-off choice. Start with a supervised local factory, one worker and no paid runs. Move up a mode only when the factory has a record of passing gates, the controls for the next mode exist, and the people who own the budget and the data have agreed. Most teams stop at a continuous factory, and move only a narrow set of low-risk work to full autonomy.
+
+Autonomy also goes back down. After a bad release, a security concern or a budget overrun, drop back a mode until the cause is fixed.
+
+Learning is a phase of the factory, not an afterthought. Review every failed gate, rejected change and repeated correction, and fix the factory's instructions so the same mistake doesn't happen twice. See [Do you run retros on your AI agent?](/run-retros-on-your-ai-agent)
+
+## Examples
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+### Scenario 1: A team trying a factory for the first time
+
+A small team wants to see whether AI agents can deliver their backlog. They have an existing repository with tests and CI, but no approved AI budget.
+
+✅ **Choice: Supervised local factory** - Reuse the existing stack and tests, one worker, no paid runs and one independent review. A developer starts and watches each pass.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+### Scenario 2: An internal tool with a tight budget
+
+A team maintains an internal dashboard that holds no sensitive data. They want to assign an issue and get a pull request back without watching, within a fixed monthly budget.
+
+✅ **Choice: On-demand headless factory** - Verified headless tooling and identity, a cost ceiling with two repair attempts, read-only checks, and a smoke test against the deployed revision.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+### Scenario 3: A product with a steady stream of small issues
+
+A mature product has many small, well-defined issues, a staging environment and a team that already trusts the factory's on-demand runs.
+
+✅ **Choice: Continuous factory** - A kill switch, a rate limit and an agreed list of submitters, parallel workers for independent tasks, extra review for high-risk changes, and a narrated done video for each release.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+### Scenario 4: Dependency updates on a well-tested service
+
+A service has strong automated tests, canary deployments and automatic rollback. The team spends hours each week reviewing dependency patch updates that almost never break anything.
+
+✅ **Choice: Fully autonomous factory for dependency patch updates only** - The service can tolerate a few minutes of downtime, so patch-level updates that pass every gate merge and deploy automatically. Minor and major updates, and every other change, still go through a continuous factory with a person approving each merge.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+## Build your factory
+
+[Factory Builder](https://github.com/SSWConsulting/factory-builder) is a Claude Code plugin that asks these questions, researches current practices for your stack, and scaffolds the factory into your repository. Nothing it generates runs by itself or grants permission to merge, deploy or spend, so it covers every mode up to a continuous factory. A fully autonomous factory needs a separate, deliberate step, such as your platform's auto-merge with required status checks, configured and owned by the people who own the release.
