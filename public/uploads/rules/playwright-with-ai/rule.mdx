@@ -72,7 +72,7 @@ This unlocks a few high-value workflows:
 
 ### Verify the preview from the browser
 
-Have the agent open the preview URL in the browser that will run the test. Check an expected heading or build marker before clicking through the flow. A terminal health check only confirms reachability from the terminal.
+Have the agent open the preview URL in the browser that will run the test. Check an expected page-specific heading to catch a sign-in page or another wrong destination. If different revisions show the same heading, compare a build marker from the page with the revision under review. A terminal health check only confirms reachability from the terminal.
 
 When the browser runs on another machine, `localhost` refers to that machine. Use a test deployment the browser can reach, with your usual access controls and test data. With a hosted Chrome instance, a successful [Playwright connection over CDP](https://cloudbrowser.tv/docs/connections) confirms the automation connection. Check the preview URL separately before treating a navigation failure as an application bug.
 
