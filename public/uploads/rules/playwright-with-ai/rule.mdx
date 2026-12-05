@@ -70,6 +70,12 @@ This unlocks a few high-value workflows:
 * **Network interception during dev** - Agent uses Playwright's route mocking to test edge cases (slow API, 500 errors, empty states) without needing to touch the real backend
 * **Check acceptance criteria** - For PBIs with UI changes, the Agent can use Playwright to verify the user flow against the Acceptance Criteria before merging. *See also: **[Do you write Acceptance Tests to verify Acceptance Criteria?](https://www.ssw.com.au/rules/does-your-team-write-acceptance-tests-to-verify-acceptance-criteria)***
 
+### Verify the preview from the browser
+
+Have the agent open the preview URL in the browser that will run the test. Check an expected page-specific heading to catch a sign-in page or another wrong destination. If different revisions show the same heading, compare a build marker from the page with the revision under review. A terminal health check only confirms reachability from the terminal.
+
+When the browser runs on another machine, `localhost` refers to that machine. Use a test deployment the browser can reach, with your usual access controls and test data. With a hosted Chrome instance, a successful [Playwright connection over CDP](https://cloudbrowser.tv/docs/connections) confirms the automation connection. Check the preview URL separately before treating a navigation failure as an application bug.
+
 ### Capture the evidence, not just the check
 
 The verification loop above produces something worth keeping. When the Agent has confirmed the change in the browser, get it to take a screenshot or record a short video from that same session, then put the capture on the PR description and the Done comment. The reviewer sees the result without checking out the branch, and the Agent has already fixed whatever it found along the way.
