@@ -89,13 +89,15 @@ The teardown step should remove every role assignment the setup step created, **
     # PR closed: remove the slot's access first, then delete the slot
     set -euo pipefail
 
+    ACR_ID=$(az acr show --name myacr --query id --output tsv)
+    KEY_VAULT_ID=$(az keyvault show --name my-kv --query id --output tsv)
     PRINCIPAL_ID=$(az webapp identity show \
       --resource-group my-rg --name my-app --slot "pr-$PR_NUMBER" \
       --query principalId --output tsv)
 
-    # An empty ID would match every assignment at the scope, so stop instead
-    if [ -z "$PRINCIPAL_ID" ]; then
-      echo "Slot has no identity; not removing any role assignments"
+    # An empty ID or scope would widen the delete, so stop instead
+    if [ -z "$PRINCIPAL_ID" ] || [ -z "$ACR_ID" ] || [ -z "$KEY_VAULT_ID" ]; then
+      echo "Missing slot identity or scope; not removing any role assignments"
       exit 1
     fi
 
@@ -111,7 +113,7 @@ The teardown step should remove every role assignment the setup step created, **
   figure="The teardown removes the slot's role assignments before it deletes the slot"
 />
 
-The script stops on any failure, so the slot is only deleted once its access is gone. It also stops if the slot has no identity: an empty ID would delete every assignment at that scope. Remove assignments only for an identity the teardown owns, such as the slot's own system-assigned identity. If several environments share one user-assigned identity, deleting its assignments when one environment closes cuts off the others.
+The script stops on any failure, so the slot is only deleted once its access is gone. It also stops if the slot has no identity or a scope comes back empty: an empty ID would delete every assignment at that scope. Remove assignments only for an identity the teardown owns, such as the slot's own system-assigned identity. If several environments share one user-assigned identity, deleting its assignments when one environment closes cuts off the others.
 
 <boxEmbed
   style="tips"
@@ -124,18 +126,19 @@ The script stops on any failure, so the slot is only deleted once its access is 
 
 ## Clean up the ones you already have
 
-Run a check on a schedule to catch what teardowns missed. Microsoft documents this Azure PowerShell query:
+Run a check on a schedule to catch what teardowns missed. Microsoft documents the Azure PowerShell query in [Managed identity best practice recommendations](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/managed-identity-best-practice-recommendations). Save the result, so you remove exactly the list you reviewed:
 
 ```powershell
-Get-AzRoleAssignment | Where-Object { $_.ObjectType -eq "Unknown" }
+$orphans = Get-AzRoleAssignment | Where-Object { $_.ObjectType -eq "Unknown" }
+$orphans | Format-Table ObjectId, RoleDefinitionName, Scope
 ```
 
-1. Run it as an account that can read Microsoft Entra ID, and check that a known live identity appears with its name. If names can't be looked up, live identities look orphaned too.
-2. Read the list before you remove anything.
-3. Remove them by piping the reviewed list to `Remove-AzRoleAssignment`, as Microsoft shows:
+1. Run it as an account that can read Microsoft Entra ID, and check that a known live identity appears with its name (if names can't be looked up, live identities look orphaned too)
+2. Read the list before you remove anything
+3. Remove that saved list, not a fresh query, so nothing that changed in between gets deleted unseen:
 
    ```powershell
-   Get-AzRoleAssignment | Where-Object { $_.ObjectType -eq "Unknown" } | Remove-AzRoleAssignment
+   $orphans | Remove-AzRoleAssignment
    ```
 
 ## Checklist
