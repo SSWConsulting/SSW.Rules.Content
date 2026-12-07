@@ -1,0 +1,66 @@
+---
+type: rule
+title: Do you know the tools to convert your data to Markdown?
+seoDescription: Convert documents, HTML, and PDFs to Markdown using command-line tools such as Pandoc and MarkItDown.
+guid: 9da4e71d-db5d-46c7-91fc-39faf9d35f6a
+uri: tools-to-convert-data-to-markdown
+created: 2026-12-06T23:34:13.000Z
+authors:
+  - title: Brook Jeynes
+    url: https://www.ssw.com.au/people/brook-jeynes
+related:
+  - rule: public/uploads/rules/using-markdown-to-store-your-content/rule.mdx
+categories:
+  - category: categories/software-engineering/rules-to-better-markdown.mdx
+archivedreason: null
+isArchived: false
+---
+
+Moving existing content into Markdown by hand takes time and can introduce
+mistakes. A conversion tool can produce a useful starting point while
+preserving much of the document structure.
+
+<endIntro />
+
+## Convert with Pandoc
+
+[Pandoc](https://pandoc.org) is a command-line tool that converts documents
+between formats, including Word documents, HTML, and Markdown.
+
+For example, to convert run a Microsoft Word document to markdown, run the
+following command:
+
+```bash
+pandoc input.docx -f docx -t gfm -o output.md
+```
+
+You can also convert HTML to markdown with the following command:
+
+```bash
+pandoc input.html -f html -t gfm -o output.md
+```
+
+For a Word document with images, add `--extract-media=./images` to extract
+the media and update its paths in the Markdown. 
+
+For more examples, see the [Pandoc user's
+guide](https://pandoc.org/MANUAL.html) for supported formats and options.
+
+## Convert with MarkItDown
+
+[Microsoft MarkItDown](https://github.com/microsoft/markitdown) is another tool
+you can use to convert other document formats to Markdown. It's written in
+Python and supports converting PDFs, Word documents, Excel spreadsheets, and
+PowerPoint presentations to Markdown. It is useful when preparing content for
+text analysis or AI tools.
+
+For example, after installing MarkItDown with PDF support, convert a PDF with:
+
+```bash
+markitdown input.pdf -o output.md
+```
+
+Scanned PDFs may need optical character recognition (OCR) to extract their
+text. See the [installation and usage
+guide](https://github.com/microsoft/markitdown#installation) for format
+dependencies and OCR options.
