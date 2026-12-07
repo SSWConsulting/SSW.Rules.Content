@@ -1,0 +1,69 @@
+---
+type: rule
+title: Do you know how to send essential notices to all affected users?
+seoDescription: Send essential service notices to affected users with an accurate recipient list, controlled delivery, and safeguards for email reputation.
+guid: 9b66ff77-6f2a-4763-9a18-2f398edc43e6
+uri: sending-essential-service-notices
+created: 2026-12-07T00:58:45.000Z
+authors:
+  - title: Brook Jeynes
+    url: https://www.ssw.com.au/people/brook-jeynes
+related:
+  - rule: public/uploads/rules/bcc/rule.mdx
+categories:
+  - category: categories/communication/rules-to-better-email.mdx
+archivedreason: null
+isArchived: false
+---
+
+Some service changes affect every user, including people who have not
+subscribed to a marketing mailing list. Sending only to that list can leave
+users unaware of an action they need to take.
+
+<endIntro />
+
+For an essential service notice, such as a security alert or a required sign-in
+change, use the application's account data to identify the affected users and a
+reliable email service to reach them. A marketing platform such as Mailchimp
+remains appropriate for newsletters and promotional campaigns sent to the
+eligible mailing list.
+
+Keep the notice focused on the service: explain what is changing, who is
+affected, any deadline and action required, and where to get help. Do not add
+promotional content. Check the applicable laws, consent requirements, and
+provider policies for the message and audience; a service notice is not a
+blanket exemption from those requirements.
+
+## Prepare and send the notice
+
+1. **Define the audience** - Agree on who needs the notice, such as all active
+   account holders or only users of an affected feature. Export their current
+   email addresses from the authoritative account or membership records,
+   deduplicate them, and check the count and exclusions. Keep the export and
+   delivery logs secure and retain them only as needed.
+2. **Review the message** - Have the service owner review the audience and
+   content. Send a test to internal addresses and check the sender, subject,
+   links, personalisation, and rendering. Use a dry run to verify the recipient
+   count and send plan before sending to customers.
+3. **Use a suitable delivery service** - Use an existing transactional email
+   provider, such as [Amazon
+   SES](https://docs.aws.amazon.com/ses/latest/dg/send-email.html), that can
+   send an individual message to each recipient and report delivery outcomes.
+   Check domain authentication, suppression rules, sending limits, and
+   available quota. Reserve capacity for essential messages such as password
+   resets and invitations.
+4. **Send in controlled batches** - Respect the provider's rate and daily
+   limits. Monitor bounces, complaints, and failures during and after the send.
+   Set a stop threshold before starting, allow time for delayed feedback, and
+   investigate before resuming if it is reached.
+5. **Record and reconcile** - Keep a per-recipient record of accepted sends and
+   failures so a retry targets only recipients who still need the notice. Reuse
+   the same recipient snapshot and send log for a resumed run. Provider
+   acceptance does not guarantee delivery: reconcile delivery events, bounces,
+   and suppressions, then follow up through another suitable channel when
+   necessary.
+
+For example, when an authentication change requires all account holders to act,
+a team can export and deduplicate account addresses, test the notice, and send
+it through its transactional provider in paced batches. The team tracks each
+outcome and protects normal account emails from the announcement's quota usage.
