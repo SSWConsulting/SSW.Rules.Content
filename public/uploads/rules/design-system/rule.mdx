@@ -51,12 +51,17 @@ You usually feel the pain before you can name it. Common signs:
 
 ## What a design system contains
 
-| Part                  | What it is                                                                                                                              |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tokens**            | The small, reusable decisions underneath everything: color, spacing, fonts, radius. Define them once and every component inherits them. |
-| **Component library** | Buttons, inputs, modals, and patterns, with their variants and usage rules.                                                             |
-| **Documentation**     | Usage guidelines, dos and don'ts, examples, and live demos.                                                                             |
-| **Governance**        | Clear ownership, a contribution process, handoff tools, and semantic versioning to manage updates.                                      |
+| Part              | What it is                                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Foundations**   | The shared visual decisions (color, typography, spacing, radius, icons) and the rules for using them. Define them once as tokens and every component inherits them. |
+| **Components**    | Buttons, inputs, modals, and more, with their variants and usage rules.                                                                                             |
+| **Patterns**      | Recurring layouts or workflows built from components (e.g. forms, empty states).                                                                                    |
+| **Documentation** | Usage guidelines, dos and don'ts, examples, and live demos.                                                                                                         |
+| **Governance**    | Clear ownership, a contribution process, handoff tools, and semantic versioning to manage updates.                                                                  |
+
+The names vary between systems (Foundations, Styles, Primitives), but the split is the same. See the [SSW Design System](https://design.ssw.com.au), [Atlassian](https://atlassian.design/foundations) and [IBM Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview) for examples.
+
+<imageEmbed alt="SSW Design System sidebar with a Foundations section above the Components sections" size="small" showBorder={true} figurePrefix="good" figure="The SSW Design System splits its style guide into Foundations and Components" src="/uploads/rules/design-system/ssw-design-system-foundations-components.png" />
 
 ## The 5 levels
 
@@ -66,7 +71,7 @@ You usually feel the pain before you can name it. Common signs:
 | ----- | ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
 | **1** | **Design Library**       | A design file (e.g. Figma) with consistent styles and reusable components like buttons and inputs.                 |
 | **2** | **Documented System**    | Usage guidelines, naming conventions, dos and don'ts, accessibility notes, and basic governance.                   |
-| **3** | **Design-Dev Alignment** | Tokens mapped to code, creating a shared language for color, spacing, type, and other foundational styles.         |
+| **3** | **Design-Dev Alignment** | Tokens mapped to code, creating a shared language for the foundations: color, spacing, type, and more.             |
 | **4** | **Coded Components**     | Components live in code (e.g. Storybook) and match the design library.                                             |
 | **5** | **Scalable Ecosystem**   | Formal governance, versioning, a contribution model, changelogs, and multi-product use, often with its own portal. |
 
