@@ -36,11 +36,12 @@ Splitting your JavaScript into small inter-dependent modules lets the browser lo
 
 | ✅ Pros | ❌ Cons |
 | --- | --- |
-| Only the modules a page needs are loaded | Requesting many small modules separately adds overhead, so bundle them for production |
+| Only the modules a page needs are loaded | Requesting many small modules separately adds overhead, so bundle them for production (HTTP/2 reduces this cost, but deep import chains still add round trips) |
+| No global variable clashes, and each file declares its own dependencies | |
 
 ## Bundling and minification
 
-This is a server side technique that combines and optimises client side files into single, optimised downloads.
+This is a server-side technique that combines client-side files and minifies them into single, smaller downloads.
 
 ASP.NET Core provides server-side bundling and minification support, as outlined here: [Bundle and minify static assets in ASP.NET Core](https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification?WT.mc_id=WDIT-MVP-33518).
 
@@ -48,4 +49,6 @@ ASP.NET Core also supports bundling and minification through modern build toolin
 
 | ✅ Pros | ❌ Cons |
 | --- | --- |
-| Fewer HTTP requests and smaller files | All client side modules are included in a single download |
+| Fewer HTTP requests and smaller files | All client-side modules are included in a single download |
+| Tree shaking removes code that is never used | Adds a build step to your project |
+| Cache-busting file names (e.g. `app.3f9a1c.js`) let browsers cache files safely | |
