@@ -1,0 +1,108 @@
+---
+type: rule
+title: Do you decompose AI workflows into testable tasks before choosing a model?
+seoDescription: Break broad AI workflow requests into tasks with defined inputs, outputs, consumers, and review requirements before selecting models or implementation patterns.
+guid: d7596f90-9467-4d62-ba02-1d5dc9e80656
+uri: decompose-ai-workflows
+created: 2026-12-09T01:20:02.476Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/choosing-large-language-models/rule.mdx
+  - rule: public/uploads/rules/feed-data-to-ai/rule.mdx
+  - rule: public/uploads/rules/run-evals-on-ai-features/rule.mdx
+  - rule: public/uploads/rules/ai-implementation-readiness-snapshot/rule.mdx
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-ai-development.mdx
+archivedreason: null
+isArchived: false
+---
+
+A customer asks for AI contract review. The team chooses a model and demos a readable summary. Later, procurement expects renewal dates in structured fields, legal expects clauses compared against an approved playbook, and the application expects a review-queue label. A good summary does not satisfy those requirements.
+
+Before choosing a model, **decompose the workflow into testable tasks**. Describe what each task does, what information it uses, and what its output must allow the next person or system to do. This makes model comparisons relevant to the work the customer actually needs.
+
+<endIntro />
+
+## How do you describe a task?
+
+A workflow label such as "claims review" hides several possible jobs. Write a short task statement for each distinct job using this structure:
+
+"The AI [action] using [inputs and approved context], produces [output] for [person or system], and meets [success and review requirements]."
+
+Clarify:
+
+* **Action** - Summarize, classify, extract, compare, draft, retrieve, or request an action
+* **Inputs and context** - Source records, documents, approved guidance, and any images, audio, or code
+* **Output and consumer** - The format and fields the next person or system needs, including what happens when information is missing
+* **Success and review** - How correctness is checked, who reviews the result, and which cases require escalation
+* **Frequency and constraints** - Whether the task is one-off or repeated, expected volume, and acceptable delay and cost
+
+## Which task patterns should you look for?
+
+Use patterns to ask questions, then confirm the required behavior with the customer. A single workflow can combine several patterns.
+
+| Task pattern | Requirement to clarify |
+| --- | --- |
+| Summarization or synthesis | Which facts must survive, and how can reviewers check them? |
+| Classification or routing | Which labels are allowed, and where do ambiguous cases go? |
+| Extraction or structuring | Which fields, types, and missing-value rules must downstream code receive? |
+| Drafting or rewriting | Who reads and approves the draft before use? |
+| Reasoning or analysis | Which comparisons or conclusions need evidence and specialist review? |
+| Retrieval-grounded answering | Which approved sources support the answer, and how are gaps handled? |
+| Tool-using workflow support | Which reads or writes are permitted, and what needs approval? |
+| Multimodal, voice, or code work | Which input and output formats, interaction timing, or execution environment are required? |
+| Moderation or safety filtering | Which policy and escalation rules determine an acceptable result? |
+
+See [feeding data to AI](/feed-data-to-ai) for context and retrieval options. Describe the requirement before choosing an implementation pattern.
+
+## What does a decomposed workflow look like?
+
+This fictional claims-review example proposes tasks to support an adjuster. The adjuster remains responsible for claim decisions.
+
+| Task | Required output | Context | Validation and review |
+| --- | --- | --- | --- |
+| Extract claim details | Claim ID, incident date, and requested amount, with source references and missing fields marked | Submitted claim and attachments | Check values against source records; flag conflicts |
+| Compare with policy | Relevant policy passages and a note identifying matches, exceptions, or missing evidence | Extracted details and the applicable approved policy version | Check source support; the adjuster reviews interpretation |
+| Route for review | One permitted queue label and a short reason | Validated details, comparison note, and approved routing rules | Test ambiguous and sensitive cases; unresolved cases go to human review |
+
+The missing discovery question might be: "Which policy version applies, and who owns the routing rules?" Until answered, policy comparison and routing remain assumptions.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "We need the strongest model for claims review. It should read everything and decide what happens next."
+  </>}
+  figurePrefix="bad"
+  figure="A workflow label leaves outputs, evidence, and decision authority undefined"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "First confirm whether we need extraction, policy comparison, routing, or all three. Define each output and its review criteria, then compare model candidates on those tasks. Keep the adjuster responsible for the claim decision."
+  </>}
+  figurePrefix="good"
+  figure="Separate task requirements make the model comparison and human review responsibilities explicit"
+/>
+
+## Does each task need its own model call?
+
+Decompose the work first, then decide whether separate agents, prompts, or models are needed for its tasks. Start with the simplest implementation that meets the requirements. Use ordinary code for deterministic validation and routing rules where possible.
+
+Separate calls when intermediate outputs need independent checks, permissions, or retries, or when measurements justify different model choices. Extra calls add latency, cost, and opportunities to pass an earlier error downstream. Test the complete workflow as well as individual steps.
+
+Use [the model-selection rule](/choosing-large-language-models) to compare candidates against the agreed requirements. Carry unresolved data, access, testing, and ownership questions into an [implementation readiness snapshot](/ai-implementation-readiness-snapshot).
+
+***
+
+### Learn more
+
+* [Choose a Large Language Model for your project](/choosing-large-language-models)
+* [Choose how to feed data to AI](/feed-data-to-ai)
+* [Run evals on AI features](/run-evals-on-ai-features)
+* [Check AI implementation readiness](/ai-implementation-readiness-snapshot)
+* [Building effective agents](https://www.anthropic.com/research/building-effective-agents) - Workflow patterns and when to keep the implementation simple
+
+Adapted from OpenAI course material on task shape and model selection.
