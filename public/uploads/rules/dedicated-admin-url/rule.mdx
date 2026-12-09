@@ -1,0 +1,96 @@
+---
+archivedreason: null
+authors:
+- title: Adam Cogan
+  url: https://www.ssw.com.au/people/adam-cogan
+- title: Tiago Araujo
+  url: https://www.ssw.com.au/people/tiago-araujo
+created: 2012-12-03 03:30:56+00:00
+createdBy: System Account
+createdByEmail: Unknown@ssw.com.au
+guid: d1076fdd-3d24-4bb9-8188-ea8b1d9cf316
+isArchived: false
+lastUpdated: 2015-09-10 23:22:06+00:00
+lastUpdatedBy: William Yin
+lastUpdatedByEmail: WilliamYin@ssw.com.au
+redirects:
+- do-you-know-the-best-way-to-implement-administrators-login
+related:
+- rule: public/uploads/rules/choosing-authentication/rule.mdx
+- rule: public/uploads/rules/do-you-use-separate-administrator-account/rule.mdx
+- rule: public/uploads/rules/multi-factor-authentication-enabled/rule.mdx
+seoDescription: Give administrators a predictable URL like /admin instead of public login links or hidden links, and remember that a URL is never a security control.
+title: Do you provide a dedicated URL for administrator access?
+categories:
+  - category: categories/websites-and-cms/rules-to-better-websites-development.mdx
+  - category: categories/design/rules-to-better-ui-and-ux.mdx
+  - category: categories/infrastructure-and-networking/rules-to-better-security.mdx
+type: rule
+uri: dedicated-admin-url
+---
+
+Public website visitors don't need to sign in, but your administrators do. Give them a predictable URL, like `/admin`, instead of putting an admin login link in front of every visitor or hiding one somewhere on the page.
+
+<endIntro />
+
+## Why a dedicated URL is better UX
+
+* **It's easy to remember** - Admins can type it or bookmark it, on any page and any device
+* **It keeps the public site clean** - Visitors don't see links that aren't meant for them
+* **It's a familiar convention** - Many platforms already use one, e.g. WordPress uses `/wp-admin`
+
+## Avoid public and hidden admin links
+
+An "Admin login" link in the header or footer confuses visitors. They wonder whether they need an account, and some will click it.
+
+Hiding the link doesn't fix that. A tiny dot or an invisible link in the footer is hard for admins to find, impossible to discover for new admins, and fails accessibility, because keyboard and screen reader users can still land on it.
+
+<boxEmbed
+  body={<>
+    The public site's main navigation shows **Home | Services | About | Contact | Admin login** to every visitor.
+  </>}
+  figurePrefix="bad"
+  figure="An admin login link that every visitor sees"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    The footer has a 2-pixel dot after the copyright notice that links to the admin sign-in page.
+  </>}
+  figurePrefix="bad"
+  figure="A hidden link that admins struggle to find"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    Admins go to `https://northwind.com/admin`, which redirects to the sign-in page. The public site has no admin links.
+  </>}
+  figurePrefix="good"
+  figure="A predictable admin URL that keeps the public site clean"
+  style="greybox"
+/>
+
+## A URL is not a security control
+
+<boxEmbed
+  body={<>
+    **Warning:** A dedicated or hidden URL doesn't protect anything. Bots constantly scan websites for common paths like `/admin`.
+  </>}
+  figurePrefix="none"
+  figure=""
+  style="warning"
+/>
+
+The URL is only for convenience. The admin area still needs:
+
+* **Authentication** - See [Do you choose the best authentication method for every situation?](/choosing-authentication)
+* **Multi-factor authentication (MFA)** - See [Do you have MFA enabled?](/multi-factor-authentication-enabled)
+* **Server-side authorization** - Check permissions on every request, not just by hiding links
+* **Role-based access control** - Admins get only the permissions they need, ideally on a [separate administrator account](/do-you-use-separate-administrator-account)
+
+## When a different approach makes sense
+
+* **Signed-in apps** - If users already sign in, show an "Admin" link only to users with the admin role. It's discoverable for the right people and invisible to everyone else.
+* **Larger systems** - A separate admin portal (e.g. `admin.northwind.com`) can make sense when the admin area is big, or needs its own access rules like VPN-only access.
