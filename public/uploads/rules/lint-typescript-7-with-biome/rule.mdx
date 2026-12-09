@@ -1,0 +1,92 @@
+---
+type: rule
+title: Do you lint TypeScript 7 projects with Biome?
+seoDescription: typescript-eslint does not support TypeScript 7, so upgrading breaks npm install. Lint with Biome, which does not need the TypeScript compiler, or run TypeScript 6 beside 7 for ESLint.
+guid: 1b7f51d8-6d2b-444a-8f39-1131503f7634
+uri: lint-typescript-7-with-biome
+created: 2026-12-09T05:17:10.000Z
+authors:
+  - title: Anton Polkanov
+    url: https://www.ssw.com.au/people/anton-polkanov
+  - title: Brook Jeynes
+    url: https://www.ssw.com.au/people/brook-jeynes
+related:
+  - rule: public/uploads/rules/do-you-use-the-code-health-extensions-in-vs-code/rule.mdx
+categories:
+  - category: categories/software-engineering/rules-to-better-typescript.mdx
+archivedreason: null
+isArchived: false
+---
+
+You bump `typescript` to 7 to get the faster native compiler, and the next `npm install` fails. Your ESLint setup is the reason. You can keep ESLint working with a second copy of TypeScript, or you can move linting to a tool that doesn't need the compiler.
+
+<endIntro />
+
+## Why it breaks
+
+typescript-eslint is the parser and rule set that lets ESLint read TypeScript. It calls the TypeScript compiler's JavaScript API to parse code and get type information.
+
+[TypeScript 7.0 ships without that API](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0). The TypeScript team expects a new, different API in 7.1. Until then, typescript-eslint supports only [TypeScript `>=4.8.4 <6.1.0`](https://typescript-eslint.io/users/dependency-versions/#typescript), and its peer dependency enforces that range. The team is [working on 7.1 support](https://github.com/typescript-eslint/typescript-eslint/issues/10940) but has no release date.
+
+So a project with `typescript@7` and `typescript-eslint` fails `npm ci` on the peer conflict. If you force the install, ESLint crashes inside `@typescript-eslint/typescript-estree` ([typescript-eslint#12518](https://github.com/typescript-eslint/typescript-eslint/issues/12518)).
+
+❌ This fails to install:
+
+```json
+"devDependencies": {
+  "eslint": "^10.0.0",
+  "typescript": "^7.0.2",
+  "typescript-eslint": "^8.75.0"
+}
+```
+
+## Option 1 - Run TypeScript 6 beside TypeScript 7 for ESLint
+
+The TypeScript team publishes `@typescript/typescript6` for tools that still need the 6.0 API. Install it under the `typescript` name so typescript-eslint finds it, and install TypeScript 7 under another name for builds:
+
+```json
+"devDependencies": {
+  "@typescript/native": "npm:typescript@^7.0.2",
+  "typescript": "npm:@typescript/typescript6@^6.0.2"
+}
+```
+
+This keeps every ESLint rule and plugin you have. The cost is two compilers in the project. ESLint checks types with TypeScript 6 while your build uses 7, so make sure every script calls the compiler you mean it to.
+
+## Option 2 - Lint with Biome (recommended)
+
+[Biome](https://biomejs.dev/) is a linter and formatter with its own TypeScript parser. Its [type-aware rules do not rely on the TypeScript compiler](https://biomejs.dev/blog/biome-v2/), so you can lint without installing the `typescript` package at all, and a TypeScript upgrade can't break your linting.
+
+✅ This installs cleanly, and TypeScript 7 builds the app while Biome lints it:
+
+```json
+"devDependencies": {
+  "@biomejs/biome": "2.6.10",
+  "typescript": "^7.0.2"
+}
+```
+
+To switch:
+
+1. Install Biome: `npm install -D -E @biomejs/biome`
+2. Port your ESLint config: `npx biome migrate eslint --write`. It copies rules, overrides and ignore patterns into `biome.json`. Rules from ESLint plugins need to be set by hand ([Migrate from ESLint](https://biomejs.dev/guides/migrate-eslint-prettier/#migrate-from-eslint))
+3. Check `biome.json` turns on the rule groups you want. The migration sets the preset to `none`, so only the rules it copied run
+4. Swap `eslint` for `biome lint` in `package.json` scripts and CI. `biome ci` also checks formatting, so use it only once Biome formats your code too, or turn its formatter off while Prettier still does
+5. Change `eslint-disable` comments to `biome-ignore` comments. Biome [requires a reason](https://biomejs.dev/guides/suppressions/) on each one
+6. Remove `eslint`, `typescript-eslint`, the ESLint plugins and `eslint.config.js`
+
+<boxEmbed
+  style="info"
+  body={<>
+    **Check what you would lose first.** Biome's type inference is not a full type checker. At its 2.0 release it caught [about 75% of the floating promises](https://biomejs.dev/blog/biome-v2/) typescript-eslint finds. Biome also cannot run ESLint plugins: it has [its own plugin system](https://biomejs.dev/guides/plugins/), so a plugin rule has to be rewritten. If your team relies on many type-aware rules, or on a plugin Biome has no equivalent for, use Option 1 until typescript-eslint supports TypeScript 7.
+  </>}
+  figurePrefix="none"
+  figure="Biome covers most, not all, of what ESLint did"
+/>
+
+## Checklist
+
+* Your linter installs cleanly with TypeScript 7 (`npm ci` passes)
+* CI runs the same lint command you run locally
+* Each rule ESLint used to enforce is either on in `biome.json` or deliberately dropped
+* Every suppression comment says why it is there
