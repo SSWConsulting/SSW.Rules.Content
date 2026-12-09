@@ -19,29 +19,33 @@ related:
 - rule: public/uploads/rules/do-you-know-which-version-of-jquery-to-use/rule.mdx
 - rule: public/uploads/rules/do-you-use-hyperlinks-instead-of-javascript-to-open-pages/rule.mdx
 seoDescription: Do you use Bundling and/or AMD to improve JavaScript performance?
-title: Do you use Bundling and/or AMD
+title: Do you use Bundling and/or AMD?
 categories:
   - category: categories/software-engineering/rules-to-better-javascript-and-jquery.mdx
 type: rule
 uri: do-you-use-bundling-and-or-amd
 ---
 
-Minification and modules are techniques to improve JavaScript performance. They can both be used with vanilla JavaScript and with TypeScript
+Minification and modules are techniques to improve JavaScript performance. They can both be used with vanilla JavaScript and with TypeScript.
 
 <endIntro />
 
-### Modules
+## Modules
 
 Splitting your JavaScript into small inter-dependent modules lets the browser load only what a page needs. Native ES Modules (`import` / `export`) are the standard way to do this today and are supported directly by modern browsers and bundlers. The older AMD format and its popular implementation RequireJS have largely been replaced by ES Modules.
-**✅ Pro: Only the modules you need are loaded**  
-**❌ Con: Requesting many small modules separately adds overhead, so bundle them for production**  
 
-### Bundling and Minification
+| ✅ Pros | ❌ Cons |
+| --- | --- |
+| Only the modules a page needs are loaded | Requesting many small modules separately adds overhead, so bundle them for production |
+
+## Bundling and minification
 
 This is a server side technique that combines and optimises client side files into single, optimised downloads.
 
-ASP.NET Core provides server-side bundling and minification support, as outlined here: [Bundle and minify static assets in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/client-side/bundling-and-minification).
+ASP.NET Core provides server-side bundling and minification support, as outlined here: [Bundle and minify static assets in ASP.NET Core](https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification?WT.mc_id=WDIT-MVP-33518).
 
 ASP.NET Core also supports bundling and minification through modern build tooling and bundlers such as webpack, Vite, or esbuild.
-**✅ Pro: Fewer Http requests and smaller files**  
-**❌ Con: All client side modules are included in a single download**
+
+| ✅ Pros | ❌ Cons |
+| --- | --- |
+| Fewer HTTP requests and smaller files | All client side modules are included in a single download |
