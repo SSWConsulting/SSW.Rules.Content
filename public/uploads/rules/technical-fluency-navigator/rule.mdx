@@ -1,0 +1,112 @@
+---
+type: rule
+title: Do you prepare a technical fluency navigator before AI discovery conversations?
+seoDescription: Prepare a one-page AI discovery aid to separate user experience, capabilities, and operations, ask better questions, and identify when specialist validation is needed.
+guid: e5976822-a009-43b3-80ce-0c5de18dacf5
+uri: technical-fluency-navigator
+created: 2026-12-09T01:09:54.789Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/prepare-for-initial-meetings/rule.mdx
+  - rule: public/uploads/rules/chatgpt-vs-gpt/rule.mdx
+  - rule: public/uploads/rules/feed-data-to-ai/rule.mdx
+  - rule: public/uploads/rules/manage-security-risks-when-adopting-ai-solutions/rule.mdx
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-ai.mdx
+archivedreason: null
+isArchived: false
+---
+
+A customer asks for an AI assistant, and the conversation jumps straight to a product demo. The team has not established whether it needs to answer questions, update customer records, or run without someone watching. The team recommends a tool before understanding the work.
+
+Prepare a **technical fluency navigator**: a one-page note with the questions, assumptions, and unresolved decisions you need for the conversation. Use it before AI discovery, solution reviews, or implementation handoffs. It helps you identify a plausible starting route and what needs validation before you recommend it.
+
+<endIntro />
+
+## What should your navigator contain?
+
+Use the 4 sections below to record what you know, mark assumptions, and leave unknowns as questions. Keep architecture documents and implementation plans separate from this preparation note.
+
+### 1. What conversation are you preparing for?
+
+Complete these sentences:
+
+* My role most often needs technical fluency when...
+* The conversation I am preparing for is...
+* The stakeholders I need to help are...
+
+For example, a consultant may need to turn a workflow problem into discovery questions. An architect may need to identify constraints and validation work. An implementation practitioner may need to check readiness for a handoff.
+
+Rate your confidence as Low, Medium, or High for each decision below, and for explaining tradeoffs. Choose one Low or Medium area to strengthen before the meeting.
+
+### 2. Which decisions do you need to separate?
+
+Record one preliminary note for each axis. Choosing a user experience does not settle the architecture or operating controls.
+
+| Decision | Question to ask | Notes to capture |
+| --- | --- | --- |
+| User or product surface | Where will the person or workflow primarily operate? | Interactive chat, delegated work across apps, a coding environment, or a custom application or process |
+| Capability or architecture | What must the system do? | Required context, retrieval, tools, structured outputs, code execution, or workflow coordination |
+| Deployment and operations | Where and how will it run and be controlled? | Hosting, identity, permissions, approvals, retention, logging, human review, monitoring, and support ownership |
+
+Use the existing [AI tool selection guide](/chatgpt-vs-gpt) for surface choices and [data access guidance](/feed-data-to-ai) for context and retrieval choices. Keep product comparisons out of your navigator unless they answer a specific discovery question.
+
+### 3. Which discovery questions will you reuse?
+
+Start with these 4 questions and adapt them to the stakeholder:
+
+* **Workflow and outcome** - Who does the work today, what output do they need, and how will they judge success?
+* **Surface** - Where should people use the solution, and which steps should they delegate?
+* **Capability** - What information must it access, what output must it produce, and what actions must it take?
+* **Operations** - Who can approve actions, who reviews failures, and who owns monitoring and support?
+
+Ask follow-up questions for the unknowns in your deployment and operations notes. Record the answer or the person who will validate it.
+
+### 4. Which tradeoffs and escalation signals matter?
+
+Choose 2 tradeoffs relevant to the conversation: speed versus control, quality versus cost or latency, automation versus oversight, or simplicity versus integration depth.
+
+Also name 2 situations where you need specialist input. Look for:
+
+* Sensitive data, security, privacy, compliance, or residency requirements
+* Writes to business systems or actions visible to customers
+* Complex integrations, unclear architecture, or uncertain tool permissions
+* Unresolved approval rules, auditability, evaluation criteria, monitoring, or support ownership
+
+Record who needs to validate each issue and what evidence is missing. Follow the existing [AI security guidance](/manage-security-risks-when-adopting-ai-solutions) for the controls themselves.
+
+## What does a useful navigator look like?
+
+The following is a fictional preparation note for a support-team discovery meeting:
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Role and focus:** As a solution consultant, help the support lead explore drafting replies from approved help articles. Success means less drafting time with replies that pass the team's accuracy review.
+
+    **Three decisions:** The likely surface is the existing support application. The workflow may require article retrieval and draft generation. Validate whether access can follow each user's permissions and whether drafts can stay unsent until approved.
+
+    **Questions:** Which replies take longest? Must staff stay in the support application? Which sources are approved? Who approves a reply and supports the integration?
+
+    **Tradeoffs and escalation:** Weigh integration effort against convenience, and automation against review effort. Ask a security specialist to validate customer-data access and an integration specialist to validate ticket updates.
+  </>}
+  figurePrefix="good"
+  figure="A short preparation note identifies a candidate route and the questions that could change it"
+/>
+
+Finish with: "Based on what I know, the likely surface is [surface], the workflow may require [capabilities], and I need to validate [open questions] in deployment and operations before recommending this route."
+
+Update the note after discovery. Carry unresolved questions into the review or handoff with a named owner.
+
+***
+
+### Learn more
+
+* [Prepare for an initial meeting](/prepare-for-initial-meetings)
+* [Choose between AI chat, coding agents, always-on agents, and APIs](/chatgpt-vs-gpt)
+* [Choose how to feed data to AI](/feed-data-to-ai)
+* [Manage security risks when adopting AI solutions](/manage-security-risks-when-adopting-ai-solutions)
+
+Adapted from OpenAI's Technical Fluency Navigator course exercise.
