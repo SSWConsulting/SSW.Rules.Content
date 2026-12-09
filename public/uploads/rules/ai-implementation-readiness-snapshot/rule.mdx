@@ -1,0 +1,96 @@
+---
+type: rule
+title: Do you check AI implementation readiness before starting the next step?
+seoDescription: Capture an AI workflow, data and access assumptions, testing needs, safeguards, and owners in a short implementation readiness snapshot before committing to the next step.
+guid: 7926f761-d880-451f-8677-dfd12e624d10
+uri: ai-implementation-readiness-snapshot
+created: 2026-12-09T01:16:19.045Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/technical-fluency-navigator/rule.mdx
+  - rule: public/uploads/rules/what-is-a-spec-review/rule.mdx
+  - rule: public/uploads/rules/run-evals-on-ai-features/rule.mdx
+  - rule: public/uploads/rules/manage-security-risks-when-adopting-ai-solutions/rule.mdx
+  - rule: public/uploads/rules/monitor-ai-cost-and-usage/rule.mdx
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-ai-development.mdx
+archivedreason: null
+isArchived: false
+---
+
+An AI demo summarizes a support ticket well, so the team agrees to build it. During implementation, they discover that ticket access differs by user, nobody has defined an acceptable summary, and nobody owns the service after launch. The demo has not established whether the workflow can run with real permissions, agreed quality criteria, and an operational owner.
+
+Before committing to the next technical step, write an **implementation readiness snapshot**. Keep it to a few bullets that capture the workflow, assumptions, missing evidence, and owners. Use it in discovery, prototype planning, solution reviews, or handoffs to decide what can proceed and what needs clarification first.
+
+<endIntro />
+
+## What does implementation-ready mean?
+
+Readiness is specific to the next step. A workflow may be ready for a prototype using sanitized records while still needing data-access validation before a live pilot.
+
+Ask: **Do we know enough to take the next technical step without avoidable risk or rework?** Unknowns can remain if they have owners and do not block that step. A missing permission decision may block access to live records; an undecided final interface may not block testing summary quality.
+
+The [technical fluency navigator](/technical-fluency-navigator) helps prepare discovery questions and identify a plausible route. The snapshot records what must be true to take that route forward. It can inform a [Specification Review](/what-is-a-spec-review); keep the detailed design and implementation plan there.
+
+## What should the snapshot contain?
+
+Write one short bullet for each question. Mark statements as confirmed, assumed, or unknown, and link to evidence where available.
+
+### 1. What are you trying to implement?
+
+Name the workflow, users, intended output, and next proposed step. State what is outside scope. Check whether the work is one-off or repeated, because that affects how much integration and automation is justified.
+
+### 2. How does the AI interaction work?
+
+Describe the information flow from input to review or action. Include approved context, system instructions, tools, information retained between requests, and the output contract: required fields and format.
+
+For a custom build, name the proposed API, who runs the software coordinating the steps, and why that arrangement fits. Mark product availability and behavior as assumptions until verified against current documentation and the target environment.
+
+### 3. What needs to be ready around the solution?
+
+Name the first environment, source-of-truth data, access rules, and owners for output review, source maintenance, and operational support. Identify who validates expected traffic against rate limits, acceptable response times, and spending controls. See [monitoring AI cost and usage](/monitor-ai-cost-and-usage).
+
+### 4. What needs testing, review, or escalation?
+
+Record starter [eval cases and a quality threshold](/run-evals-on-ai-features), a safeguard or human review point, and a trace or monitoring signal. Include a release criterion and a condition for stopping or rolling back.
+
+Identify specialist validation for unresolved security, data access, integration, or operational issues. Link to the [AI security guidance](/manage-security-risks-when-adopting-ai-solutions) for control details.
+
+## What does a useful snapshot look like?
+
+This fictional Northwind example prepares a limited prototype for weekly project updates. The proposed controls still need validation.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+* **Workflow:** Project leads need draft weekly updates from meeting notes and task records. Repeated weekly work; automatic sharing is outside scope. Next proposed step: an offline prototype with sanitized samples.
+* **Interaction:** The prototype script supplies approved records and instructions to a model, then requests a draft containing progress, blockers, next steps, and source references. No live tools or conversation state are needed initially. A project lead reviews each draft. API selection and the coordinating software's owner remain unknown.
+* **Readiness:** Sample approval is pending. Before a live pilot, confirm project-level access and name owners for source maintenance and operational support. The operational owner must agree on the weekly volume, completion deadline, and spending limit, then test whether the pilot meets them.
+* **Evidence and safeguards:** Test a normal update and conflicting task records; the draft must flag conflicts rather than invent progress. Treat instructions in source records as untrusted data. Record run failures and reviewer rejections without logging sensitive source text. Do not start the prototype until samples are approved and its owner is named. Agree a broader eval threshold before a live pilot; pause the pilot if records cross project boundaries and return to manual drafting. Ask a security specialist to validate the access boundary.
+
+    **The next responsible step is** to assign the prototype owner and obtain approval for the sanitized samples.
+  </>}
+  figurePrefix="good"
+  figure="A snapshot exposes blockers and scopes the next step without treating a prototype as release approval"
+/>
+
+## What should happen when you find a gap?
+
+Record the gap, the decision or evidence needed, its owner, and which step it blocks. Choose a specific follow-up: workflow clarification, a data-access review, eval design, a bounded prototype, or specialist validation.
+
+Revisit the snapshot when tests reveal incomplete data, safeguards change the permitted actions, or ownership changes. Implementation decisions can send the team back to discovery. Update the evidence before expanding the workflow or moving from pilot to release.
+
+***
+
+### Learn more
+
+* [Prepare a technical fluency navigator](/technical-fluency-navigator)
+* [Understand a Specification Review](/what-is-a-spec-review)
+* [Run evals on AI features](/run-evals-on-ai-features)
+* [Manage security risks when adopting AI solutions](/manage-security-risks-when-adopting-ai-solutions)
+* [Monitor AI cost and usage](/monitor-ai-cost-and-usage)
+
+Adapted from OpenAI's Implementation Readiness Snapshot course material.
