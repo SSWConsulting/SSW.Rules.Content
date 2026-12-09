@@ -1,62 +1,63 @@
 ---
-seoDescription: Discover when to use Microsoft Dataverse over SQL for your business needs—whether it's app integration, scalability, or security.
+seoDescription: Know when to store your data in Microsoft Dataverse and when SQL is the better choice, based on app integration, queries, scale, cost, and ownership.
 type: rule
-related:
-  - rule: public/uploads/rules/power-platform-vs-custom-development/rule.mdx
-title: Do you know when to choose Microsoft Dataverse over traditional databases
-  (SQL)?
+title: Do you know when to use Dataverse instead of SQL?
 categories:
   - category: categories/business-applications/rules-to-better-power-apps.mdx
 uri: when-to-use-dataverse
+related:
+  - rule: public/uploads/rules/power-platform-vs-custom-development/rule.mdx
+  - rule: public/uploads/rules/build-cost-effective-power-apps/rule.mdx
+  - rule: public/uploads/rules/the-difference-between-canvas-apps-and-model-driven-apps/rule.mdx
 authors:
   - title: Warwick Leahy
     url: https://www.ssw.com.au/people/warwick-leahy
 created: 2023-09-25T02:27:31.014Z
 guid: beb12c5b-b211-4862-ae6a-fd92aa3e8c33
 ---
-In the realm of digital solutions, data storage and management remain critical. Microsoft Dataverse, part of the Power Platform suite, offers an integrated data service with enhanced features compared to traditional relational databases like SQL. Making an informed decision between the two can significantly impact your business operations and digital strategy. Here's a guide to help you navigate this choice.
+
+Microsoft Dataverse is the database built into Power Platform. It gives you security, auditing, and a ready-made data model with no setup, but it isn't a replacement for SQL. Pick the wrong one and you either rebuild what Dataverse gives you for free, or pay a lot to store data that belongs in SQL.
 
 <endIntro />
 
-## Criteria
+## Compare the options
 
-* Integrated app development
-* Security and compliance requirements
-* Development speed and ease
-* Custom data modeling needs
-* Integration with other tools and systems
-* Scalability and performance
+| Criterion | Dataverse fits when... | SQL (e.g. Azure SQL) fits when... |
+| --- | --- | --- |
+| **Apps** | You're building Power Apps (especially model-driven apps) or Dynamics 365 | You're building custom apps in code |
+| **Security** | You want role-based security, auditing, and data policies built in | You'll design and manage security yourself |
+| **Data model** | Standard tables and relationships are enough | You need a custom schema, stored procedures, or fine-tuned indexes |
+| **Queries and reporting** | Simple filtering and views | Complex queries, joins, and direct SQL access |
+| **Integrations** | You mostly integrate with Microsoft 365, Dynamics 365, and Power Platform | You integrate with many non-Microsoft systems |
+| **Scale** | Moderate data volumes and request rates | Very large datasets or high transaction rates |
+| **Cost** | Your licenses include enough Dataverse capacity | You'd need to buy a lot of extra capacity |
+| **Ownership** | Lock-in to Power Platform is acceptable | You need full control of the database |
 
----
+## Check the storage cost and limits
 
-## Consider using Microsoft Dataverse when
+* **Storage** - Dataverse storage is sold as capacity, and extra capacity usually costs much more per GB than Azure SQL. Check your entitlement before storing large or historical data ([Dataverse capacity storage](https://learn.microsoft.com/power-platform/admin/capacity-storage?WT.mc_id=WDIT-MVP-33518))
+* **Request limits** - Dataverse doesn't scale without limits. It applies service protection limits and returns errors when an app sends too many requests too quickly ([Service protection API limits](https://learn.microsoft.com/power-apps/developer/data-platform/api-limits?WT.mc_id=WDIT-MVP-33518))
 
-* **Integrated app development** - If you aim to develop applications with tight integration to your data using Power Apps or other Power Platform components
+<boxEmbed
+  body={<>
+    An internal team tracks customer onboarding in a model-driven Power App. The data lives in Dataverse, with security roles and auditing set up in a day.
+  </>}
+  figurePrefix="good"
+  figure="A good fit for Dataverse"
+  style="greybox"
+/>
 
-* **Robust security and compliance** - If you're looking for built-in security measures and tools that align with compliance standards and guidelines set by Microsoft
+<boxEmbed
+  body={<>
+    Millions of rows of sales history are loaded into Dataverse so Power BI can report on them. Storage costs climb, and complex queries are slow and hard to write.
+  </>}
+  figurePrefix="bad"
+  figure="A poor fit for Dataverse - this data belongs in SQL"
+  style="greybox"
+/>
 
-* **Rapid application deployment** - When the need for quick application deployment and prototyping is high, leveraging Dataverse's built-in capabilities can be beneficial
+## Use both when it makes sense
 
-* **Out-of-the-box data modeling** - If you want to avoid the intricacies of custom data model design and prefer using pre-defined templates and structures
+It doesn't have to be one or the other. With [virtual tables](https://learn.microsoft.com/power-apps/maker/data-platform/create-virtual-tables-using-connectors?WT.mc_id=WDIT-MVP-33518), a Power App can work with data that stays in SQL Server as if it were in Dataverse.
 
-* **Seamless integration with Microsoft tools** - If your operations heavily depend on Microsoft solutions like Dynamics 365, Office 365, or other Power Platform services
-
-* **Automatic scalability** - If you want a solution that auto-scales based on demand without manual interventions
-
----
-
-## Opt for traditional databases (e.g. SQL) when
-
-* **Custom data architecture** - If you require deep customization in your data architecture beyond what Dataverse templates offer
-
-* **Direct SQL access and complex queries** - When you need to perform complex SQL queries, optimizations, and have direct database access for intricate operations
-
-* **Interoperability with diverse systems** - If your ecosystem consists of diverse non-Microsoft tools, and integration between them and the database is crucial
-
-* **High transaction rates** - If your operations involve a very high number of transactions per second and demand impeccable performance at scale
-
-* **Very large datasets** - When dealing with extensive datasets that require intricate management, optimizations, and storage solutions
-
----
-
-Both Microsoft Dataverse and traditional databases like SQL have their unique advantages. By assessing your business needs against the criteria listed above, you can ascertain the best fit for your organization's data management requirements.
+For the wider choice between Power Platform and code, see [Do you know when to use Power Platform instead of custom development?](/power-platform-vs-custom-development).
