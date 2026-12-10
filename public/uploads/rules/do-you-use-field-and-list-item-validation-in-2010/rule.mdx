@@ -1,5 +1,5 @@
 ---
-archivedreason: null
+archivedreason: SharePoint 2010 reached end of support in April 2021, so this version-specific guidance is obsolete. Column and list validation still exist in SharePoint Online.
 authors:
 - title: Adam Cogan
   url: https://www.ssw.com.au/people/adam-cogan
@@ -7,7 +7,7 @@ created: 2009-12-10 03:46:49+00:00
 createdBy: SSW2000\BriteCheng
 createdByEmail: BriteCheng@ssw.com.au
 guid: 3d380832-e28b-46a4-bcb2-4d0b92fb866d
-isArchived: false
+isArchived: true
 lastUpdated: 2013-05-03 21:10:04+00:00
 lastUpdatedBy: Tiago Araujo
 lastUpdatedByEmail: TiagoAraujo@ssw.com.au
@@ -15,12 +15,16 @@ redirects:
 - do-you-use-field-and-list-item-validation-(in-2010)
 seoDescription: SharePoint 2010 developers use field and list item validation to ensure
   data accuracy, preventing incorrect information from being added or updated.
-title: Do you use field and list item validation (in 2010)
+title: Do you use field and list item validation in SharePoint 2010?
 categories:
   - category: categories/business-applications/rules-to-better-sharepoint-for-developers.mdx
 type: rule
 uri: do-you-use-field-and-list-item-validation-in-2010
 ---
+
+Use SharePoint's built-in field and list item validation instead of writing custom code to check the data users enter.
+
+<endIntro />
 
 ```csharp
 class CreateShoppingListHandler : SPItemEventReceiver
@@ -42,15 +46,15 @@ class CreateShoppingListHandler : SPItemEventReceiver
 }
 ```
 
-**Bad example: using custom code – creating a custom event receiver on the item (the item adding event or item updating event)**
-
-<endIntro />
+**❌ Figure: Bad example - Custom code in an event receiver (ItemAdding or ItemUpdating) to validate the item**
 
 <imageEmbed
-  alt="Image"
+  alt="SharePoint 2010 list validation settings with a formula comparing the Price and Cost columns"
   size="large"
-  showBorder={false}
+  showBorder={true}
   figurePrefix="good"
-  figure="Using no code – just using the field validation on a list. A demo of this from Andrew Connell on http://channel9.msdn.com/learn/courses/SharePoint2010Developer/ListsAndSchemas/FieldandListItemValidation/"
+  figure="No code - Using the built-in validation settings on the list"
   src="/uploads/rules/do-you-use-field-and-list-item-validation-in-2010/ListValidation.jpg"
 />
+
+Watch [Andrew Connell's demo of field and list item validation](http://web.archive.org/web/20110222150535/http://channel9.msdn.com:80/Learn/Courses/SharePoint2010Developer/ListsAndSchemas/FieldandListItemValidation) (archived Channel 9 page).
