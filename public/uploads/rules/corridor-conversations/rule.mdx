@@ -9,8 +9,11 @@ guid: baa5c57c-a2e9-4010-aff8-b468cccd3efc
 redirects: []
 related:
 - rule: public/uploads/rules/give-people-two-doors/rule.mdx
-seoDescription: Informally address budget, technology and infrastructure concerns
-  during spec reviews to avoid surprises.
+- rule: public/uploads/rules/document-discoveries/rule.mdx
+- rule: public/uploads/rules/as-per-our-conversation-emails/rule.mdx
+- rule: public/uploads/rules/end-conversations-with-an-action/rule.mdx
+- rule: public/uploads/rules/warn-then-call/rule.mdx
+seoDescription: Raise budget, scope and technology concerns informally before a formal meeting, so nobody gets surprised when decisions are made.
 title: Do you have corridor conversations?
 categories:
   - category: categories/client-engagement/rules-to-better-specification-reviews.mdx
@@ -19,31 +22,55 @@ type: rule
 uri: corridor-conversations
 ---
 
-The hallway is your friend. It's a place where you can gather a lot of information informally.
-
-Formal meetings can have a "Us vs Them" feel - While the information collected and the conclusions of the Spec Review are presented formally at the end of the Review, it is important that the consultants convey key points to the client as they emerge through the course of the Review. The formal presentation is **not** the time to be presenting new information to the client.
+The hallway is your friend. A quick, informal chat before a formal meeting lets you raise concerns early, gather information, and avoid nasty surprises.
 
 <endIntro />
 
+Formal meetings can feel like "us vs them". If the first time someone hears about extra cost or a scope change is in a formal presentation, they feel ambushed, and the discussion can quickly get heated.
 
 <imageEmbed
-  alt="Image"
-  size="medium"
+  alt="A woman with her hands up and a shocked expression"
+  size="small"
   showBorder={true}
   figurePrefix="none"
-  figure="Use corridor conversations to prevent nasty surprises"
-  src="/uploads/rules/corridor-conversations/ProjectManagement_Suprise.jpg"
+  figure="Nobody likes being surprised in a formal meeting"
+  src="/uploads/rules/corridor-conversations/surprised-client.jpg"
 />
 
+Instead, raise the key points informally as they come up. By the time of the formal meeting, everyone already knows the issues, and the meeting can focus on agreeing on the next steps.
 
-Addressing key potential sticking points of budget and technology informally during the course of the Spec Review relieves the potential for unwelcome surprises during the Spec Review presentation. Canvassing the issues beforehand in casual 'corridor conversations' clears the decks for an agreement, rather than increasing the risk of heated discussions if you surprise a client at a formal meeting.
+For example, during a Spec Review the findings are presented formally at the end, but the consultants should share key points with the client as they emerge. The final presentation is **not** the time to present new information.
 
-Some other topics that should have corridor conversations are:
+## What to raise in a corridor conversation
 
-- Estimated Cost and Time
-- Key Technologies
-- Key Infrastructure
+* Estimated cost and time
+* Scope changes
+* Key technologies
+* Key infrastructure
+* Anything the other person might disagree with
 
-For example, ask the client _"...building the cube will add around 2 months of development time, shall we leave this out of the current scope, or do you want it in?"_
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Consultant (in the final presentation):** Also, the reporting module will add another 2 months, so the total estimate is now 6 months.
+  </>}
+  figurePrefix="bad"
+  figure="The client hears about a big change for the first time in front of everyone"
+/>
 
-Ensure that any [discoveries or decisions are properly documented](/document-discoveries).
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Consultant (over coffee, earlier in the week):** Quick heads-up, the reporting module will add around 2 months. Should we keep it in this phase or move it to phase 2?
+  </>}
+  figurePrefix="good"
+  figure="The client gets time to think, and the decision is already made before the formal meeting"
+/>
+
+## Remote teams
+
+You don't need a real corridor. A quick Teams call or chat message does the same job. See [Do you warn then call?](/warn-then-call)
+
+## Follow up in writing
+
+An informal chat is easy to forget or remember differently. Confirm what you agreed with a quick ["As per our conversation" email](/as-per-our-conversation-emails), and make sure any [discoveries or decisions are properly documented](/document-discoveries).
