@@ -1,0 +1,89 @@
+---
+type: rule
+title: Do you write technical instructions using PARA and Simplified Technical English (ASD-STE100)?
+uri: use-para-and-simplified-technical-english
+categories:
+  - category: categories/communication/rules-to-better-communication.mdx
+authors:
+  - title: Knox Hart
+    url: 'https://github.com/Tailor-AUS'
+related:
+  - rule: public/uploads/rules/do-not-bury-your-headline/rule.mdx
+  - rule: public/uploads/rules/less-is-more/rule.mdx
+  - rule: public/uploads/rules/f-shaped-pattern/rule.mdx
+guid: c4b7f820-6e31-4a9b-9d2e-5f18c3a94e12
+seoDescription: Write unambiguous operational tasks and AI agent prompts by combining the PARA structure (Problem, Action, Result, Ask) with ASD-STE100 Simplified Technical English.
+created: 2026-12-12T09:18:00.000Z
+---
+
+Complex engineering handovers, incident follow-ups, and AI agent instructions often fail because they mix background chatter, idioms, passive voice, and buried requests.
+
+Combining the **PARA** structure (**Problem, Action, Result, Ask**) with **ASD-STE100 Simplified Technical English** eliminates ambiguity so both engineers and AI agents execute the exact action on the first pass.
+
+<endIntro />
+
+### 1. Structure the message with PARA
+
+Place your headline first ([don't bury your headline](/do-not-bury-your-headline)), then organize the body into four scannable sections:
+
+* **Problem** – State the exact fault, risk, or constraint in 1–2 sentences.
+* **Action** – State the exact change ("from X to Y") using numbered steps.
+* **Result** – State the measurable end state after the action completes.
+* **Ask** – State the specific decision, confirmation, or reply needed (e.g., "Reply Done" or Yes/No).
+
+### 2. Write every sentence in ASD-STE100 Simplified Technical English
+
+Originally built for aerospace maintenance manuals where misreading a step causes failure, **ASD-STE100** works just as well for DevOps, architecture changes, and LLM prompts:
+
+* **Keep sentences short** – Maximum 20 words for instructions, 25 words for descriptions.
+* **Use active voice** – Name the actor and use a direct verb ("Move the service", not "The service should be moved").
+* **One instruction per sentence** – Never chain unrelated actions with nested clauses.
+* **Remove idioms, metaphors, and contractions** – Write "does not" instead of "doesn't", and "stop the service" instead of "pull the plug".
+* **Use one word per concept** – Do not alternate between "server", "box", "node", and "host" for the same machine.
+
+### Example
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Hey Bob,
+
+    Just a quick heads up that because my laptop rebooted earlier, the dev VM dropped off the network and kind of highlighted that we haven't really cut the cord yet even though the new failover is working nicely. Whenever you get a natural pause today it'd be awesome if we could shift the coordinator stuff and preview ports over to build-01 so we don't keep getting bitten by Windows restarts, and let me know if you want a hand syncing the folder first?
+
+    Cheers!
+  </>}
+  figurePrefix="bad"
+  figure="Wall of text, buried ask, metaphors ('cut the cord', 'bitten'), and multiple ideas packed into one sentence"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Hi Bob,
+
+    **Please move the build coordinator from `dev-vm` to `build-01` so the pipeline does not depend on a workstation.**
+
+    **Problem:**
+    `build-01` and `build-02` now switch automatically to backup internet when the workstation stops. However, `dev-vm` still runs on the workstation, so workstation restarts stop the coordinator and preview servers.
+
+    **Action — change from `dev-vm` to `build-01`:**
+    1. Move the coordinator service and `~/pipeline-config/` to `build-01`.
+    2. Move the `:8080` and `:8443` preview servers to `build-01`.
+    3. Reply **Done** when we can stop `dev-vm`.
+
+    **Result:**
+    The complete build pipeline runs on `build-01` and `build-02` with zero dependency on the workstation.
+
+    **Ask:**
+    1. Do you want me to copy `~/pipeline-config/` to `build-01` first? (Yes / No)
+
+    Thanks,
+    Alex
+  </>}
+  figurePrefix="good"
+  figure="Clear headline, PARA sections, numbered actions, and short active ASD-STE100 sentences"
+/>
+
+### Why this also improves AI agent reliability
+
+LLMs and coding agents perform significantly better on ASD-STE100 + PARA instructions: short active verbs, consistent terminology, and explicit "from X to Y" steps reduce hallucinated scope and prevent missed acceptance criteria.
