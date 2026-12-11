@@ -1,0 +1,72 @@
+---
+seoDescription: Know when Microsoft Power Platform is the right fit and when custom development is better, based on users, licensing, complexity, scale, and your Microsoft ecosystem.
+type: rule
+title: Do you know when to use Power Platform instead of custom development?
+categories:
+  - category: categories/business-applications/rules-to-better-power-apps.mdx
+uri: power-platform-vs-custom-development
+redirects:
+  - when-to-use-low-code
+related:
+  - rule: public/uploads/rules/when-to-use-dataverse/rule.mdx
+  - rule: public/uploads/rules/build-cost-effective-power-apps/rule.mdx
+  - rule: public/uploads/rules/low-code-and-ai/rule.mdx
+authors:
+  - title: Warwick Leahy
+    url: https://www.ssw.com.au/people/warwick-leahy
+created: 2023-09-25T23:35:23.742Z
+guid: 5ace8207-96e0-4407-ac9c-6a480f876512
+---
+
+Microsoft Power Platform lets you build apps and automations much faster than writing custom code. But it isn't the right tool for every job. Choosing wrong means either paying for a custom build you didn't need, or hitting the platform's limits halfway through a project.
+
+<endIntro />
+
+## Compare the options
+
+| Criterion | Power Platform fits when... | Custom development fits when... |
+| --- | --- | --- |
+| **Users** | Internal staff, usually tens to hundreds | Public-facing, or thousands of users |
+| **Licensing** | Users already have suitable Microsoft 365 or Power Apps licenses | Per-user licensing would cost more than building it |
+| **Timeline** | You need a working app in days or weeks | You can invest in a longer build |
+| **Data** | A standard model in Dataverse or SharePoint is enough | You need a custom data architecture (see [Do you know when to use Dataverse instead of SQL?](/when-to-use-dataverse)) |
+| **Logic** | Forms, approvals, and simple business rules | Complex algorithms, calculations, or workflows |
+| **UI/UX** | A standard business UI is fine | You need a custom, polished, or branded experience |
+| **Scale and performance** | Moderate data volumes and usage | High transaction rates or large datasets |
+| **Ecosystem** | You already rely on Microsoft 365, Dynamics 365, or Azure | You mostly use non-Microsoft tools |
+| **Ownership** | Vendor lock-in to Microsoft is acceptable | You need to own the code and host it anywhere |
+
+## Check the licensing cost
+
+Power Platform is not always the cheaper option. Per-user licenses and premium connectors add up quickly as the number of users grows, and can cost more than a custom build over time. See [Do you build cost-effective Power Apps?](/build-cost-effective-power-apps).
+
+<boxEmbed
+  body={<>
+    A leave request app for 50 staff who already use Microsoft 365. Built in Power Apps with an approval flow in Power Automate in a couple of weeks.
+  </>}
+  figurePrefix="good"
+  figure="A good fit for Power Platform"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    A customer booking website for 10,000 public users, with a custom design and online payments. Built in Power Apps, it costs more in licenses and still can't deliver the UI the business wants.
+  </>}
+  figurePrefix="bad"
+  figure="A poor fit for Power Platform"
+  style="greybox"
+/>
+
+## Consider a hybrid approach
+
+It doesn't have to be one or the other. Many projects use Power Apps for the UI and Azure Functions or custom connectors for the complex parts. Microsoft calls this [fusion development](https://learn.microsoft.com/power-apps/guidance/fusion-dev-ebook?WT.mc_id=WDIT-MVP-33518).
+
+<boxEmbed
+  body={<>
+    **Tip:** Not sure? Prototype it in Power Apps first. If you hit the platform's limits, move just the complex parts into code.
+  </>}
+  figurePrefix="none"
+  figure=""
+  style="tips"
+/>
