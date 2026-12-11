@@ -1,0 +1,84 @@
+---
+archivedreason: null
+authors:
+- title: Adam Cogan
+  url: https://www.ssw.com.au/people/adam-cogan
+- title: Tiago Araujo
+  url: https://www.ssw.com.au/people/tiago-araujo
+created: 2012-04-19 05:16:52+00:00
+createdBy: Gerard Beckerleg
+createdByEmail: GerardBeckerleg@ssw.com.au
+guid: 052a145d-827a-435d-afb7-d80911e36266
+isArchived: false
+lastUpdated: 2012-12-12 03:46:47+00:00
+lastUpdatedBy: Gerard Beckerleg
+lastUpdatedByEmail: GerardBeckerleg@ssw.com.au
+redirects:
+- do-you-help-users-by-selecting-a-default-field
+seoDescription: Learn when autofocus helps users start typing straight away, and when it hurts accessibility, causes unexpected scrolling, or opens the mobile keyboard.
+title: Do you use autofocus when it improves usability?
+categories:
+  - category: categories/design/rules-to-better-forms.mdx
+type: rule
+related:
+  - rule: public/uploads/rules/tab-through-a-page/rule.mdx
+uri: use-autofocus
+---
+
+When a page exists to collect one piece of input, putting the cursor in the right field saves users a click. They can start typing straight away.
+
+But autofocus moves the user without asking. Used in the wrong place, it scrolls the page, opens the keyboard on mobile, and skips screen reader users past content they needed to hear.
+
+<endIntro />
+
+## Why autofocus helps
+
+Autofocus removes a step. On a page with one obvious task, users don't have to find the field and click it before they type. Fewer steps means a faster, smoother experience, especially for keyboard users.
+
+## When to use it
+
+Use autofocus when the input is the main reason the user is on the page or in the dialog:
+
+* **Search pages** - The user came to search, so focus the search box
+* **Sign-in pages** - Focus the first field (e.g. email)
+* **Dialogs and popups** - Focus the first field when the user opens a form in a dialog
+* **Single-field tasks** - E.g. entering a verification code
+
+## When not to use it
+
+Avoid autofocus when it takes away control or hides information:
+
+* **There's content before the field** - Screen readers start reading at the focused field, so users miss the headings and instructions above it
+* **The field is below the fold** - The page scrolls on load, and users lose their place
+* **On mobile** - Focusing a field can open the virtual keyboard and cover half the screen before the user has read anything
+* **On pages with more than one task** - If the user might want to do something else, don't decide for them
+
+Only autofocus one field per page. Make sure the rest of the form still has a logical tab order (see [Do you make sure users can tab through a page?](/tab-through-a-page)).
+
+<boxEmbed
+  body={<>
+    A product page with a description, images, and a "Contact us" form at the bottom. When the page loads, it jumps down to the form's first field and the mobile keyboard opens.
+  </>}
+  figurePrefix="bad"
+  figure="Autofocus on a long page scrolls past the content and opens the keyboard"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    A sign-in page with only an email field, a password field, and a "Sign in" button. When the page loads, the cursor is already in the email field.
+  </>}
+  figurePrefix="good"
+  figure="Autofocus on a page with one task lets users start typing straight away"
+  style="greybox"
+/>
+
+## How to do it
+
+Use the native HTML [`autofocus` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus) instead of setting focus with JavaScript. Most frameworks support it directly.
+
+```html
+<input type="email" name="email" autofocus />
+```
+
+**Figure: The `autofocus` attribute focuses the field when the page loads**
