@@ -1,0 +1,87 @@
+---
+archivedreason: null
+authors: []
+created: 2016-05-20 06:51:56+00:00
+createdBy: William Yin
+createdByEmail: WilliamYin@ssw.com.au
+guid: aa23853e-3239-4739-bfb5-a01328416962
+isArchived: false
+lastUpdated: 2016-05-20 07:43:23+00:00
+lastUpdatedBy: William Yin
+lastUpdatedByEmail: WilliamYin@ssw.com.au
+redirects:
+- search-do-you-add-https-by-extending-web-application
+- extend-web-application-for-https
+seoDescription: Configure HTTPS in SharePoint Server through Central Administration or PowerShell, not IIS Manager, so bindings, certificates, and alternate access mappings stay in sync.
+title: Do you configure HTTPS correctly in SharePoint Server?
+categories:
+  - category: categories/infrastructure-and-networking/rules-to-better-sharepoint.mdx
+type: rule
+related:
+  - rule: public/uploads/rules/setup-web-application-for-internal-and-external-access/rule.mdx
+uri: configure-sharepoint-https
+---
+
+Every SharePoint web application zone is backed by an IIS website, so it's tempting to add an HTTPS binding in IIS Manager. Don't. SharePoint doesn't know about changes made in IIS, so its URLs and bindings drift out of sync.
+
+<endIntro />
+
+<boxEmbed
+  body={<>
+    **Note:** This rule is for SharePoint Server (on-premises). SharePoint Online already handles HTTPS for you.
+  </>}
+  figurePrefix="none"
+  figure=""
+  style="info"
+/>
+
+## Why not IIS Manager?
+
+SharePoint keeps its own record of each zone's URL, port, and certificate. If you change the binding in IIS directly:
+
+* SharePoint won't update the zone's alternate access mappings (AAM), so links and redirects can still point to the old HTTP URL
+* SharePoint can overwrite your manual binding at any time
+* The change only exists on that one server, not across the farm
+
+See Microsoft's [Update a web application URL and IIS bindings](https://learn.microsoft.com/sharepoint/administration/update-a-web-application-url-and-iis-bindings?WT.mc_id=WDIT-MVP-33518).
+
+<boxEmbed
+  body={<>
+    Opening IIS Manager on one SharePoint server and adding an HTTPS binding on port 443 to the web application's site.
+  </>}
+  figurePrefix="bad"
+  figure="Changes made in IIS Manager are invisible to SharePoint"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    In Central Administration, going to **Application Management | Manage web applications**, editing the zone, and turning on **Use Secure Sockets Layer (SSL)** with a SharePoint-managed certificate. Or running `Set-SPWebApplication` with `-Zone`, `-Port 443`, `-SecureSocketsLayer`, and `-Url`.
+  </>}
+  figurePrefix="good"
+  figure="Changing the binding through SharePoint keeps the zone, URL, and certificate in sync"
+  style="greybox"
+/>
+
+## Use the Subscription Edition features
+
+SharePoint Server Subscription Edition makes this much easier than older versions:
+
+* **Change existing bindings** - Edit a zone's port, host header, and SSL settings in Central Administration or PowerShell, without deleting and recreating the web application ([Change web application bindings](https://learn.microsoft.com/sharepoint/administration/change-web-application-bindings?WT.mc_id=WDIT-MVP-33518))
+* **Manage certificates in SharePoint** - Import, assign, and renew certificates in Central Administration, and get health alerts before they expire ([SSL certificate management](https://learn.microsoft.com/sharepoint/administration/ssl-certificate-management?WT.mc_id=WDIT-MVP-33518))
+* **Use SNI** - Host several HTTPS sites with different certificates on the same IP address and port
+
+In SharePoint Server 2016 and 2019, the supported way to change a binding is to unextend the web application from the zone and extend it again with the new settings.
+
+## Update the binding or extend into a new zone?
+
+These solve different problems:
+
+* **Update the existing binding** - When you want to move a URL from HTTP to HTTPS (e.g. `http://intranet` → `https://intranet`), so users keep one URL and it's now secure
+* **Extend into another zone** - When you need an extra URL for the same content (e.g. an external URL alongside the internal one), which creates a new IIS website and zone with its own AAM and authentication settings
+
+Don't extend a web application just to add HTTPS to a URL you already have. You end up with an HTTP and an HTTPS version of the same site, and users (and search) can land on either.
+
+If you do need both HTTP and HTTPS, give each its own zone and IIS website, rather than adding both bindings to one site.
+
+For how to split zones between internal and external users, see [Do you set up web applications for internal and external access?](/setup-web-application-for-internal-and-external-access).
