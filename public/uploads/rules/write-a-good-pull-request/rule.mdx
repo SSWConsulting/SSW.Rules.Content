@@ -31,14 +31,11 @@ related:
 redirects:
   - do-you-know-how-to-write-a-good-pull-request
 guid: d35b49bf-bdd1-48eb-bc1d-944cdc5be4dc
-seoDescription: Discover tips on writing effective Pull Requests with clear titles and descriptions for improved collaboration and code reviews.
+seoDescription: Write Pull Requests with clear titles and descriptions, and know when to link a PBI or GitHub Issue, so reviewers can approve them faster.
 created: 2020-07-17T01:21:08.000Z
-createdBy: Tiago Araujo
-createdByEmail: TiagoAraujo@ssw.com.au
 lastUpdated: 2026-06-30T02:13:18.616Z
 lastUpdatedBy: Tiago Araujo
 lastUpdatedByEmail: TiagoAraujo@ssw.com.au
-archivedreason: null
 ---
 
 As a software developer, you are going to create Pull Requests (PRs) that you want to be easy for others to review and approve. The quality of a Pull Request can vary from cryptic to well-written.
@@ -46,35 +43,6 @@ As a software developer, you are going to create Pull Requests (PRs) that you wa
 Including a little bit of context helps your reviewer understand changes quickly so they can review your PR faster and give better suggestions.
 
 <endIntro />
-
-## Most PRs benefit from a PBI
-
-A PBI is useful when the PR represents planned work, a feature, a bug fix, client work, or anything that needs business context, acceptance criteria, or traceability.
-
-But for small or obvious changes, a PBI can be unnecessary red tape, for example:
-
-* Fixing a typo
-* Updating a broken link
-* Minor formatting/content cleanup
-* Small refactor with no functional change
-* Dependency/config cleanup where the PR explains the reason clearly
-
-PRs should be linked to a PBI when the change needs business context, acceptance criteria, prioritization, or future traceability. For small, obvious, or low-risk changes, a clear PR title and description may be enough.
-
-<boxEmbed
-  body={<>
-    ### Use YakShaver to make PBIs and PRs easier to review
-    
-    You can save time by not writing PBIs manually. Simply record your screen and voice with [YakShaver](https://yakshaver.ai/), then let AI turn your walkthrough into a clear PBI.
-    
-    YakShaver gives reviewers the context, intent, and key points they need to understand the change faster.
-    
-    Link your PR to the PBI so all the details, decisions, and background are easy to access during review.
-  </>}
-  figurePrefix="none"
-  figure=""
-  style="yakshaver"
-/>
 
 There are 2 essential things you should have in a great Pull Request:
 
@@ -86,13 +54,13 @@ Good **PR titles** provide a clear, concise summary of the change, helping revie
 * How the PR achieves it
 * Emojis! Follow the [GitMoji.dev](https://gitmoji.dev) standard
 
-The key to writing a concise Pull Request is to base the PR itself on a PBI / Issue (assuming they are well written).
+The key to writing a concise Pull Request is to base it on a well-written PBI or GitHub Issue.
 
 <boxEmbed
   style="greybox"
   body={<>
     **PBI title:** Product Backlog Item 100359: "Desktop App | Exporting occasionally failed"
-    
+
     **Pull Request title:** Fix exporting
   </>}
   figurePrefix="bad"
@@ -103,7 +71,7 @@ The key to writing a concise Pull Request is to base the PR itself on a PBI / Is
   style="greybox"
   body={<>
     **PBI title:** Product Backlog Item 100359: "Desktop App | Exporting occasionally failed"
-    
+
     **Pull Request title:** 🐛 BUG - Fix desktop app exporting - prevent database concurrent access while exporting
   </>}
   figurePrefix="good"
@@ -141,28 +109,9 @@ Examples of sentences to have in a good PR description:
   figure=""
 />
 
-If you noticed that a change needed to be made and had no specific task/issue, use:
-
-> "I/We noticed a problem: **&#123;&#123; DETAILS &#125;&#125;**"
-
 If there is an area you are uncertain about, add:
 
 > "I'm looking for feedback on this code"
-
-<boxEmbed
-  body={<>
-    ### Use YakShaver to make PBIs and PRs easier to review
-    
-    You can save time by not writing PBIs manually. Simply record your screen and voice with [YakShaver](https://yakshaver.ai/), then let AI turn your walkthrough into a clear PBI.
-    
-    YakShaver gives reviewers the context, intent, and key points they need to understand the change faster.
-    
-    Link your PR to the PBI so all the details, decisions, and background are easy to access during review.
-  </>}
-  figurePrefix="none"
-  figure=""
-  style="yakshaver"
-/>
 
 If the PR is closing an email task after merged, remember to refer back to it:
 
@@ -181,7 +130,7 @@ If the PR is closing an email task after merged, remember to refer back to it:
   style="greybox"
   body={<>
     **PR title:** Update Rule “meaningful-pbi-titles/rule”
-    
+
     **PR description:**
   </>}
   figurePrefix="bad"
@@ -192,7 +141,7 @@ If the PR is closing an email task after merged, remember to refer back to it:
   style="greybox"
   body={<>
     **PR title:** Update Rule “meaningful-pbi-titles/rule”
-    
+
     **PR description:** Added missing video caption + removed unnecessary brackets
   </>}
   figurePrefix="ok"
@@ -203,7 +152,7 @@ If the PR is closing an email task after merged, remember to refer back to it:
   style="greybox"
   body={<>
     **PR title:** Update Rule “meaningful-pbi-titles/rule”
-    
+
     **PR description:**
     From email subject by @bob: **SSW\.Rules - Video caption missing**. Done - Added missing video caption + removed unnecessary brackets
   </>}
@@ -214,45 +163,88 @@ If the PR is closing an email task after merged, remember to refer back to it:
 <boxEmbed
   style="info"
   body={<>
-    There is also well-known Pull Request semantics like [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) on how to write a PR body, but we can still have a great PR without using such preciseness.
+    There is also well-known Pull Request semantics like [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0) on how to write a PR body, but we can still have a great PR without using such preciseness.
   </>}
   figurePrefix="none"
   figure=""
 />
 
+## When do you need a PBI or GitHub Issue?
+
+Most PRs should be linked to a PBI or GitHub Issue. It gives reviewers the business context, and it lets anyone find out later why a change was made.
+
+### A PBI or GitHub Issue is mandatory when
+
+* The change is planned work, a new feature, or a bug fix
+* The work is for a client, or needs business context or acceptance criteria
+* The fix involves multiple files that depend on each other
+* The change is structural (e.g. moving or renaming files, changing navigation, categories, architecture, or data models)
+* You want others' opinions before or during the change
+* The work needs to be prioritised or traced in future
+
 <boxEmbed
-  style="info"
   body={<>
-    **Exception:** For **rare** straight-forward changes, the self-explanatory title might be enough. You should still make sure there is enough details so the reviewer knows what initiated the changes.
-    
-    E.g.: “Fixed broken LinkedIn link caught by CodeAuditor on footer”
+    ### Use YakShaver to make PBIs and PRs easier to review
+
+    You can save time by not writing PBIs manually. Simply record your screen and voice with [YakShaver](https://yakshaver.ai), then let AI turn your walkthrough into a clear PBI.
+
+    YakShaver gives reviewers the context, intent, and key points they need to understand the change faster.
+
+    Link your PR to the PBI so all the details, decisions, and background are easy to access during review.
   </>}
   figurePrefix="none"
   figure=""
+  style="yakshaver"
+/>
+
+### A PBI or GitHub Issue is optional when
+
+For small, obvious, low-risk changes, an Issue can be unnecessary red tape. A clear PR title and description are enough:
+
+* Fixing a typo
+* Updating a broken link
+* Minor formatting or content cleanup
+* Small refactor with no functional change
+* Dependency or config cleanup where the PR explains the reason clearly
+* Quick edits made in a CMS like [TinaCMS](https://tina.io), which creates the PR for you without a GitHub Issue
+
+When there is no PBI or GitHub Issue, use the PR description to say what triggered the change:
+
+> "I/We noticed a problem: **&#123;&#123; DETAILS &#125;&#125;**"
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **PR title:** 🐛 Fix broken LinkedIn link in footer
+
+    **PR description:** I noticed a problem: CodeAuditor reported that the LinkedIn link in the footer returns a 404. Updated it to the new company page URL
+  </>}
+  figurePrefix="good"
+  figure="No GitHub Issue needed - the title and description explain the change and what triggered it"
 />
 
 ***
 
 <youtubeEmbed url="https://www.youtube.com/watch?v=d8yGY6KsYys&t=29s" description="Video: 5 Tips For Better Pull Requests (11 min)" />
 
-### FAQs
+## FAQs
 
-##### **Q:** Are you making many small changes?
+### **Q:** Are you making many small changes?
 
 **A:** You should summarize by saying: *“Improved readability”* OR *“Fixed typos and grammar”*.
 
 ***
 
-##### **Q:** Are the changes big and complex?
+### **Q:** Are the changes big and complex?
 
 **A:** You should include a demonstration of the change.
 E.g. A [screenshot](/screenshots-avoid-walls-of-text) to show text/UI changes, or a [Done video](/record-a-quick-and-dirty-done-video) to demo functionality changes. If an AI agent built the change, [get it to capture the evidence](/done-video-by-ai) as part of its own verification.
 
 ***
 
-##### **Q:** Are you using a CMS editor (i.e. Netlify or [TinaCMS](https://tina.io))?
+### **Q:** Are you using a CMS editor (e.g. Netlify or [TinaCMS](https://tina.io))?
 
-**A:** CMS editors may automatically add a placeholder description. If you're using a CMS to make your changes, you may need to go to the PR afterward and update the description to include the context.
+**A:** CMS editors may automatically add a placeholder description. If you're using a CMS to make your changes, you may need to go to the PR afterward and update the description to include the context. These PRs usually have no GitHub Issue, so the description is the only place to explain why the change was made.
 
 ***
 
