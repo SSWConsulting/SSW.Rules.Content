@@ -1,0 +1,81 @@
+---
+archivedreason: null
+authors:
+- title: Stanley Sidik
+  url: https://www.ssw.com.au/people/stanley-sidik
+created: 2015-03-30 18:36:15+00:00
+createdBy: Tiago Araujo
+createdByEmail: TiagoAraujo@ssw.com.au
+guid: f79f23b0-cd9a-4f49-acdf-51b0cf2d3bc5
+isArchived: false
+lastUpdated: 2015-03-30 18:36:15+00:00
+lastUpdatedBy: Tiago Araujo
+lastUpdatedByEmail: TiagoAraujo@ssw.com.au
+redirects:
+- do-you-use-separate-administrator-account
+related:
+- rule: public/uploads/rules/managing-microsoft-entra-id/rule.mdx
+- rule: public/uploads/rules/microsoft-entra-pim/rule.mdx
+- rule: public/uploads/rules/give-users-least-privileges/rule.mdx
+- rule: public/uploads/rules/multi-factor-authentication-enabled/rule.mdx
+seoDescription: Give IT staff a separate admin account in Active Directory, in its own OU, so email, browsing, and Group Policies never run with domain admin privileges.
+title: Do you use separate administrator accounts in Active Directory?
+categories:
+  - category: categories/infrastructure-and-networking/rules-to-better-active-directory.mdx
+  - category: categories/infrastructure-and-networking/rules-to-better-security.mdx
+type: rule
+uri: active-directory-separate-admin-accounts
+---
+
+If IT staff use the same Active Directory account to read email, browse the web, and manage Domain Controllers, one phishing link is all an attacker needs to own the whole domain. Give everyone who administers AD a separate admin account, and use it only for admin tasks.
+
+<endIntro />
+
+## Why everyday accounts shouldn't be admins
+
+* **Malware runs with your privileges** - If a domain admin opens a malicious attachment, the malware gets admin rights on every computer in the domain
+* **Credentials get exposed** - Signing in to a workstation or server with a privileged account can leave credentials behind for attackers to steal and reuse
+* **Unlocked computers are a risk** - Anyone who walks up to an unlocked computer gets everything that account can do
+* **The wrong Group Policies apply** - Logon scripts, drive mappings, printers, and software installs meant for a user shouldn't run when signing in to a Domain Controller
+
+<boxEmbed
+  body={<>
+    Bob's account `bob` is a member of Domain Admins. He uses it to read email, browse the web, and manage servers.
+  </>}
+  figurePrefix="bad"
+  figure="One account for everything - a single phishing email can compromise the domain"
+  style="greybox"
+/>
+
+<boxEmbed
+  body={<>
+    Bob signs in to his laptop as `bob`, a standard user with no admin rights. For admin tasks, he uses `admin-bob`, which lives in an Admin Accounts OU and has only the permissions his role needs.
+  </>}
+  figurePrefix="good"
+  figure="A standard account for daily work and a separate admin account for admin tasks"
+  style="greybox"
+/>
+
+## How to set up admin accounts
+
+* **Use a clear naming convention** - E.g. an `admin-` prefix, so everyone can tell at a glance that an account is privileged (SSW uses an "Admin" prefix)
+* **Put admin accounts in their own OU** - So they don't get user Group Policies, and you can apply stricter policies to them
+* **Give only the access each role needs** - Not every admin needs Domain Admins. Delegate permissions to specific OUs and servers instead (see [Do you give users least privileges?](/give-users-least-privileges))
+* **Never use admin accounts for email or browsing** - Standard accounts don't need access to servers, and admin accounts don't need a mailbox
+* **Protect admin accounts with MFA** - See [Do you have MFA enabled?](/multi-factor-authentication-enabled)
+
+## Go further: tiering and privileged access workstations
+
+For stronger protection:
+
+* **Tier your admin accounts** - Use different admin accounts for Domain Controllers and identity systems, servers, and workstations, so a compromise at one level can't spread to the level above. Microsoft's [enterprise access model](https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model?WT.mc_id=WDIT-MVP-33518) describes this
+* **Use privileged access workstations (PAWs)** - Do admin work from a dedicated, locked-down device, not the laptop you use for email and browsing ([Privileged access devices](https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-devices?WT.mc_id=WDIT-MVP-33518))
+
+## Microsoft Entra ID and hybrid environments
+
+The same principle applies in the cloud. Microsoft recommends:
+
+* **Cloud-only accounts for Microsoft Entra ID and Microsoft 365 admin roles** - Don't give privileged cloud roles to accounts synchronized from on-premises AD, so a compromised domain can't take over your tenant ([Protect Microsoft 365 from on-premises attacks](https://learn.microsoft.com/entra/architecture/protect-m365-from-on-premises-attacks?WT.mc_id=WDIT-MVP-33518))
+* **Just-in-time access** - Use [Microsoft Entra Privileged Identity Management](/microsoft-entra-pim) so admin roles are active only when needed
+
+For more, see [Do you follow best practices for managing Microsoft Entra ID?](/managing-microsoft-entra-id) and Microsoft's [Implementing least-privilege administrative models](https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models?WT.mc_id=WDIT-MVP-33518).
