@@ -13,31 +13,76 @@ lastUpdatedBy: William Yin
 lastUpdatedByEmail: WilliamYin@ssw.com.au
 redirects:
 - do-you-setup-web-application-for-internal-and-external-access
-seoDescription: Setup internal and external access to a web application with default
-  HTTP, secure HTTPS, and reverse proxy configurations for seamless sharing.
-title: Do you setup web application for internal and external access
+seoDescription: Give internal and external SharePoint Server users one secure HTTPS URL, keep the Default zone secure, and use as few zones as possible.
+title: Do you set up web applications for internal and external access?
 categories:
   - category: categories/infrastructure-and-networking/rules-to-better-sharepoint.mdx
 type: rule
+related:
+  - rule: public/uploads/rules/use-default-zone-url-in-search-content-source/rule.mdx
 uri: setup-web-application-for-internal-and-external-access
 ---
 
-- default zone should be over http, this is so search can access it over non-secure connection
-- default zone should not be accessible outside of internal network
-- extend the web application to an internet zone, this should be https to provide secure connection
-
-- this section should be extended with strategy to work with reverse proxy.
+The simplest setup is one HTTPS URL that works for everyone, inside and outside the office. Every extra zone and URL is something else to secure, crawl, and maintain.
 
 <endIntro />
 
-Reverse proxy handle https connection to client, and connects to SharePoint via http to reduce https overhead on SharePoint
+<boxEmbed
+  body={<>
+    **Note:** This rule is for SharePoint Server (on-premises). SharePoint Online handles internal and external access for you.
+  </>}
+  figurePrefix="none"
+  figure=""
+  style="info"
+/>
 
-SharePoint also needs to support https for internal traffic, if I click on a link to HTTPS it should work internally
+## Use one HTTPS URL for everyone
 
-For this scenario to work, web application needs to be extended 2 to 3 different zone
+Give internal and external users the same URL (e.g. `https://intranet.northwind.com`), over HTTPS. Users get one link that works everywhere, and links in emails, alerts, and search results don't break when someone works from home.
 
-**Default**  (http for internal and search)
+If internal and external users need different sign-in methods, Microsoft recommends adding more than one authentication method to the Default zone instead of creating a new zone for each.
 
-**Internet**  (http for reverse proxy)
+<boxEmbed
+  body={<>
+    Default zone on `http://intranet` for internal users, Internet zone on `https://intranet.northwind.com` for external users, and Intranet zone on `https://intranet` for internal HTTPS links.
+  </>}
+  figurePrefix="bad"
+  figure="3 zones and 3 URLs for the same content, one of them unencrypted"
+  style="greybox"
+/>
 
-**Intranet**  (https for internal https link)
+<boxEmbed
+  body={<>
+    Default zone: `https://intranet.northwind.com` (everyone)
+  </>}
+  figurePrefix="good"
+  figure="One secure URL for internal and external users"
+  style="greybox"
+/>
+
+## Keep the Default zone the most secure
+
+The Default zone is the one SharePoint falls back to when it can't tell which zone a request belongs to. Microsoft recommends that it:
+
+* Has your most secure authentication settings
+* Has a public URL that is right for all users to see, so server names and IP addresses don't leak into links
+
+Don't leave the Default zone on HTTP for search. The crawler needs Windows authentication (NTLM or Kerberos) on a zone, ideally the Default zone, not an unencrypted URL.
+
+## Only add zones when you need them
+
+Each zone is a new IIS website and URL. Only extend the web application into another zone when users really need a different URL or different security settings, e.g. a partner extranet.
+
+Microsoft has deprecated alternate access mappings (AAM) and recommends host-named site collections for new deployments.
+
+## Reverse proxies
+
+A reverse proxy (e.g. a firewall or load balancer) can terminate HTTPS and forward requests to SharePoint over HTTP. If you do this, set the zone's public URL to the HTTPS address users see, so SharePoint creates the right links.
+
+For how to set up HTTPS itself, see [Do you configure HTTPS correctly in SharePoint Server?](/configure-sharepoint-https).
+
+## Learn more
+
+* [Plan for user authentication methods in SharePoint Server](https://learn.microsoft.com/sharepoint/security-for-sharepoint-server/plan-user-authentication?WT.mc_id=WDIT-MVP-33518)
+* [Plan alternate access mappings for SharePoint Server](https://learn.microsoft.com/sharepoint/administration/plan-alternate-access-mappings?WT.mc_id=WDIT-MVP-33518)
+* [Host-named site collection architecture and deployment](https://learn.microsoft.com/sharepoint/administration/host-named-site-collection-architecture-and-deployment?WT.mc_id=WDIT-MVP-33518)
