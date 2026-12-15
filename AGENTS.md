@@ -12,6 +12,24 @@ This is a content-only repository. Rules and categories are MDX consumed by the 
 
 Use the current schemas and scripts as the source of truth. Before introducing unfamiliar MDX, inspect a recent working rule that uses the same component.
 
+## Claude Code plugins
+
+This section applies to Claude Code only. The shared `.claude/settings.json` adds the `ssw` marketplace ([SSW.AISkills](https://github.com/SSWConsulting/SSW.AISkills)) and enables 2 plugins in this repository:
+
+* `ssw-content` - `/ssw-content:write-ssw-rule` drafts or reviews a rule in the SSW voice and house style
+* `ssw-design` - the `image-branding` skill applies SSW colours and checks to rule illustrations
+
+The settings turn the plugins on, but don't download them. Once per clone, trust the folder in Claude Code, then run:
+
+```bash
+claude plugin install ssw-content@ssw --scope project
+claude plugin install ssw-design@ssw --scope project
+```
+
+Then run `/reload-plugins`. SSW.AISkills is private. If the marketplace can't be cloned, run `gh auth login` and `gh auth setup-git`.
+
+`.claude/settings.local.json` is personal and isn't tracked. Use it for your own permissions, or set a plugin to `false` there to turn it off on your machine only.
+
 ## Writing rules
 
 * The rule folder name must exactly match its `uri`.
