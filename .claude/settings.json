@@ -20,5 +20,17 @@
       "Bash(gh * --repo*)",
       "Bash(git fetch *--upl*)"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "ssw": {
+      "source": {
+        "source": "github",
+        "repo": "SSWConsulting/SSW.AISkills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ssw-content@ssw": true,
+    "ssw-design@ssw": true
   }
 }
