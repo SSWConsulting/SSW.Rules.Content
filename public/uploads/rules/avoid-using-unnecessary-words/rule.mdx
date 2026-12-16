@@ -1,6 +1,6 @@
 ---
 type: rule
-title: Do you cut unnecessary words from your content?
+title: Do you cut unnecessary words from instructions?
 uri: avoid-using-unnecessary-words
 categories:
   - category: categories/communication/rules-to-better-technical-documentation.mdx
@@ -10,68 +10,88 @@ authors:
     url: 'https://www.ssw.com.au/people/adam-cogan'
 related:
   - rule: public/uploads/rules/concise-writing/rule.mdx
-  - rule: public/uploads/rules/less-is-more/rule.mdx
+  - rule: public/uploads/rules/screenshots-avoid-walls-of-text/rule.mdx
 redirects:
   - do-you-avoid-using-unnecessary-words
 guid: dcbd26d4-ccf1-4590-bf01-2da9f97fbfcf
-seoDescription: 'Write concise content that gets to the point. Discover how removing unnecessary words improves readability, communication, and SEO.'
+seoDescription: Cut unnecessary words from instructions so readers can follow each step quickly.
 created: 2016-04-20T01:45:51.000Z
 createdBy: Joanna Feely
 createdByEmail: JoannaFeely@ssw.com.au
 lastUpdated: 2026-07-16T21:30:15.758Z
 lastUpdatedBy: Tiago Araujo
 lastUpdatedByEmail: TiagoAraujo@ssw.com.au
-isArchived: false
-archivedreason: null
 ---
 
-When writing any content it is vital you cut unnecessary words to keep the reader interested and focused. This is especially important for dense or technical documentation.
-Your writing can be less wordy and still get the message across.
+People read instructions while they're doing something, so every extra word slows them down. Cut any word that doesn't change what the reader does.
 
 <endIntro />
+
+For emails, pages and messages, see [Do you keep your writing short and meaningful?](/concise-writing)
 
 <boxEmbed
   style="greybox"
   body={<>
     Click the "Select" button
   </>}
-  figurePrefix="none"
-  figure=""
+  figurePrefix="bad"
+  figure="'the' and 'button' add nothing"
 />
-
-**❌ Figure: Bad Example - Unnecessary words**
 
 <boxEmbed
   style="greybox"
   body={<>
     Click "Select"
   </>}
-  figurePrefix="none"
-  figure=""
+  figurePrefix="good"
+  figure="Short and direct"
 />
-
-**✅ Good Example - Short and direct**
 
 <boxEmbed
   style="greybox"
   body={<>
-    "Building Software that People Understand"
+    Please make sure that you save your changes before you close the window
   </>}
-  figurePrefix="none"
-  figure=""
+  figurePrefix="bad"
+  figure="'Please make sure that you' is filler"
 />
-
-**❌ Figure: Bad Example - Common filler word "that"**
 
 <boxEmbed
   style="greybox"
   body={<>
-    "Building Software People Understand"
+    Save your changes before closing the window
   </>}
-  figurePrefix="none"
-  figure=""
+  figurePrefix="good"
+  figure="Starts with the action"
 />
 
-**✅ Figure: Good Example - Remove filler words for a clearer message**
+<boxEmbed
+  style="greybox"
+  body={<>
+    In order to install the app, you will need to run the following command:
+  </>}
+  figurePrefix="bad"
+  figure="'In order to' and 'you will need to' make the step longer"
+/>
 
-Improve your content and ask “how many words don't provide value or clarity?”
+<boxEmbed
+  style="greybox"
+  body={<>
+    To install the app, run:
+  </>}
+  figurePrefix="good"
+  figure="Same instruction, half the words"
+/>
+
+## Common filler in instructions
+
+| Instead of | Write |
+| --- | --- |
+| In order to | To |
+| Click on | Click |
+| Navigate to | Go to |
+| Is able to | Can |
+| Please make sure that you… | Start with the verb |
+| At this point in time | Now |
+
+Read each instruction and ask: which words can I remove without changing what the reader does?
