@@ -38,8 +38,7 @@ Then run `/reload-plugins`. SSW.AISkills is private. If the marketplace can't be
 * Use present tense, active voice, and an objective, company-agnostic perspective.
 * Explain why the practice matters. Link to product documentation for implementation details that will become stale.
 * Prefer concrete good/bad examples when they materially clarify the advice. Every image or example box needs a descriptive `figure`.
-* Use asterisks for unordered lists and specify a language on fenced code blocks.
-* Bold markdown must not contain whitespace immediately inside the `**` markers - the space leaks out as a literal `**` when rendered (a common Tina editing mistake). Write `**Note:**`, not `** Note: **`. `❌ ** Note: **` → `✅ **Note:**`. The `check-malformed-bold` validator enforces this.
+* No whitespace inside `**` markers (`**Note:**`, not `** Note: **`): it renders as literal `**`.
 * Link to another rule as `[descriptive title](/[uri])`.
 * SSW URLs must use `https://www.ssw.com.au/...`; the URL linter flags the bare domain.
 * Put images in the rule folder, use descriptive kebab-case names and lowercase extensions, and embed them with `<imageEmbed>` rather than Markdown image syntax.
@@ -48,26 +47,7 @@ Categories contain descriptive body content only and do not use `<endIntro />`.
 
 ## Rule frontmatter
 
-For a new rule, copy [the rule template](template/rule.mdx) and replace every placeholder. The frontmatter validator requires non-empty `title`, `guid`, `uri`, `seoDescription`, and `authors`; new rules also follow the repository convention shown here:
-
-```yaml
----
-type: rule
-title: Do you use a question for every rule title?
-seoDescription: Explain the rule in a concise, search-friendly sentence.
-guid: 00000000-0000-0000-0000-000000000000
-uri: use-question-rule-titles
-created: 2026-01-01T00:00:00.000Z
-authors:
-  - title: Person Name
-    url: https://www.ssw.com.au/people/person-name
-related: []
-categories:
-  - category: categories/communication/rules-to-better-technical-documentation.mdx
-archivedreason: null
-isArchived: false
----
-```
+For a new rule, copy [the rule template](template/rule.mdx) and replace every placeholder. The frontmatter validator requires non-empty `title`, `guid`, `uri`, `seoDescription`, and `authors`.
 
 * Generate a real UUID and use a real ISO 8601 creation timestamp.
 * `related` entries, when present, are objects containing the full repository path:
@@ -83,12 +63,6 @@ isArchived: false
 ## MDX components
 
 Before adding or modifying custom MDX, read [the SSW Rules custom MDX reference](template/custom-mdx.md). Copy the structure of a recent working example and preserve the exact prop names.
-
-* `<boxEmbed>`: `style`, rich-text `body`, `figurePrefix`, and `figure`. Supported styles are `greybox`, `info`, `warning`, `tips`, `highlight`, `china`, `codeauditor`, `yakshaver`, and `todo`.
-* `<imageEmbed>`: `src`, descriptive `alt`, `size` (`small`, `medium`, or `large`), `showBorder`, `figurePrefix`, and `figure`.
-* `<emailEmbed>`: `from`, `to`, optional `cc`/`bcc`, `subject`, `shouldDisplayBody`, rich-text `body`, `figurePrefix`, and `figure`.
-* `<youtubeEmbed>`: `url` accepts a YouTube URL or video ID; `description` should contain the video title and duration.
-* Figure prefixes are `bad`, `ok`, `good`, and `none`.
 
 Wrap rich component content in `body={<> ... </>}`. Avoid raw `{...}` in prose because MDX treats it as an expression.
 
