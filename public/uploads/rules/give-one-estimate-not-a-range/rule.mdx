@@ -1,0 +1,102 @@
+---
+type: rule
+title: Do you give one estimate, not a range, so you and the client expect the same?
+uri: give-one-estimate-not-a-range
+categories:
+  - category: categories/client-engagement/rules-to-better-specification-reviews.mdx
+  - category: categories/client-engagement/rules-to-better-software-consultants-dealing-with-clients.mdx
+  - category: categories/company-operations/rules-to-successful-projects.mdx
+authors:
+  - title: Adam Cogan
+    url: https://www.ssw.com.au/people/adam-cogan
+related:
+  - rule: public/uploads/rules/uncover-hidden-anchor-client/rule.mdx
+  - rule: public/uploads/rules/do-you-know-when-to-use-a-round-figure-or-an-exact-figure/rule.mdx
+  - rule: public/uploads/rules/do-you-explain-the-cone-of-uncertainty-to-people-on-the-fence-about-agile/rule.mdx
+  - rule: public/uploads/rules/recognize-anchoring-effects/rule.mdx
+  - rule: public/uploads/rules/do-you-manage-clients-expectations/rule.mdx
+  - rule: public/uploads/rules/conduct-a-spec-review/rule.mdx
+guid: c2eb9e35-a1d3-4546-b235-7e636b9489c2
+seoDescription: A range gives the client and the developer different numbers to remember. Give one number for cost, time, and dates, and explain what could make it lower.
+created: 2026-12-14T20:01:52.000Z
+---
+
+You tell a client the project will cost "$80k to $120k". The client hears $80k and takes it to the board. You planned for $120k, because of the unknowns. When the invoices reach $100k, the client sees a budget overrun, even though you are well within your estimate.
+
+A range gives each side a different number to remember. Give one number instead.
+
+<endIntro />
+
+## Why a range causes problems
+
+Early estimates are wide because of the [Cone of Uncertainty](/do-you-explain-the-cone-of-uncertainty-to-people-on-the-fence-about-agile). It's tempting to show that uncertainty as a range, but people don't remember a range. They remember one end of it:
+
+* **The client** remembers the lowest number, because it's the one they want to be true
+* **The developer** remembers the highest number, because they know about the risks and the unknowns
+
+Both sides walk away thinking they agreed. The first number they hear also becomes the [anchor](/recognize-anchoring-effects) for every decision after it.
+
+The same problem happens with time and dates, not just money.
+
+## Give one number
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "It will cost between $80k and $120k+GST."
+  </>}
+  figurePrefix="bad"
+  figure="The client remembers $80k"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "Plan for around $120k+GST. If the integration with your billing system is simpler than we expect, it could come in lower."
+  </>}
+  figurePrefix="good"
+  figure="One number to plan around, and a clear reason it could change"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "It will take 2 to 4 weeks."
+  </>}
+  figurePrefix="bad"
+  figure="The client expects it in 2 weeks"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "It will take about 4 weeks. We'll have a better idea after the first Sprint."
+  </>}
+  figurePrefix="good"
+  figure="One number, and when the estimate will improve"
+/>
+
+Use a round number, so it is clear that this is an estimate and not a fixed price. See [Do you know when to use a round figure or an exact figure?](/do-you-know-when-to-use-a-round-figure-or-an-exact-figure)
+
+## If you must give a range
+
+Sometimes a client asks for a range, or the uncertainty is too large for one number. In that case:
+
+1. **Lead with the higher number** - It's the one you want the client to remember
+2. **Say what would make it lower** - Name the specific assumption or risk
+3. **Say when you will know more** - E.g. after the Specification Review or the first Sprint
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "This could be up to $120k+GST. If we can reuse your existing login system, it could be closer to $80k. We'll know after the Specification Review."
+  </>}
+  figurePrefix="good"
+  figure="The higher number comes first, with the reason and the next step"
+/>
+
+## Confirm the number in writing
+
+After the conversation, send an ["as per our conversation" email](/as-per-our-conversation-emails) with the number you gave and the assumptions behind it. If the client remembered a different number, you'll find out now, not when the invoice arrives.
+
+The same applies when you ask the client for their budget. Ask for one number, not a range. See [Do you uncover the hidden anchor with a client?](/uncover-hidden-anchor-client)
