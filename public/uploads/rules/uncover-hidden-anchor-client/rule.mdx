@@ -8,7 +8,13 @@ categories:
 uri: uncover-hidden-anchor-client
 authors:
   - title: Michael Smedley
-    url: https://www.ssw.com.au/people/michael-smedley/
+    url: https://www.ssw.com.au/people/michael-smedley
+related:
+  - rule: public/uploads/rules/recognize-anchoring-effects/rule.mdx
+  - rule: public/uploads/rules/do-you-manage-clients-expectations/rule.mdx
+  - rule: public/uploads/rules/conduct-a-spec-review/rule.mdx
+  - rule: public/uploads/rules/do-you-know-when-to-use-a-round-figure-or-an-exact-figure/rule.mdx
+  - rule: public/uploads/rules/do-you-explain-the-cone-of-uncertainty-to-people-on-the-fence-about-agile/rule.mdx
 created: 2024-06-14T13:42:55.753Z
 guid: e8b8c98b-98d4-4b9c-8e10-4b9a2e1db3b6
 ---
@@ -17,39 +23,56 @@ Clients often have an implicit budget or value anchor in their minds when discus
 
 <endIntro />
 
-### Understand the Client's Perspective
+## Understand the client's perspective
 
-Clients might not always communicate their budget or value expectations openly. It's crucial to ask the right questions to uncover these hidden anchors.
+Clients might not always share their budget or value expectations openly. You can uncover them by asking direct questions, asking indirect questions, and adapting your questions to the client's size. See [Do you recognize the effects of anchoring in decision making?](/recognize-anchoring-effects) for how a first number shapes every decision after it.
 
-* **Ask direct questions**: Questions like "Do you have a budget range in mind for this project?" or "What value do you expect this project to deliver?" can prompt clients to reveal their anchors.
-* **Understand their constraints**: Discussing their financial constraints and priorities helps in understanding the flexibility of their budget.
-* **Look for cues**: Pay attention to any indirect hints about their budget or value expectations during conversations.
-
-### Common Types of Anchors
+## Common types of anchors
 
 Clients typically come to meetings with one or more of the following types of anchors:
 
-#### Budget Set by the Business
+### Budget set by the business
 
 Often, clients have a budget set by the board or a financial decision-maker within their business. This budget is closely linked to the problem being solved.
 
-*Example*: If the problem is driving to the shop, but the only solution presented is buying a Lamborghini, and the client doesn't have the funds, this high cost will act as an anchor preventing the purchase.
+<boxEmbed
+  style="greybox"
+  body={<>
+    The board approved $50k to fix the slow ordering process. A $200k proposal for a full system rebuild won't be considered, however good it is.
+  </>}
+  figurePrefix="none"
+  figure="Example - The approved budget is the anchor, even if the client never mentions it"
+/>
 
-#### Experience-Based Anchor
+### Experience-based anchor
 
 Clients might have previous experience with software or services that set their expectations. These experiences create a benchmark in their minds.
 
-*Example*: A client who has previously developed software with a specific budget might use that experience as a reference point for current projects.
+<boxEmbed
+  style="greybox"
+  body={<>
+    A client built their last app for $30k, 5 years ago. They will use that number as the reference point for the next project, even if the new one is much bigger.
+  </>}
+  figurePrefix="none"
+  figure="Example - A past project becomes the anchor"
+/>
 
-### Techniques to Uncover Hidden Anchors
+## Direct inquiry techniques
 
-Using the right techniques can make it easier to identify the client's budget or value anchor.
+Using the right questions can make it easier to identify the client's budget or value anchor.
 
-#### Direct Inquiry
+### Ask about the budget professionally
 
 Directly ask about the budget in a professional manner. This can clear any ambiguities from the start.
-Be careful, often clients think revealing this can limit negotiations and that if a budget is revealed this will create its own anchor. Clients will either avoid or be misleading within this approach.
 
+<boxEmbed
+  style="greybox"
+  body={<>
+    "So, what's your budget?"
+  </>}
+  figurePrefix="bad"
+  figure="Blunt and too early, so the client protects their number"
+/>
 
 <boxEmbed
   style="greybox"
@@ -57,14 +80,12 @@ Be careful, often clients think revealing this can limit negotiations and that i
     "Can you share your budget limitations for this project so we can tailor our proposal accordingly?"
   </>}
   figurePrefix="good"
-  figure="Directly asking for the budget range"
+  figure="Directly asking for the budget, with a reason that helps the client"
 />
 
-
-#### Comparative Questions
+### Comparative questions
 
 Ask questions that compare their project with similar past projects.
-
 
 <boxEmbed
   style="greybox"
@@ -75,11 +96,9 @@ Ask questions that compare their project with similar past projects.
   figure="Comparing with past projects to gauge budget"
 />
 
-
-#### Value-Oriented Questions
+### Value-oriented questions
 
 Focus on what the client values most in the project. This can often reveal their budget priorities.
-
 
 <boxEmbed
   style="greybox"
@@ -90,15 +109,37 @@ Focus on what the client values most in the project. This can often reveal their
   figure="Asking about expected outcomes to understand budget priorities"
 />
 
+### Avoid asking for a range
 
-### Indirect Inquiry Techniques
+A range gives each side a different number to remember. The client remembers the lowest number and plans around it, while the developer has the highest number in mind because of the unknowns. Early estimates are wide because of the [Cone of Uncertainty](/do-you-explain-the-cone-of-uncertainty-to-people-on-the-fence-about-agile), so the gap between the 2 numbers is often large. Both walk away thinking they agreed.
 
-Directly asking a client for their budget is not always effective. There's a fair bit of gamesmanship in sales, and clients may not always be truthful about their budgets and expectations. In these cases, use indirect inquiry techniques to uncover the hidden anchor.
+<boxEmbed
+  style="greybox"
+  body={<>
+    "Do you have a budget range in mind for this project?"
+  </>}
+  figurePrefix="bad"
+  figure="The client hears the bottom of the range, the developer hears the top"
+/>
 
-#### Estimating Size and Value
+<boxEmbed
+  style="greybox"
+  body={<>
+    "What's the most you could invest in this before it stops being worth it for the business?"
+  </>}
+  figurePrefix="good"
+  figure="Asks for one number, linked to the value of the project"
+/>
+
+The same applies when you give the client a number. Give one figure, and use [round figures for estimates](/do-you-know-when-to-use-a-round-figure-or-an-exact-figure).
+
+## Indirect inquiry techniques
+
+Directly asking a client for their budget is not always effective. There's a fair bit of gamesmanship in sales. Clients often think that revealing their budget will limit their negotiations, or create its own anchor, so they may avoid the question or not answer it truthfully. In these cases, use indirect inquiry techniques to uncover the hidden anchor.
+
+### Estimating size and value
 
 Clients are less likely to give deceptive answers about the size and value of the problem being solved.
-
 
 <boxEmbed
   style="greybox"
@@ -109,11 +150,9 @@ Clients are less likely to give deceptive answers about the size and value of th
   figure="Asking about the impact of the project to gauge its value"
 />
 
-
-#### Scenario-Based Questions
+### Scenario-based questions
 
 Ask scenario-based questions to understand their priorities without directly discussing money.
-
 
 <boxEmbed
   style="greybox"
@@ -124,11 +163,9 @@ Ask scenario-based questions to understand their priorities without directly dis
   figure="Scenario-based question to identify priorities"
 />
 
-
-#### Historical Comparisons
+### Historical comparisons
 
 Clients can provide insights based on their past experiences without directly revealing their budget.
-
 
 <boxEmbed
   style="greybox"
@@ -139,15 +176,13 @@ Clients can provide insights based on their past experiences without directly re
   figure="Asking about past projects to understand budget and expectations"
 />
 
-
-### Intelligent Inquiry Based on Client Size
+## Adapt your questions to the client's size
 
 The approach to uncovering hidden anchors should vary depending on the size of the client.
 
-#### Large Multinational Companies
+### Large multinational companies
 
 For large clients, the problems they face and their budgets are typically substantial. However, direct questions about budget can still be met with resistance or deceptive answers. Focus on understanding the scope and impact of the problem.
-
 
 <boxEmbed
   style="greybox"
@@ -158,11 +193,9 @@ For large clients, the problems they face and their budgets are typically substa
   figure="Understanding the scale of the solution for a large company"
 />
 
-
-#### Small Businesses
+### Small businesses
 
 Small businesses often have strict budget constraints. Directly asking about their budget might make them self-conscious. Instead, discuss the size of the problem and practical constraints.
-
 
 <boxEmbed
   style="greybox"
@@ -173,15 +206,12 @@ Small businesses often have strict budget constraints. Directly asking about the
   figure="Addressing budget constraints without direct inquiry"
 />
 
+## Aligning expectations
 
-### Aligning Expectations
+Once the hidden anchor is uncovered, align the project scope and deliverables with the client's budget and expectations. See [Do you set clear expectations with clients from day one?](/do-you-manage-clients-expectations)
 
-Once the hidden anchor is uncovered, align the project scope and deliverables with the client's budget and expectations.
+* **Set realistic expectations** - Clearly communicate what can be achieved within the budget
+* **Adjust the scope if necessary** - If the client's budget is lower than required, discuss possible adjustments to the project scope to fit their budget
+* **Provide value-based proposals** - Offer different options that provide varying levels of value and cost, helping clients choose the best fit for their needs and budget
 
-* **Set realistic expectations**: Clearly communicate what can be achieved within the budget.
-* **Adjust the scope if necessary**: If the client's budget is lower than required, discuss possible adjustments to the project scope to fit their budget.
-* **Provide value-based proposals**: Offer different options that provide varying levels of value and cost, helping clients choose the best fit for their needs and budget.
-
-### Conclusion
-
-Uncovering the hidden anchor with clients ensures that both parties are on the same page regarding budget and expectations, leading to a successful project outcome. By asking the right questions and aligning project goals, you can avoid misunderstandings and deliver value effectively.
+For larger projects, a paid [Specification Review](/conduct-a-spec-review) is a good way to agree on scope and cost before the client commits to the whole project.
