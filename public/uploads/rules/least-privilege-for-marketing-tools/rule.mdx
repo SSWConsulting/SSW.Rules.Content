@@ -1,0 +1,70 @@
+---
+type: rule
+title: Do you use least privilege for your marketing tool accounts?
+seoDescription: Run every marketing tool with the same access pattern - a break-glass owner, one person who grants access, and named accounts at the lowest role that does the job.
+guid: a1d1f96f-f0fd-4221-8f77-845de0e62d5b
+uri: least-privilege-for-marketing-tools
+created: 2026-12-07T13:16:58.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/give-each-person-their-own-account/rule.mdx
+  - rule: public/uploads/rules/break-glass-owner-for-marketing-platforms/rule.mdx
+  - rule: public/uploads/rules/marketing-access-register/rule.mdx
+  - rule: public/uploads/rules/give-users-least-privileges/rule.mdx
+  - rule: public/uploads/rules/youtube-channel-permissions/rule.mdx
+categories:
+  - category: categories/marketing-and-video/rules-to-better-marketing-tools.mdx
+archivedreason: null
+isArchived: false
+---
+
+A marketing team uses a social media scheduler, several social pages, a YouTube channel, analytics, ads and an email platform. When everyone who ever needed access was made an admin, any one of those accounts can delete a channel, remove the other admins or spend the ad budget. If one of those accounts is phished, the attacker gets the same power.
+
+Use the same access pattern in every tool, and give each person the lowest role that lets them do their job.
+
+<endIntro />
+
+## What does the pattern look like?
+
+| Level | Who | What they do |
+| --- | --- | --- |
+| Owner | A company-controlled break-glass account, or 2 named people where the platform has no company owner | Recovers access and does what only the owner can do. Nobody uses it day to day |
+| Access manager | One or two named people | Invite people, change roles and remove access |
+| Everyone else | Named personal accounts | Draft, publish, edit or report, at the lowest role that fits |
+
+* **Owner** - See [Do you keep a break-glass owner account for each marketing platform?](/break-glass-owner-for-marketing-platforms)
+* **Named accounts** - No shared logins. See [Do you give each person their own named account?](/give-each-person-their-own-account)
+* **Lowest role** - Start with the role that only lets someone draft or view, and raise it when the work needs it. Somebody who prepares posts for review needs a role that can draft but not publish, such as Collaborator in Buffer. See [Security - Do you give users least privileges?](/give-users-least-privileges)
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Six people are admins on the company page and the scheduler, because that was the default role when they were invited.
+  </>}
+  figurePrefix="bad"
+  figure="Bad example - Any of the six can remove the others or delete the page"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    The owner account sits in the password manager. The brand owner manages access. Four people draft posts with a draft-only role, and one person approves them.
+  </>}
+  figurePrefix="good"
+  figure="Good example - Only the access manager can change roles, and nobody uses the owner account for daily work"
+/>
+
+## How do you keep it that way?
+
+* **Record who has which role** - See [Do you keep a register of who has access to each marketing account?](/marketing-access-register)
+* **Remove access when people leave** - Marketing tools are part of the offboarding checklist in [Do you know what to do with employees' accounts when they leave?](/leaving-employee-standard)
+* **Keep credentials in the password manager** - See [Passwords - Do you use a password manager?](/password-manager)
+
+## How does each platform do it?
+
+Each platform names its roles differently. These rules apply the pattern to one platform each:
+
+* **YouTube** - [Do you manage YouTube channel permissions with least privilege?](/youtube-channel-permissions)
+* **Social media scheduler** - [Do you post using social media management tools?](/post-using-social-media-management-tools)
