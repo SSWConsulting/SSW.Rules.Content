@@ -32,6 +32,8 @@ Search code, infrastructure as code, containers, pipelines and configuration. Us
 | Certificates | `.pfx`, `.pem`, `.crt`, `.cer`, `X509Certificate`, `CertificateRequest`, `Microsoft.Web/certificates`, `azurerm_key_vault_certificate`, `tls_certificate` |
 | Token signing | `RS256`, `RS384`, `RS512`, `ES256`, `ES384`, `PS256`, `SecurityAlgorithms`, `SigningCredentials`, `AddJwtBearer`, `TokenValidationParameters`, `RsaSecurityKey`, `ECDsaSecurityKey` |
 | Algorithms in code | `RSA.Create`, `RSACryptoServiceProvider`, `ECDsa`, `ECDiffieHellman`, `X509`, `RSA-OAEP`, `RSAEncryptionPadding` |
+| Other languages | Node.js: `generateKeyPair`, `createSign`, `createVerify`, `crypto.subtle`; Python: `cryptography.hazmat`, `rsa.generate_private_key`, `ec.generate_private_key`; Go: `rsa.GenerateKey`, `ecdsa.GenerateKey`, `ed25519.GenerateKey`; Java: `KeyPairGenerator`, `Signature.getInstance` |
+| Curve and algorithm names | `X25519`, `Ed25519`, `EdDSA`, `Curve25519`, `secp256r1`, `prime256v1`, `P-256`, `secp384r1` |
 | SSH | `ssh-rsa`, `ecdsa-sha2`, `ssh-ed25519`, `authorized_keys`, `known_hosts` |
 | Mutual TLS | `client_certificate`, `ClientCertificateMode`, `mtls`, `RequireClientCertificate` |
 | Code and package signing | `signtool`, `codesign`, `Authenticode`, `cosign`, `notation` |
@@ -48,6 +50,8 @@ Where to look:
 * **CI/CD:** `.github/workflows/*.yml`, `azure-pipelines*.yml`
 * **Dependencies:** packages that implement cryptography or token signing
 
+The patterns above are starting points. Add the equivalent API names for the languages and libraries found in step 0.
+
 For each hit, decide whether the algorithm or key size is set in configuration or hard-coded, and note the owner if the repository shows one (for example CODEOWNERS).
 
 Output the inventory as a Markdown table:
@@ -56,28 +60,41 @@ Output the inventory as a Markdown table:
 | --- | --- | --- | --- | --- |
 | `src/Api/Auth/TokenService.cs:42` | Signs access tokens | RS256 (RSA 2048) | Hard-coded | Unknown / Medium |
 
-## Step 2 - Certificate chains before 15 March 2027
+## Step 2 - Publicly trusted certificate chains before 15 March 2027
 
-From 15 March 2027, Chrome stops trusting CA keys that use ECDSA P-256. The check is about CA certificates in the chain, not the site's own leaf certificate. A P-256 leaf still works if no CA in its chain uses P-256.
+From 15 March 2027, Chrome blocks TLS server certificates that chain to a root in the Chrome Root Store if any CA certificate in the chain, including the root, uses ECDSA P-256. The check is about CA certificates, not the site's own leaf certificate. A P-256 leaf still works if no CA in its chain uses P-256. The cutoff applies only to publicly trusted certificates. Chrome does not block P-256 CAs in locally trusted private PKIs, so record internal PKI and mutual TLS chains in the inventory, but don't raise them as P1 for this deadline.
 
-For each public hostname:
+For each public hostname, work in a fresh temporary directory outside the repository, so files from one host are never reported against another and nothing is left in the repository:
 
 ```bash
-openssl s_client -connect <host>:443 -servername <host> -showcerts </dev/null 2>/dev/null > chain.txt
-python3 -c 'import re; text = open("chain.txt").read(); [open(f"chain-{i}.pem", "w").write(c + "\n") for i, c in enumerate(re.findall(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", text, re.S), 1)]'
-for f in chain-*.pem; do
+work=$(mktemp -d)
+openssl s_client -connect <host>:443 -servername <host> -showcerts </dev/null 2>/dev/null > "$work/chain.txt"
+python3 -c 'import re, sys; text = open(sys.argv[1] + "/chain.txt").read(); [open(sys.argv[1] + f"/chain-{i}.pem", "w").write(c + "\n") for i, c in enumerate(re.findall(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", text, re.S), 1)]' "$work"
+ls "$work"/chain-*.pem 2>/dev/null || echo "not checked: no certificates returned"
+for f in "$work"/chain-*.pem; do
+  [ -f "$f" ] || continue
   echo "== $f"
   openssl x509 -in "$f" -noout -subject -issuer -enddate
   openssl x509 -in "$f" -noout -text | grep -E "Public Key Algorithm|Public-Key|ASN1 OID|NIST CURVE"
 done
 ```
 
+If no certificates come back, for example because the connection failed, report the host as "not checked". Don't reuse results from an earlier host.
+
+Servers normally don't send the root certificate. Take the issuer of the last certificate the server sent, find that root in the operating system or browser trust store, or in the CA's certificate repository, and check its key the same way. If the root can't be found, list it as "not checked".
+
+Delete the temporary directory when you're done:
+
+```bash
+rm -rf "$work"
+```
+
 For certificate files in the repository or exported from a certificate store, run `openssl x509 -in <file> -noout -text` and read the public key algorithm and curve.
 
-* Flag any CA certificate (issuer certificates, not the leaf) whose key is `id-ecPublicKey` on `prime256v1` (P-256)
+* Flag any CA certificate, including subordinate CAs, cross-certificates and the root, whose key is `id-ecPublicKey` on `prime256v1` (P-256). Don't flag the leaf certificate
 * For each flagged chain, recommend re-issuance from a CA that uses P-384 or RSA 3072 or larger
 * Note that P-384 and RSA 3072 meet this cutoff but are not post-quantum
-* Also check internal PKI, mutual TLS trust stores and client certificates that chain to a P-256 CA
+* Record internal PKI, mutual TLS trust stores and client certificates in the inventory at a lower priority. The 15 March 2027 Chrome cutoff doesn't apply to locally trusted private PKIs
 
 ## Step 3 - TLS 1.3 and hybrid post-quantum key exchange
 
@@ -122,9 +139,10 @@ From the inventory, flag:
 * Algorithm names or identifiers hard-coded in source, such as `SecurityAlgorithms.RsaSha256` or `"RS256"`
 * Key sizes hard-coded, such as `RSA.Create(2048)`
 * Private keys or certificates loaded from files or constants instead of a key store
-* Code that assumes one algorithm, such as casting keys to `RSA` or checking a fixed signature algorithm
+* Code that assumes one algorithm when it signs or encrypts, such as casting keys to `RSA`
+* Don't flag verification allow-lists, such as `TokenValidationParameters.ValidAlgorithms`. Pinning the algorithms a verifier accepts protects against algorithm-confusion attacks
 
-Recommend moving these to configuration or a key store so the algorithm can change without a code release.
+Recommend moving algorithm names and key identifiers to configuration so the algorithm can change without a code release, and loading keys only from a key store. Verification must keep an explicit allow-list of accepted algorithms. The allow-list can come from configuration, but must never be taken from the token itself.
 
 ## Step 6 - Platform post-quantum API readiness
 
@@ -143,8 +161,8 @@ Group findings by priority:
 
 | Priority | Findings |
 | --- | --- |
-| P1 | Certificate chains with a P-256 CA before 15 March 2027, and data that must stay confidential for years (harvest now, decrypt later) |
-| P2 | TLS 1.3 with hybrid `X25519MLKEM768` key exchange, and automated certificate renewal |
+| P1 | Publicly trusted certificate chains with a P-256 CA before 15 March 2027, and hybrid `X25519MLKEM768` key exchange on endpoints that carry data that must stay confidential for years (harvest now, decrypt later) |
+| P2 | Hybrid key exchange on other endpoints, and automated certificate renewal |
 | P3 | Cryptographic agility: hard-coded algorithms, key sizes and keys |
 | P4 | Readiness for post-quantum signatures and key encapsulation, such as ML-DSA and ML-KEM |
 
