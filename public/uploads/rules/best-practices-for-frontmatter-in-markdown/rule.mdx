@@ -29,14 +29,14 @@ However, when not structured properly, it can lead to parsing errors, inconsiste
 <boxEmbed
   style="info"
   body={<>
-    **Tip:** You can simplify the workflow for editors unfamiliar with Git or Markdown by utilizing [Tina](https://tina.io), a CMS with user-friendly interface integrated with your Git repository.
+    **Tip:** You can simplify the workflow for editors unfamiliar with Git or Markdown by utilizing [TinaCMS](https://tina.io), a CMS with user-friendly interface integrated with your Git repository.
   </>}
   figurePrefix="none"
   figure=""
 />
 
 
-### Use Key-Value Pair Organization
+## Use key-value pair organization
 
 Frontmatter is metadata serialized into a plain text format primarily yaml but can also be toml, or json. In Frontmatter, each key represents an attribute, like the title or the author, and the value associated with it provides specific information related to that attribute.
 
@@ -63,7 +63,7 @@ date: 2023-10-31
 ```
 **✅ Figure: Good example - Clear key-value pairs make it easy to understand and extract the metadata**  
 
-### Use Arrays for Complex Data
+## Use arrays for complex data
 
 Arrays in Frontmatter are particularly useful when you have to represent multiple values for a single attribute. In Markdown, an array is essentially a list of values that are associated with a common key.
 
@@ -92,7 +92,7 @@ authors:
 ```
 **✅ Figure: Good example - Using arrays helps in listing multiple values under a single key efficiently**  
 
-### Use Meaningful Keys
+## Use meaningful keys
 
 The keys you choose for your Frontmatter should be meaningful and descriptive. They act as identifiers for the associated values, so it's essential that they clearly convey the data they represent.
 
@@ -119,7 +119,7 @@ author: Bob Northwind
 ```
 **✅ Figure: Good example - Descriptive keys make Frontmatter easy to understand and work with**  
 
-### Use Explicit Datatypes
+## Use explicit datatypes
 
 It's crucial to be explicit about datatypes in Frontmatter. This clarity helps Markdown processors understand how to handle the provided metadata correctly.
 
@@ -146,7 +146,7 @@ published: true
 ```
 **✅ Figure: Good example - Explicit datatypes ensure accurate data representation and extraction**  
 
-### Avoid Inline HTML
+## Avoid inline HTML
 
 While Markdown allows the integration of inline HTML, it's recommended to avoid using it within Frontmatter. Using HTML can lead to rendering issues, especially when the Markdown is processed by static site generators or other tools.
 

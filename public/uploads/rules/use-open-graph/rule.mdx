@@ -106,7 +106,7 @@ You don't need to hand-write these tags. Modern frameworks generate them for you
 
 * **Next.js** - use the [Metadata API](https://nextjs.org/docs/app/getting-started/metadata-and-og-images) (`metadata` / `generateMetadata`) for the tags, and the [`opengraph-image`](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image) file convention to render an image per route
 * **Dynamic images** - libraries like [`@vercel/og`](https://vercel.com/docs/og-image-generation) (built on [Satori](https://github.com/vercel/satori)) turn JSX/HTML into a 1200 × 630 image at request time
-* **A CMS** - a headless CMS like [Tina CMS](https://tina.io/) gives you title/description/image fields to author the content, but you still wire those into your framework's metadata layer (e.g. Next.js `generateMetadata`)
+* **A CMS** - a headless CMS like [TinaCMS](https://tina.io) gives you title/description/image fields to author the content, but you still wire those into your framework's metadata layer (e.g. Next.js `generateMetadata`)
 * **Website builders** - tools like Wix, Squarespace, and WordPress (with an SEO plugin) may already emit OG tags for you - check what comes out of the box before adding your own
 
 This keeps every page's preview on-brand without anyone remembering to set tags by hand.
@@ -115,9 +115,9 @@ This keeps every page's preview on-brand without anyone remembering to set tags 
 
 OG tags are easy to get subtly wrong, and platforms **cache** previews (LinkedIn for ~7 days), so always test before sharing widely:
 
-* **[opengraph.xyz](https://www.opengraph.xyz/)** - paste a URL to preview how it looks across every major platform at once 👍
-* [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) - validates tags and force-refreshes Facebook's cache
-* [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) - previews and clears LinkedIn's cache so updated tags show immediately
+* **[opengraph.xyz](https://www.opengraph.xyz)** - paste a URL to preview how it looks across every major platform at once 👍
+* [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug) - validates tags and force-refreshes Facebook's cache
+* [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector) - previews and clears LinkedIn's cache so updated tags show immediately
 
 <boxEmbed
   style="highlight"
@@ -128,4 +128,4 @@ OG tags are easy to get subtly wrong, and platforms **cache** previews (LinkedIn
   figure=""
 />
 
-For the full list of properties, see [The Open Graph protocol](https://ogp.me/). For the SEO-focused `<meta>` tags that complement these, see [Do you use meta tags?](/html-meta-tags)
+For the full list of properties, see [The Open Graph protocol](https://ogp.me). For the SEO-focused `<meta>` tags that complement these, see [Do you use meta tags?](/html-meta-tags)
