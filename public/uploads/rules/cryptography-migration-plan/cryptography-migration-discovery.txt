@@ -5,7 +5,7 @@ description: Audit a project for quantum-vulnerable cryptography (RSA, ECDSA P-2
 
 # Cryptography migration discovery
 
-This skill helps an AI coding agent run the discovery steps in the SSW rule [Do you have a cryptography migration plan?](https://www.ssw.com.au/rules/do-you-have-a-cryptography-migration-plan), then draft PBIs that address each finding.
+This skill helps an AI coding agent run the discovery steps in the SSW rule [Do you have a cryptography migration plan?](https://www.ssw.com.au/rules/cryptography-migration-plan), then draft PBIs that address each finding.
 
 ## Rules for the agent
 

@@ -1,7 +1,9 @@
 ---
 type: rule
 title: Do you have a cryptography migration plan?
-uri: do-you-have-a-cryptography-migration-plan
+uri: cryptography-migration-plan
+redirects:
+  - do-you-have-a-cryptography-migration-plan
 categories:
   - category: categories/infrastructure-and-networking/rules-to-better-security.mdx
 authors:
@@ -152,7 +154,7 @@ Run a scan against your domain with `testssl ssw.com.au` (and run `testssl_updat
 
 ## Use an AI agent to run discovery and draft PBIs
 
-Download the [cryptography migration discovery skill](/uploads/rules/do-you-have-a-cryptography-migration-plan/cryptography-migration-discovery.txt) and save it as `SKILL.md` in your AI coding agent's skills folder, for example `.claude/skills/cryptography-migration-discovery/SKILL.md`. Ask the agent to run the skill on your repository. It inventories where the project uses cryptography, checks certificate chains, TLS key exchange and renewal automation without changing anything, and drafts a PBI for each finding. It creates the PBIs in your tracker only after you confirm them.
+Download the [cryptography migration discovery skill](/uploads/rules/cryptography-migration-plan/cryptography-migration-discovery.txt) and save it as `SKILL.md` in your AI coding agent's skills folder, for example `.claude/skills/cryptography-migration-discovery/SKILL.md`. Ask the agent to run the skill on your repository. It inventories where the project uses cryptography, checks certificate chains, TLS key exchange and renewal automation without changing anything, and drafts a PBI for each finding. It creates the PBIs in your tracker only after you confirm them.
 
 ## Learn more
 
