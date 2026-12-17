@@ -7,6 +7,8 @@ created: 2020-09-09 21:26:07+00:00
 createdBy: Tiago Araujo
 createdByEmail: TiagoAraujo@ssw.com.au
 guid: 00ddce19-4692-4819-b535-ef4a90c640e5
+related:
+  - rule: public/uploads/rules/do-you-have-a-cryptography-migration-plan/rule.mdx
 isArchived: false
 lastUpdated: 2020-09-11 01:24:52+00:00
 lastUpdatedBy: Steven Andrews
@@ -50,3 +52,13 @@ You should use [Certify the Web](https://certifytheweb.com/).
   figure="Using Certify The Web"
   src="/uploads/rules/how-to-manage-certificates/manage-certificates-good.png"
 />
+
+## Automate certificate renewal and rotation
+
+Automated renewal, through ACME clients such as Certify The Web or through managed cloud certificates, does more than prevent expiry. It lets you rotate or re-issue certificates quickly, for example when a certificate authority (CA) or algorithm has to change, without a manual outage. Test a rotation in a non-production environment so you know how long it takes.
+
+## Check publicly trusted certificate chains before 15 March 2027
+
+From [15 March 2027, Chrome stops trusting CA keys that use ECDSA P-256](https://blog.google/security/keeping-https-connections-safe-in-chrome/). Check the whole chain of each publicly trusted certificate, including the root, not just the leaf certificate. Servers often don't send the root, so check it separately. If any CA in the chain uses ECDSA P-256, get a replacement issued from a CA that uses P-384 or RSA 3072 or larger. This cutoff covers only certificates that chain to a root in the Chrome Root Store. Locally trusted private PKIs are separate.
+
+For the wider plan, see [Do you have a cryptography migration plan?](/do-you-have-a-cryptography-migration-plan)
