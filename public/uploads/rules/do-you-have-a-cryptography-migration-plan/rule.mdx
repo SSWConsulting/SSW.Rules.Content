@@ -95,6 +95,10 @@ Check the negotiated group with `openssl s_client -connect <host>:443 -tls1_3 -b
   figure="The team knows where cryptography is used and can change algorithms without rewriting the application"
 />
 
+## Use an AI agent to run discovery and draft PBIs
+
+Download the [cryptography migration discovery skill](/uploads/rules/do-you-have-a-cryptography-migration-plan/cryptography-migration-discovery.txt) and save it as `SKILL.md` in your AI coding agent's skills folder, for example `.claude/skills/cryptography-migration-discovery/SKILL.md`. Ask the agent to run the skill on your repository. It inventories where the project uses cryptography, checks certificate chains, TLS key exchange and renewal automation without changing anything, and drafts a PBI for each finding. It creates the PBIs in your tracker only after you confirm them.
+
 ## Learn more
 
 * [Keeping HTTPS connections safe in Chrome (Google)](https://blog.google/security/keeping-https-connections-safe-in-chrome/)
