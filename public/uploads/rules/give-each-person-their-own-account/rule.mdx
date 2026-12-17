@@ -1,0 +1,63 @@
+---
+type: rule
+title: Do you give each person their own named account?
+seoDescription: Give every person their own named sign-in for each tool instead of a shared login, so you can see who did what and remove one person's access without changing everyone's password.
+guid: 8ffb29cb-64b2-494f-b453-d38cbd744100
+uri: give-each-person-their-own-account
+created: 2026-12-07T13:16:58.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/control4-separate-user-accounts/rule.mdx
+  - rule: public/uploads/rules/leaving-employee-standard/rule.mdx
+  - rule: public/uploads/rules/do-you-use-service-accounts/rule.mdx
+  - rule: public/uploads/rules/password-manager/rule.mdx
+  - rule: public/uploads/rules/multi-factor-authentication-enabled/rule.mdx
+categories:
+  - category: categories/infrastructure-and-networking/rules-to-better-security.mdx
+archivedreason: null
+isArchived: false
+---
+
+Five people sign in to a tool as `info@northwind.com`. The activity log shows one name for every change, so when a wrong post goes out nobody knows who to ask. When one of them leaves, you have to change the password, tell the other four, and hope nobody saved the old one somewhere. If the MFA codes go to one person's phone, everyone else is locked out when that person is on leave.
+
+Give each person their own account, signed in with their own identity, and grant access to that account.
+
+<endIntro />
+
+## Why does a named account matter?
+
+* **You can see who did what** - The tool's history shows a person, so you know who to ask about a change
+* **You can remove one person** - Disable or remove their account when they leave or change role. Nobody else's sign-in changes. See [Do you know what to do with employees' accounts when they leave?](/leaving-employee-standard)
+* **You can give each person a different role** - A shared login has one role, so everyone gets the highest role anyone needs
+* **MFA belongs to the person** - Each person protects their own account. See [Security - Do you have MFA (Multi-Factor Authentication) enabled?](/multi-factor-authentication-enabled)
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    The team shares one login, `info@northwind.com`, and the password is in a chat message.
+  </>}
+  figurePrefix="bad"
+  figure="Bad example - Every action looks like the same person, and removing anyone means changing the password for everyone"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Each person is invited to the tool with their work account and given the role they need. The tool shows who made each change.
+  </>}
+  figurePrefix="good"
+  figure="Good example - Each person has their own sign-in, so access can be granted and removed one person at a time"
+/>
+
+## What about accounts that aren't a person?
+
+Some accounts can't belong to one person:
+
+* **Automation** - A scheduled job or integration gets its own service account or API credential, never a person's login. See [Security - Do you use service accounts?](/do-you-use-service-accounts)
+* **The owner account of a platform** - Keep it as a company-controlled emergency account that nobody uses day to day. See [Do you keep a break-glass owner account for each marketing platform?](/break-glass-owner-for-marketing-platforms)
+
+Store the credentials for these accounts in your enterprise password manager, not in chat or email. See [Passwords - Do you use a password manager?](/password-manager)
+
+If a tool only supports one login, record that as a risk, keep its credentials in the password manager, and ask the vendor whether a team plan adds individual users.
