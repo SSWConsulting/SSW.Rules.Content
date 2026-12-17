@@ -92,7 +92,7 @@ alias testssl_update="docker pull ghcr.io/testssl/testssl.sh"
 alias testssl="docker run --rm -ti ghcr.io/testssl/testssl.sh"
 ```
 
-Run a scan against your domain with `testssl ssw.com.au` (and run `testssl_update` periodically to pull newer OpenSSL and test definitions). Look for TLS 1.3, `X25519MLKEM768` under KEMs, your certificate issuers, and the final rating:
+Run a scan against your domain with `testssl {domain}` (and run `testssl_update` periodically to pull newer OpenSSL and test definitions). Look for TLS 1.3, `X25519MLKEM768` under KEMs, your certificate issuers, and the final rating:
 
 ```text
  Testing protocols via sockets except NPN+ALPN
