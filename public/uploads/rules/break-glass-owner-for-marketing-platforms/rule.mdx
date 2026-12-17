@@ -1,0 +1,66 @@
+---
+type: rule
+title: Do you keep a break-glass owner account for each marketing platform?
+seoDescription: Make a company-controlled account the owner of each marketing platform, protect it with phishing-resistant MFA and two custodians, and never use it day to day.
+guid: 7741ef45-8542-4c94-8b17-d66479311435
+uri: break-glass-owner-for-marketing-platforms
+created: 2026-12-07T13:16:58.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/least-privilege-for-marketing-tools/rule.mdx
+  - rule: public/uploads/rules/lock-down-aws-root-user/rule.mdx
+  - rule: public/uploads/rules/give-each-person-their-own-account/rule.mdx
+  - rule: public/uploads/rules/password-manager/rule.mdx
+categories:
+  - category: categories/marketing-and-video/rules-to-better-marketing-tools.mdx
+archivedreason: null
+isArchived: false
+---
+
+A company YouTube channel was set up years ago with someone's personal Gmail as its owner. That person has since left, and nobody at the company can sign in as the owner. [YouTube warns](https://support.google.com/youtube/answer/9367690) that if the primary owner's account is deleted, the channel is deleted too. Other platforms have the same problem when the top role belongs to one person's account.
+
+Make a company-controlled account the owner of each platform, and keep it locked away for emergencies.
+
+<endIntro />
+
+## What makes a good break-glass owner?
+
+The pattern is the same as [Do you lock down the AWS root user?](/lock-down-aws-root-user):
+
+* **A company mailbox** - Sign the account up with a group mailbox, such as `youtube-owner@northwind.com`, not a person's address. Recovery emails then reach the team
+* **Phishing-resistant MFA** - Use security keys or passkeys where the platform supports them, rather than codes on one person's phone
+* **Two custodians** - Two named people can reach the account, so leave or a lost key does not lock you out
+* **Credentials in the password manager** - See [Passwords - Do you use a password manager?](/password-manager)
+* **Never used day to day** - People do their work with their own accounts. See [Do you give each person their own named account?](/give-each-person-their-own-account)
+
+Moving the owner role to the company account can take extra steps. On YouTube, an Owner under channel permissions can't transfer ownership, so a channel may have to leave channel permissions before the transfer. Check the platform's help before you start, and plan the move while the current owner can still sign in.
+
+Sign in as the owner only to recover access or to do something only the owner role can do. Tell the access manager before each sign-in, and have them check the owner mailbox's security alerts for any sign-in nobody announced.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Owner:** a former employee's personal Gmail. **MFA:** codes on that person's phone.
+  </>}
+  figurePrefix="bad"
+  figure="Bad example - The channel depends on one person's private account"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Owner:** `youtube-owner@northwind.com`, a group mailbox. **MFA:** 2 security keys held by 2 custodians. **Password:** in the enterprise password manager.
+  </>}
+  figurePrefix="good"
+  figure="Good example - A company mailbox owns the channel, and 2 custodians each hold a key"
+/>
+
+To apply this on YouTube, see [Do you manage YouTube channel permissions with least privilege?](/youtube-channel-permissions)
+
+## What if the platform has no company owner?
+
+If a platform only lets a person's own profile hold the top role, give the top role to at least two people, so the page does not depend on one person, and list them in [Do you keep a register of who has access to each marketing account?](/marketing-access-register)
+
+To see how this fits with the other roles, read [Do you use least privilege for your marketing tool accounts?](/least-privilege-for-marketing-tools)
