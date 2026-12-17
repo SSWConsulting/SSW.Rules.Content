@@ -18,7 +18,7 @@ This skill helps an AI coding agent run the discovery steps in the SSW rule [Do 
 
 ## Step 0 - Scope
 
-1. Identify the repositories, services and environments in scope, and the public hostnames the project serves.
+1. Identify the repositories, services and environments in scope, and every public domain binding the project serves (check IaC, CDN, App Service, ingress, and DNS configs, and ask the developer for any bindings not in the repo).
 2. Find the stack: languages, frameworks and versions (for example from `*.csproj`, `global.json`, `package.json`, `go.mod`), hosting (IIS, Kestrel, nginx, Azure App Service, Front Door, Application Gateway, Cloudflare, Kubernetes ingress), and CI/CD (GitHub Actions, Azure DevOps).
 3. Ask the developer which data must stay confidential for years, because that data is most exposed to harvest now, decrypt later.
 
@@ -100,13 +100,22 @@ For certificate files in the repository or exported from a certificate store, ru
 
 Find where TLS terminates: CDN, Front Door, Application Gateway, ingress controller, reverse proxy, load balancer, IIS or Kestrel. Check that TLS 1.3 is allowed and whether the hybrid group `X25519MLKEM768` is available or enabled.
 
-Check the negotiated group on each public endpoint:
+For every public domain binding identified in step 0, run `testssl.sh` via Docker (which bundles OpenSSL 3.5+ without needing a local install):
+
+```bash
+docker pull ghcr.io/testssl/testssl.sh
+docker run --rm ghcr.io/testssl/testssl.sh -p -f -S --ip one <host>
+```
+
+Check each binding for `TLS 1.3 offered (OK)`, `KEMs offered` including `X25519MLKEM768`, no legacy protocols (`SSLv2`, `SSLv3`, `TLS 1`, `TLS 1.1`), and the certificate issuer chain. Run without `-ti` so non-interactive agent runs do not fail on a missing TTY, and still use step 2 to inspect the root CA key curve (which `testssl.sh` does not print).
+
+If Docker is not available, fall back to local `openssl`:
 
 ```bash
 openssl s_client -connect <host>:443 -servername <host> -tls1_3 -brief </dev/null
 ```
 
-Look for `Negotiated TLS1.3 group: X25519MLKEM768`. The OpenSSL client must support the hybrid group (OpenSSL 3.5 or later). If it doesn't, report the check as not possible with the local client.
+Look for `Negotiated TLS1.3 group: X25519MLKEM768`. The local OpenSSL client must be 3.5 or later; if it isn't, report the hybrid key exchange check as "not checked" for that binding.
 
 On Windows servers that use Schannel, check whether the hybrid group is enabled and first in the list:
 
