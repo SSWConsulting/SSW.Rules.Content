@@ -13,40 +13,69 @@ lastUpdatedBy: Steven Andrews
 lastUpdatedByEmail: StevenAndrews@ssw.com.au
 redirects:
 - do-you-know-how-to-manage-certificates
-seoDescription: Automate certificate management with Certify The Web and Let's Encrypt,
-  removing human error and manual handling for hassle-free expiration control.
-title: Certificate - Do you know how to manage certificates?
+seoDescription: Automate SSL certificate renewals so certificates are replaced before they expire, and monitor expiry in case a renewal fails.
+title: Do you automate SSL certificate renewals?
 categories:
   - category: categories/infrastructure-and-networking/rules-to-better-system-administrators.mdx
 type: rule
 uri: how-to-manage-certificates
+related:
+  - rule: public/uploads/rules/do-you-use-free-or-paid-ssl-certificates/rule.mdx
+  - rule: public/uploads/rules/do-you-use-url-rewrite-to-redirect-http-to-https/rule.mdx
+  - rule: public/uploads/rules/expiring-app-secrets-certificates/rule.mdx
+  - rule: public/uploads/rules/cryptography-migration-plan/rule.mdx
 ---
 
-At SSW we have moved away from paid certificates for our websites and web apps. We now use [Let's Encrypt](https://letsencrypt.org/) managed by [Certify The Web](https://certifytheweb.com/).
+Expired certificates take websites down and show visitors a scary security warning. Tracking expiry dates in a spreadsheet or calendar works until someone is away or misses a reminder.
 
-Previously the way we managed our certificates was using a SharePoint list as well as calendar reminders to inform us when they were going to expire. The issue with using this system is the SharePoint list as well as ensuring the certificates remained up to date was a manual process. This left a lot of room for human error especially when managing hundreds of certificates. There are of course commercial solutions to manage certificates but these haven't been econmical for our environment.
-
-With Certify the Web and Let's Encrypt, we remove this human error and manual handling, ensuring that our certificates never expire.
-
-You should use [Certify the Web](https://certifytheweb.com/).
+Automate renewals so certificates are replaced well before they expire, without anyone having to remember.
 
 <endIntro />
 
+## Why manual tracking fails
+
+A list of certificates with calendar reminders depends on people. Someone has to keep the list up to date, notice the reminder, renew the certificate and install it on every server that uses it. With hundreds of certificates, something gets missed.
+
+Certificate lifetimes are also getting shorter. Under the CA/Browser Forum's [ballot SC-081](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods), the maximum lifetime drops to 200 days from March 2026, 100 days from March 2027 and 47 days from March 2029. Renewing by hand that often is not realistic.
+
 <imageEmbed
-  alt="Image"
+  alt="A SharePoint list of SSL certificates with columns for type, provider, expiry date and price"
   size="large"
-  showBorder={false}
+  showBorder={true}
   figurePrefix="bad"
-  figure="Keeping a database is unnecessary"
+  figure="Tracking certificates by hand means someone has to remember to renew them"
   src="/uploads/rules/how-to-manage-certificates/manage-certificates-bad.png"
 />
 
+## How to automate renewals
+
+Use a free certificate authority that supports the ACME protocol, such as [Let's Encrypt](https://letsencrypt.org), with a tool that renews and installs certificates for you:
+
+* **Windows and IIS** - [Certify The Web](https://certifytheweb.com) or [win-acme](https://www.win-acme.com)
+* **Linux** - [Certbot](https://certbot.eff.org)
+* **Kubernetes** - [cert-manager](https://cert-manager.io)
+* **Managed platforms** - Azure App Service managed certificates, Azure Front Door, Cloudflare and Vercel renew certificates for you
 
 <imageEmbed
-  alt="Image"
+  alt="Certify The Web showing 2 managed certificates and how many days until each expires"
   size="large"
-  showBorder={false}
+  showBorder={true}
   figurePrefix="good"
-  figure="Using Certify The Web"
+  figure="Certify The Web renews certificates automatically and shows when each one expires"
   src="/uploads/rules/how-to-manage-certificates/manage-certificates-good.png"
 />
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    At SSW, we moved from paid certificates tracked in a SharePoint list to Let's Encrypt certificates renewed by Certify The Web.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+## Monitor expiry anyway
+
+Automated renewals can fail without anyone noticing, for example after a DNS or firewall change. Let's Encrypt also [stopped sending expiry reminder emails](https://letsencrypt.org/2025/01/22/ending-expiration-emails) in June 2025.
+
+Set up an alert that warns you when a certificate is close to expiry, such as the Certify The Web dashboard or an uptime monitor that checks certificates.
