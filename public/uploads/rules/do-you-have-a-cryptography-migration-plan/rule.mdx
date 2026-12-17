@@ -51,19 +51,23 @@ The case for migrating does not depend on the RSA rumour:
 
 1. **Inventory where your application uses cryptography.** List TLS endpoints and certificate chains, JWT and token signing, SSH, mutual TLS, code signing, VPNs, encryption at rest and secrets. Record the algorithm and key size for each, and who owns it
 2. **Check certificate chains before 15 March 2027.** Find any CA certificate in the chain that uses ECDSA P-256, and get a replacement issued from a P-384 or RSA 3072+ CA
-3. **Enable TLS 1.3 with hybrid post-quantum key exchange.** Use `X25519MLKEM768`, which combines classical X25519 with ML-KEM. Hybrid post-quantum TLS is generally available in [ASP.NET Core Kestrel and Windows Schannel](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649), but Schannel does not enable the post-quantum groups by default. On Windows, put the hybrid group first:
-
-   ```powershell
-   Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0
-   ```
-
-   Check the negotiated group with `openssl s_client -connect <host>:443 -tls1_3 -brief`, or in the browser's developer tools under Security. See [Do you disable insecure protocols?](/do-you-disable-insecure-protocols)
+3. **Enable TLS 1.3 with hybrid post-quantum key exchange.** Use `X25519MLKEM768`, which combines classical X25519 with ML-KEM. Hybrid post-quantum TLS is generally available in [ASP.NET Core Kestrel and Windows Schannel](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649), but Schannel does not enable the post-quantum groups by default. See the Windows steps below
 4. **Automate certificate renewal and test rotation.** Automated renewal lets you reissue certificates quickly when an algorithm or CA has to change. Practise a rotation in a non-production environment and measure how long it takes. See [Do you know how to manage certificates?](/how-to-manage-certificates)
 5. **Keep cryptographic algorithms configurable.** Read algorithm names, key sizes and signing keys from configuration or a key store, not from constants in code, so a change does not need a code release
 6. **Use platform post-quantum APIs where they fit.** .NET 10 includes [`MLKem` (key encapsulation) and `MLDsa` (signatures)](https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/). Check `MLKem.IsSupported` and `MLDsa.IsSupported` at runtime, because support depends on the OS (OpenSSL 3.5 or later on Linux, and a post-quantum capable Windows)
 7. **Never roll your own cryptography.** Use the algorithms and libraries your platform provides, and keep keys in a secret store. See [Do you store your secrets securely?](/store-your-secrets-securely)
 
 Don't rotate every RSA key in a rush because of a headline. Work through the inventory in priority order, starting with data that must stay confidential for years.
+
+## Enable hybrid post-quantum TLS on Windows
+
+On Windows, put the hybrid group first in the preferred group list:
+
+```powershell
+Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0
+```
+
+Check the negotiated group with `openssl s_client -connect <host>:443 -tls1_3 -brief`, or in the browser's developer tools under Security. See [Do you disable insecure protocols?](/do-you-disable-insecure-protocols)
 
 ## Examples of a migration-ready setup
 
@@ -73,7 +77,7 @@ Don't rotate every RSA key in a rush because of a headline. Work through the inv
     RSA-2048 signing is hard-coded in 5 places across the API, background jobs and deployment scripts. Nobody has a list of where RSA or P-256 is used. Certificates are renewed by hand once a year by one engineer, and changing the signing algorithm would need code changes in every service.
   </>}
   figurePrefix="bad"
-  figure="Bad example - Cryptography is hard-coded and renewed manually, so a required algorithm change becomes a rushed, risky release"
+  figure="Cryptography is hard-coded and renewed manually, so a required algorithm change becomes a rushed, risky release"
 />
 
 <boxEmbed
@@ -82,7 +86,7 @@ Don't rotate every RSA key in a rush because of a headline. Work through the inv
     The team keeps a crypto inventory that lists every TLS endpoint, certificate chain, signing key and encrypted store, with its algorithm and owner. Public endpoints use TLS 1.3 with hybrid `X25519MLKEM768` key exchange. Certificates renew automatically, and a rotation was tested in staging. Signing algorithms and keys come from configuration, so moving to ML-DSA later is a configuration and key change, not a rewrite.
   </>}
   figurePrefix="good"
-  figure="Good example - The team knows where cryptography is used and can change algorithms without rewriting the application"
+  figure="The team knows where cryptography is used and can change algorithms without rewriting the application"
 />
 
 ## Learn more
