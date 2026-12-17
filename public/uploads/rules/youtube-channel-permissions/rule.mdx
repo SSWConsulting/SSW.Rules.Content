@@ -1,0 +1,72 @@
+---
+type: rule
+title: Do you manage YouTube channel permissions with least privilege?
+seoDescription: Use YouTube Studio channel permissions with a company-controlled Owner, one or two Managers who grant access, and named accounts at Editor or below for everyone else.
+guid: 2eab6ee4-3341-41c8-88b0-c67da9c88867
+uri: youtube-channel-permissions
+created: 2026-12-07T13:16:58.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/least-privilege-for-marketing-tools/rule.mdx
+  - rule: public/uploads/rules/break-glass-owner-for-marketing-platforms/rule.mdx
+  - rule: public/uploads/rules/give-each-person-their-own-account/rule.mdx
+  - rule: public/uploads/rules/marketing-access-register/rule.mdx
+categories:
+  - category: categories/marketing-and-video/rules-to-better-youtube.mdx
+archivedreason: null
+isArchived: false
+---
+
+A company runs several YouTube channels. Over the years, a personal Gmail became the primary owner, and several team accounts were given Owner or Manager "to be safe". Nobody can say who should grant access, removing a person means finding which of those accounts they used, and anyone with Manager can delete published videos.
+
+Use YouTube Studio channel permissions, and give each person a named account at the lowest role that fits their work.
+
+<endIntro />
+
+## Which role does each person get?
+
+YouTube's [channel permission roles](https://support.google.com/youtube/answer/9481328) map to people like this:
+
+| Role | Who | Notes |
+| --- | --- | --- |
+| Owner | The break-glass company account | Used only to recover access, or for the few tasks only an Owner can do, such as granting an automation access to the YouTube APIs. See [Do you keep a break-glass owner account for each marketing platform?](/break-glass-owner-for-marketing-platforms) |
+| Manager | One or two people who grant and remove access | Can delete published videos |
+| Editor | Producers and editors who upload and publish | Can't delete published videos or manage permissions |
+| Editor (limited) | Contractors and occasional uploaders | Same as Editor, without revenue data |
+| Subtitle editor | Caption contractors | Can only work on subtitles |
+| Viewer (limited) | People who only need reports | Can see the channel but not edit it or see revenue |
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Primary owner:** a personal Gmail. **Owner:** the marketing team account, the IT team account and the company Google account. **Manager:** five team accounts and an external consultant.
+  </>}
+  figurePrefix="bad"
+  figure="Bad example - Team accounts and a personal Gmail hold the top roles, so nobody knows who acts"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Owner:** `youtube-owner@northwind.com`, held by 2 custodians. **Manager:** the brand owner. **Editor:** 3 named producers. **Subtitle editor:** the captioning contractor.
+  </>}
+  figurePrefix="good"
+  figure="Good example - Only the Manager grants access, and everyone else works under their own name"
+/>
+
+## Do you still use Brand Account roles?
+
+If a channel still uses Brand Account roles, people may be sharing the account to get in. YouTube recommends moving to channel permissions to prevent password sharing, and only the Brand Account's primary owner can make the switch. Existing users are copied across, and you then set each person's role and send them an invite. See [YouTube's guide to moving to channel permissions](https://support.google.com/youtube/answer/9367690).
+
+## How do you grant and remove access?
+
+* **Grant** - The person asks the Manager, who invites their own Google Account with the lowest role that fits and records it as described in [Do you keep a register of who has access to each marketing account?](/marketing-access-register)
+* **Accept** - Check that the person accepts the invite. YouTube invites expire after 30 days, and the person has no access until they accept
+* **Remove** - On the day someone leaves or changes role, as part of [Do you know what to do with employees' accounts when they leave?](/leaving-employee-standard)
+* **Review** - Each quarter, compare **YouTube Studio | Settings | Permissions** on every channel with the register
+
+If you can't change an Owner from YouTube Studio, find who controls that account, record them in the register, and have them transfer ownership to the company account.
+
+People invited through channel permissions can't use the YouTube APIs, so automations need their own API access, which the Owner account grants.
