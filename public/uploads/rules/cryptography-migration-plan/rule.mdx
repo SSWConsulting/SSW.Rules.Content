@@ -1,7 +1,9 @@
 ---
 type: rule
 title: Do you have a cryptography migration plan?
-uri: do-you-have-a-cryptography-migration-plan
+uri: cryptography-migration-plan
+redirects:
+  - do-you-have-a-cryptography-migration-plan
 categories:
   - category: categories/infrastructure-and-networking/rules-to-better-security.mdx
 authors:
@@ -24,7 +26,7 @@ guid: f46b2143-7750-4af8-9309-2e563369ac52
 seoDescription: 'Inventory where your systems use RSA and elliptic-curve cryptography, enable hybrid post-quantum TLS 1.3, automate certificate renewal and keep algorithms configurable, so you can move to post-quantum cryptography on the published timelines.'
 created: 2026-12-17T00:29:59.055Z
 createdBy: Gordon Beeming
-lastUpdated: 2026-12-17T03:09:15.072Z
+lastUpdated: 2026-12-17T05:56:17.013Z
 lastUpdatedBy: Gordon Beeming
 isArchived: false
 archivedreason: null
@@ -79,6 +81,57 @@ Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0
 
 Check the negotiated group with `openssl s_client -connect <host>:443 -tls1_3 -brief`, or in the browser's developer tools under Security. Use OpenSSL 3.5 or later, because older clients can't offer the hybrid group and fall back to a classical one. A passing result shows `Negotiated TLS1.3 group: X25519MLKEM768`. See [Do you disable insecure protocols?](/do-you-disable-insecure-protocols)
 
+## Scan your site with testssl.sh
+
+To check a public endpoint's TLS versions, post-quantum key exchange, certificate chains and client support in one run, use [testssl.sh](https://testssl.sh/). Running it via Docker gives you OpenSSL 3.5+ out of the box without installing it locally.
+
+Add these aliases to your shell profile (for example `~/.zshrc` or `~/.bashrc`):
+
+```bash
+alias testssl_update="docker pull ghcr.io/testssl/testssl.sh"
+alias testssl="docker run --rm -ti ghcr.io/testssl/testssl.sh"
+```
+
+Run a scan against your domain with `testssl {domain}` (and run `testssl_update` periodically to pull newer OpenSSL and test definitions). Look for TLS 1.3, `X25519MLKEM768` under KEMs, your certificate issuers, and the final rating:
+
+```text
+ Testing protocols via sockets except NPN+ALPN
+
+ SSLv2      not offered (OK)
+ SSLv3      not offered (OK)
+ TLS 1      not offered
+ TLS 1.1    not offered
+ TLS 1.2    offered (OK)
+ TLS 1.3    offered (OK): final
+
+ ...
+ KEMs offered                 X25519MLKEM768
+ ...
+
+  Server Certificate #2
+   Signature Algorithm          ECDSA with SHA256
+   Server key size              EC 256 bits (curve P-256)
+   Issuer                       WE1 (Google Trust Services from US)
+   Intermediate cert validity   #1: ok > 40 days (2029-02-20 14:00). WE1 <-- GTS Root R4
+                                #2: ok > 40 days (2028-01-28 00:00). GTS Root R4 <-- GlobalSign Root CA
+
+ ...
+ Running client simulations (HTTP) via sockets
+
+ Chromium 137 (Win 11)               TLSv1.3   TLS_AES_128_GCM_SHA256            X25519MLKEM768
+ Edge 133 Win 11 23H2                TLSv1.3   TLS_AES_128_GCM_SHA256            X25519MLKEM768
+ Safari 26.4 (macOS/iOS/iPadOS 26.4) TLSv1.3   TLS_AES_256_GCM_SHA384            X25519MLKEM768
+ OpenSSL 3.5.0 (git)                 TLSv1.3   TLS_AES_256_GCM_SHA384            X25519MLKEM768
+
+ Rating (experimental)
+
+ Protocol Support (weighted)  100 (30)
+ Key Exchange     (weighted)  90 (27)
+ Cipher Strength  (weighted)  90 (36)
+ Final Score                  93
+ Overall Grade                A+
+```
+
 ## Examples of a migration-ready setup
 
 <boxEmbed
@@ -101,7 +154,7 @@ Check the negotiated group with `openssl s_client -connect <host>:443 -tls1_3 -b
 
 ## Use an AI agent to run discovery and draft PBIs
 
-Download the [cryptography migration discovery skill](/uploads/rules/do-you-have-a-cryptography-migration-plan/cryptography-migration-discovery.txt) and save it as `SKILL.md` in your AI coding agent's skills folder, for example `.claude/skills/cryptography-migration-discovery/SKILL.md`. Ask the agent to run the skill on your repository. It inventories where the project uses cryptography, checks certificate chains, TLS key exchange and renewal automation without changing anything, and drafts a PBI for each finding. It creates the PBIs in your tracker only after you confirm them.
+Download the [cryptography migration discovery skill](/uploads/rules/cryptography-migration-plan/cryptography-migration-discovery.txt) and save it as `SKILL.md` in your AI coding agent's skills folder, for example `.claude/skills/cryptography-migration-discovery/SKILL.md`. Ask the agent to run the skill on your repository. It inventories where the project uses cryptography, checks certificate chains, TLS key exchange and renewal automation without changing anything, and drafts a PBI for each finding. It creates the PBIs in your tracker only after you confirm them.
 
 ## Learn more
 
