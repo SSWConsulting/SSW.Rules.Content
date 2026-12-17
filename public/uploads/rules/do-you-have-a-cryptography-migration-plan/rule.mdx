@@ -1,0 +1,110 @@
+---
+type: rule
+title: Do you have a cryptography migration plan?
+uri: do-you-have-a-cryptography-migration-plan
+categories:
+  - category: categories/infrastructure-and-networking/rules-to-better-security.mdx
+authors:
+  - title: Gordon Beeming
+    url: 'https://www.ssw.com.au/people/gordon-beeming'
+  - title: Brady Stroud
+    url: 'https://www.ssw.com.au/people/brady-stroud'
+  - title: Luke Cook
+    url: 'https://www.ssw.com.au/people/luke-cook'
+  - title: Daniel Mackay
+    url: 'https://www.ssw.com.au/people/daniel-mackay'
+  - title: Kaique Biancatti
+    url: 'https://www.ssw.com.au/people/kaique-biancatti'
+related:
+  - rule: public/uploads/rules/do-you-disable-insecure-protocols/rule.mdx
+  - rule: public/uploads/rules/how-to-manage-certificates/rule.mdx
+  - rule: public/uploads/rules/store-your-secrets-securely/rule.mdx
+  - rule: public/uploads/rules/expiring-app-secrets-certificates/rule.mdx
+guid: f46b2143-7750-4af8-9309-2e563369ac52
+seoDescription: 'Inventory where your systems use RSA and elliptic-curve cryptography, enable hybrid post-quantum TLS 1.3, automate certificate renewal and keep algorithms configurable, so you can move to post-quantum cryptography on the published timelines.'
+created: 2026-12-17T00:29:59.055Z
+createdBy: Gordon Beeming
+lastUpdated: 2026-12-17T03:09:15.072Z
+lastUpdatedBy: Gordon Beeming
+isArchived: false
+archivedreason: null
+---
+
+Most applications use RSA or elliptic-curve cryptography in more places than the team can list: TLS, certificates, token signing, encryption at rest and secrets. In December 2026, claims that AI had broken RSA spread widely, and although no break was published, governments and browser vendors brought their post-quantum timelines forward. Teams that know where they use cryptography, and can change algorithms without rewriting code, can move on those timelines without a rushed change.
+
+<endIntro />
+
+<youtubeEmbed url="https://www.youtube.com/watch?v=yetJtXkN96M" description="Video: We Need to Talk About the AI “Emergency” (13 min)" />
+
+A cryptography migration plan starts with an inventory, then moves key exchange to hybrid post-quantum TLS, and makes every algorithm easy to replace.
+
+## What the December 2026 RSA claims were
+
+Separate the unverified rumour from the confirmed findings:
+
+* **The claimed classical break of RSA went nowhere.** From mid-November 2026, [anonymous posts claimed](https://www.nanosek.com/blog/post-quantum-encryption-fact-check-2026) a frontier AI lab had broken RSA-2048. No factors, paper or method were published. The public factoring record is still [RSA-896](https://quready.com/has-ai-broken-rsa/), set in September 2026 with existing number-field-sieve code on GPUs. Former NSA cybersecurity director Rob Joyce wrote: ["There is no break of RSA"](https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/)
+* **Anthropic's lattice papers did not break RSA.** They describe a quantum attack on the maths behind the post-quantum algorithms ML-KEM and ML-DSA. The [Cryptography Incident Review Group](https://cirg.org/statements/1/) and [Ars Technica](https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/) assessed it as impractical, and [NIST said it remains confident](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) in its post-quantum algorithms
+* **AI labs did report real weaknesses, without public details.** On 5 December 2026, [Anthropic and OpenAI said](https://www.anthropic.com/news/joint-statement-cryptography) their researchers "separately found weaknesses in some of the cryptography that protects the internet". They said the weaknesses are in the underlying mathematics, do not affect NIST's post-quantum algorithms, and are not an immediate threat to the public. Neither lab disclosed which algorithms are affected
+
+The rumour was a dead end. That does not remove the need to migrate.
+
+## Why you still need a migration plan
+
+The case for migrating does not depend on the RSA rumour:
+
+* **NSA** - On 2 December 2026, the [NSA advised](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) an immediate transition to post-quantum cryptography, and told organizations to inventory their cryptographic dependencies and make sure systems support cryptographic agility
+* **NIST** - NIST IR 8547 deprecates quantum-vulnerable public-key algorithms, including RSA and elliptic curves, after 2030 and disallows them after 2035. On 3 December 2026, NIST said it will ["soon release a revised and more aggressive deprecation timeline"](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)
+* **Chrome** - From [15 March 2027, Chrome stops trusting certificate authority (CA) keys that use ECDSA P-256](https://blog.google/security/keeping-https-connections-safe-in-chrome/). This applies to CA keys in the chain, not to a site's own P-256 certificate. It covers only certificates that chain to a root in the Chrome Root Store, not locally trusted private PKIs. The [recommended replacements are P-384 or RSA 3072 and larger](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o). P-384 and RSA 3072 meet this cutoff, but neither is post-quantum
+* **Harvest now, decrypt later** - The NSA notes that "adversaries are already collecting encrypted information to decrypt once the capabilities become available". Data that must stay confidential for years is at risk today, which is why post-quantum key exchange comes first
+
+## How to build a cryptography migration plan
+
+1. **Inventory where your application uses cryptography.** List TLS endpoints and certificate chains, JWT and token signing, SSH, mutual TLS, code signing, VPNs, encryption at rest and secrets. Record the algorithm and key size for each, and who owns it
+2. **Check publicly trusted certificate chains before 15 March 2027.** For TLS certificates that chain to a public root, find any CA certificate in the chain, including the root, that uses ECDSA P-256, and get a replacement issued from a P-384 or RSA 3072+ CA. Servers often don't send the root, so check it separately. Record private PKI and mutual TLS chains in the inventory, but the Chrome cutoff doesn't apply to locally trusted private PKIs
+3. **Enable TLS 1.3 with hybrid post-quantum key exchange.** Use `X25519MLKEM768`, which combines classical X25519 with ML-KEM. Hybrid post-quantum TLS is generally available in [ASP.NET Core Kestrel and Windows Schannel](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649), but Schannel does not enable the post-quantum groups by default. See the Windows steps below
+4. **Automate certificate renewal and test rotation.** Automated renewal lets you reissue certificates quickly when an algorithm or CA has to change. Practise a rotation in a non-production environment and measure how long it takes. See [Do you know how to manage certificates?](/how-to-manage-certificates)
+5. **Keep cryptographic algorithms configurable.** Read algorithm names, key sizes and key identifiers from configuration, not from constants in code, so a change does not need a code release. Load the keys themselves only from a key store
+6. **Use platform post-quantum APIs where they fit.** .NET 10 includes [`MLKem` (key encapsulation) and `MLDsa` (signatures)](https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/). Check `MLKem.IsSupported` and `MLDsa.IsSupported` at runtime, because support depends on the OS (OpenSSL 3.5 or later on Linux, and a post-quantum capable Windows)
+7. **Never roll your own cryptography.** Use the algorithms and libraries your platform provides, and keep keys in a secret store. See [Do you store your secrets securely?](/store-your-secrets-securely)
+
+Don't rotate every RSA key in a rush because of a headline. Work through the inventory in priority order, starting with data that must stay confidential for years.
+
+## Enable hybrid post-quantum TLS on Windows
+
+Hybrid post-quantum TLS is generally available in Schannel on Windows 11 and Windows Server 2025. On those versions, put the hybrid group first in the preferred group list:
+
+```powershell
+Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0
+```
+
+Check the negotiated group with `openssl s_client -connect <host>:443 -tls1_3 -brief`, or in the browser's developer tools under Security. Use OpenSSL 3.5 or later, because older clients can't offer the hybrid group and fall back to a classical one. A passing result shows `Negotiated TLS1.3 group: X25519MLKEM768`. See [Do you disable insecure protocols?](/do-you-disable-insecure-protocols)
+
+## Examples of a migration-ready setup
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    RSA-2048 signing is hard-coded in 5 places across the API, background jobs and deployment scripts. Nobody has a list of where RSA or P-256 is used. Certificates are renewed by hand once a year by one engineer, and changing the signing algorithm would need code changes in every service.
+  </>}
+  figurePrefix="bad"
+  figure="Cryptography is hard-coded and renewed manually, so a required algorithm change becomes a rushed, risky release"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    The team keeps a crypto inventory that lists every TLS endpoint, certificate chain, signing key and encrypted store, with its algorithm and owner. Public endpoints use TLS 1.3 with hybrid `X25519MLKEM768` key exchange. Certificates renew automatically, and a rotation was tested in staging. Signing algorithms come from configuration and keys are loaded from a key store, so moving to ML-DSA later is a configuration and key change, not a rewrite.
+  </>}
+  figurePrefix="good"
+  figure="The team knows where cryptography is used and can change algorithms without rewriting the application"
+/>
+
+## Use an AI agent to run discovery and draft PBIs
+
+Download the [cryptography migration discovery skill](/uploads/rules/do-you-have-a-cryptography-migration-plan/cryptography-migration-discovery.txt) and save it as `SKILL.md` in your AI coding agent's skills folder, for example `.claude/skills/cryptography-migration-discovery/SKILL.md`. Ask the agent to run the skill on your repository. It inventories where the project uses cryptography, checks certificate chains, TLS key exchange and renewal automation without changing anything, and drafts a PBI for each finding. It creates the PBIs in your tracker only after you confirm them.
+
+## Learn more
+
+* [Keeping HTTPS connections safe in Chrome (Google)](https://blog.google/security/keeping-https-connections-safe-in-chrome/)
+* [ASP.NET, Kestrel and Schannel GA with TLS 1.3 Post-Quantum Cryptography (Microsoft)](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649)
+* [Post-Quantum Cryptography in .NET (Microsoft)](https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/)

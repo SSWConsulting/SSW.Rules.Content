@@ -1,0 +1,194 @@
+---
+name: cryptography-migration-discovery
+description: Audit a project for quantum-vulnerable cryptography (RSA, ECDSA P-256, X25519, Ed25519), check certificate chains for the 15 March 2027 Chrome P-256 CA cutoff, check TLS 1.3 hybrid post-quantum key exchange and certificate renewal automation, then draft PBIs for each finding. Read-only until the developer approves changes. Use when asked to inventory cryptography, assess post-quantum readiness, or plan a cryptography migration.
+---
+
+# Cryptography migration discovery
+
+This skill helps an AI coding agent run the discovery steps in the SSW rule [Do you have a cryptography migration plan?](https://www.ssw.com.au/rules/do-you-have-a-cryptography-migration-plan), then draft PBIs that address each finding.
+
+## Rules for the agent
+
+* **Read-only by default.** Search code, configuration and infrastructure files, and inspect public endpoints. Do not change code, rotate or reissue keys or certificates, edit server, proxy or Schannel settings, or open pull requests.
+* **No changes without approval.** Create PBIs or issues only after the developer confirms the drafts and the tracker to use.
+* **Never print secrets.** Report the file and line where a private key, password or connection string appears, never its value.
+* **Record evidence.** Every finding names the file and line, or the endpoint and command output, that supports it.
+* **Say what you could not check.** If a file, endpoint or environment is out of reach, list it as "not checked" instead of assuming it is fine.
+* **Don't recommend rushed rotation.** Don't propose rotating every RSA key because of a headline. Prioritise by risk and deadline.
+
+## Step 0 - Scope
+
+1. Identify the repositories, services and environments in scope, and the public hostnames the project serves.
+2. Find the stack: languages, frameworks and versions (for example from `*.csproj`, `global.json`, `package.json`, `go.mod`), hosting (IIS, Kestrel, nginx, Azure App Service, Front Door, Application Gateway, Cloudflare, Kubernetes ingress), and CI/CD (GitHub Actions, Azure DevOps).
+3. Ask the developer which data must stay confidential for years, because that data is most exposed to harvest now, decrypt later.
+
+## Step 1 - Cryptography inventory
+
+Search code, infrastructure as code, containers, pipelines and configuration. Useful patterns:
+
+| Area | Search for |
+| --- | --- |
+| TLS/SSL | `SslProtocols`, `ssl_protocols`, `minTlsVersion`, `TLS1_`, `httpsOnly`, `UseHttps`, `listen 443` |
+| Certificates | `.pfx`, `.pem`, `.crt`, `.cer`, `X509Certificate`, `CertificateRequest`, `Microsoft.Web/certificates`, `azurerm_key_vault_certificate`, `tls_certificate` |
+| Token signing | `RS256`, `RS384`, `RS512`, `ES256`, `ES384`, `PS256`, `SecurityAlgorithms`, `SigningCredentials`, `AddJwtBearer`, `TokenValidationParameters`, `RsaSecurityKey`, `ECDsaSecurityKey` |
+| Algorithms in code | `RSA.Create`, `RSACryptoServiceProvider`, `ECDsa`, `ECDiffieHellman`, `X509`, `RSA-OAEP`, `RSAEncryptionPadding` |
+| Other languages | Node.js: `generateKeyPair`, `createSign`, `createVerify`, `crypto.subtle`; Python: `cryptography.hazmat`, `rsa.generate_private_key`, `ec.generate_private_key`; Go: `rsa.GenerateKey`, `ecdsa.GenerateKey`, `ed25519.GenerateKey`; Java: `KeyPairGenerator`, `Signature.getInstance` |
+| Curve and algorithm names | `X25519`, `Ed25519`, `EdDSA`, `Curve25519`, `secp256r1`, `prime256v1`, `P-256`, `secp384r1` |
+| SSH | `ssh-rsa`, `ecdsa-sha2`, `ssh-ed25519`, `authorized_keys`, `known_hosts` |
+| Mutual TLS | `client_certificate`, `ClientCertificateMode`, `mtls`, `RequireClientCertificate` |
+| Code and package signing | `signtool`, `codesign`, `Authenticode`, `cosign`, `notation` |
+| VPN and network | `vpn`, `IPsec`, `IKEv2`, `OpenVPN`, `WireGuard` |
+| Encryption at rest | `Encrypt`, `Aes`, `KeyVault`, `customerManagedKey`, `diskEncryption`, `Always Encrypted` |
+| Secret stores | `KeyVault`, `Secrets Manager`, `HashiCorp Vault`, `SealedSecret`, `ExternalSecret` |
+
+Where to look:
+
+* **Code:** `*.cs`, `*.ts`, `*.js`, `*.py`, `*.go`, `*.java`
+* **Configuration:** `appsettings*.json`, `web.config`, `.env*`, `*.config`
+* **Infrastructure as code:** `*.bicep`, `*.tf`, ARM `*.json`, CloudFormation
+* **Containers and orchestration:** `Dockerfile`, `docker-compose*.yml`, Helm charts, Kubernetes manifests, ingress resources
+* **CI/CD:** `.github/workflows/*.yml`, `azure-pipelines*.yml`
+* **Dependencies:** packages that implement cryptography or token signing
+
+The patterns above are starting points. Add the equivalent API names for the languages and libraries found in step 0.
+
+For each hit, decide whether the algorithm or key size is set in configuration or hard-coded, and note the owner if the repository shows one (for example CODEOWNERS).
+
+Output the inventory as a Markdown table:
+
+| Component/File | Usage | Algorithm/Key size | Config vs hard-coded | Owner/Risk |
+| --- | --- | --- | --- | --- |
+| `src/Api/Auth/TokenService.cs:42` | Signs access tokens | RS256 (RSA 2048) | Hard-coded | Unknown / Medium |
+
+## Step 2 - Publicly trusted certificate chains before 15 March 2027
+
+From 15 March 2027, Chrome blocks TLS server certificates that chain to a root in the Chrome Root Store if any CA certificate in the chain, including the root, uses ECDSA P-256. The check is about CA certificates, not the site's own leaf certificate. A P-256 leaf still works if no CA in its chain uses P-256. The cutoff applies only to publicly trusted certificates. Chrome does not block P-256 CAs in locally trusted private PKIs, so record internal PKI and mutual TLS chains in the inventory, but don't raise them as P1 for this deadline.
+
+For each public hostname, work in a fresh temporary directory outside the repository, so files from one host are never reported against another and nothing is left in the repository:
+
+```bash
+work=$(mktemp -d)
+openssl s_client -connect <host>:443 -servername <host> -showcerts </dev/null 2>/dev/null > "$work/chain.txt"
+python3 -c 'import re, sys; text = open(sys.argv[1] + "/chain.txt").read(); [open(sys.argv[1] + f"/chain-{i}.pem", "w").write(c + "\n") for i, c in enumerate(re.findall(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", text, re.S), 1)]' "$work"
+ls "$work"/chain-*.pem 2>/dev/null || echo "not checked: no certificates returned"
+for f in "$work"/chain-*.pem; do
+  [ -f "$f" ] || continue
+  echo "== $f"
+  openssl x509 -in "$f" -noout -subject -issuer -enddate
+  openssl x509 -in "$f" -noout -text | grep -E "Public Key Algorithm|Public-Key|ASN1 OID|NIST CURVE"
+done
+```
+
+If no certificates come back, for example because the connection failed, report the host as "not checked". Don't reuse results from an earlier host.
+
+Servers normally don't send the root certificate. Take the issuer of the last certificate the server sent, find that root in the operating system or browser trust store, or in the CA's certificate repository, and check its key the same way. If the root can't be found, list it as "not checked".
+
+Delete the temporary directory when you're done:
+
+```bash
+rm -rf "$work"
+```
+
+For certificate files in the repository or exported from a certificate store, run `openssl x509 -in <file> -noout -text` and read the public key algorithm and curve.
+
+* Flag any CA certificate, including subordinate CAs, cross-certificates and the root, whose key is `id-ecPublicKey` on `prime256v1` (P-256). Don't flag the leaf certificate
+* For each flagged chain, recommend re-issuance from a CA that uses P-384 or RSA 3072 or larger
+* Note that P-384 and RSA 3072 meet this cutoff but are not post-quantum
+* Record internal PKI, mutual TLS trust stores and client certificates in the inventory at a lower priority. The 15 March 2027 Chrome cutoff doesn't apply to locally trusted private PKIs
+
+## Step 3 - TLS 1.3 and hybrid post-quantum key exchange
+
+Find where TLS terminates: CDN, Front Door, Application Gateway, ingress controller, reverse proxy, load balancer, IIS or Kestrel. Check that TLS 1.3 is allowed and whether the hybrid group `X25519MLKEM768` is available or enabled.
+
+Check the negotiated group on each public endpoint:
+
+```bash
+openssl s_client -connect <host>:443 -servername <host> -tls1_3 -brief </dev/null
+```
+
+Look for `Negotiated TLS1.3 group: X25519MLKEM768`. The OpenSSL client must support the hybrid group (OpenSSL 3.5 or later). If it doesn't, report the check as not possible with the local client.
+
+On Windows servers that use Schannel, check whether the hybrid group is enabled and first in the list:
+
+```powershell
+Get-TlsEccCurve
+# Enable it (only with approval, on the target server):
+# Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0
+```
+
+Schannel does not enable the post-quantum groups by default. Report the current state and draft a PBI for enabling it. Do not run the enable command yourself.
+
+## Step 4 - Certificate renewal automation
+
+Look for automated issuance and renewal:
+
+* ACME clients such as Certbot, win-acme or Certify The Web
+* Azure Key Vault certificate auto-renewal policies, App Service managed certificates
+* cert-manager in Kubernetes (`Issuer`, `ClusterIssuer`, `Certificate` resources)
+* Cloudflare or other CDN managed certificates
+* Pipeline steps that request or deploy certificates
+
+Signs of manual renewal: calendar reminders, expiry dates in documents, certificates uploaded by hand, or no renewal configuration at all.
+
+Report whether renewal is automated, and whether a rotation has been tested or documented. If not, draft a PBI to automate renewal and test a rotation in a non-production environment.
+
+## Step 5 - Cryptographic agility
+
+From the inventory, flag:
+
+* Algorithm names or identifiers hard-coded in source, such as `SecurityAlgorithms.RsaSha256` or `"RS256"`
+* Key sizes hard-coded, such as `RSA.Create(2048)`
+* Private keys or certificates loaded from files or constants instead of a key store
+* Code that assumes one algorithm when it signs or encrypts, such as casting keys to `RSA`
+* Don't flag verification allow-lists, such as `TokenValidationParameters.ValidAlgorithms`. Pinning the algorithms a verifier accepts protects against algorithm-confusion attacks
+
+Recommend moving algorithm names and key identifiers to configuration so the algorithm can change without a code release, and loading keys only from a key store. Verification must keep an explicit allow-list of accepted algorithms. The allow-list can come from configuration, but must never be taken from the token itself.
+
+## Step 6 - Platform post-quantum API readiness
+
+* **.NET:** check the target framework. .NET 10 includes `MLKem` and `MLDsa` in `System.Security.Cryptography`. Support depends on the OS: OpenSSL 3.5 or later on Linux, and a post-quantum capable Windows. Code should check `MLKem.IsSupported` and `MLDsa.IsSupported` at runtime
+* **Linux hosts and container images:** check the OpenSSL version (`openssl version`, base image tags)
+* **Other platforms:** check whether the runtime or a maintained library supports ML-KEM and ML-DSA
+* **Key stores:** check whether the key store supports post-quantum key types before planning to store ML-DSA keys there
+
+## Step 7 - Custom cryptography
+
+Flag any custom implementation of encryption, hashing, key derivation, signing or random number generation, for example XOR "encryption", homemade token formats, or hand-written padding. Also flag outdated primitives such as MD5, SHA-1, DES or 3DES. Recommend replacing them with platform libraries.
+
+## Step 8 - Prioritise and draft PBIs
+
+Group findings by priority:
+
+| Priority | Findings |
+| --- | --- |
+| P1 | Publicly trusted certificate chains with a P-256 CA before 15 March 2027, and hybrid `X25519MLKEM768` key exchange on endpoints that carry data that must stay confidential for years (harvest now, decrypt later) |
+| P2 | Hybrid key exchange on other endpoints, and automated certificate renewal |
+| P3 | Cryptographic agility: hard-coded algorithms, key sizes and keys |
+| P4 | Readiness for post-quantum signatures and key encapsulation, such as ML-DSA and ML-KEM |
+
+Draft one PBI per finding, or per group of closely related findings:
+
+```markdown
+### <Priority>: <Short, descriptive title>
+
+**Context**
+<Why this matters, in 1-2 sentences>
+
+**Evidence**
+- `<file path>:<line>` - <what was found>
+- `<endpoint>` - `<command>` showed <result>
+
+**Acceptance criteria**
+- [ ] <Observable result>
+- [ ] <Observable result>
+
+**Effort/Risk**
+<Small/Medium/Large> / <Low/Medium/High>
+```
+
+## Step 9 - Confirm before creating PBIs
+
+1. Present the inventory table, the findings by priority, and the draft PBIs to the developer.
+2. Ask which drafts to create, and in which tracker (GitHub Issues, Azure DevOps, Linear or Jira).
+3. Create only the confirmed PBIs, in the confirmed tracker. Do not assign, schedule or start work unless asked.
+4. Report the links to the created PBIs and list anything that was not checked.
