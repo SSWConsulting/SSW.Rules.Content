@@ -1,0 +1,88 @@
+---
+archivedreason: null
+authors:
+- title: Kaique Biancatti
+  url: https://www.ssw.com.au/people/kaique-biancatti
+created: 2019-05-21 07:16:34+00:00
+createdBy: Kaique Biancatti
+createdByEmail: kaiqueBiancatti@ssw.com.au
+guid: 90542ef1-035b-49ce-95d6-dfe373ada4ad
+isArchived: false
+lastUpdated: 2021-03-12 01:12:04.375000+00:00
+lastUpdatedBy: Tiago Araújo [SSW]
+lastUpdatedByEmail: tiagov8@gmail.com
+redirects:
+- do-you-use-free-or-paid-ssl-certificates
+seoDescription: Free SSL certificates like Let's Encrypt give the same encryption as paid ones and renew automatically. Learn when a paid certificate is still worth it.
+title: Do you use free or paid SSL certificates?
+categories:
+  - category: categories/infrastructure-and-networking/rules-to-better-system-administrators.mdx
+type: rule
+uri: free-or-paid-ssl-certificates
+related:
+  - rule: public/uploads/rules/how-to-manage-certificates/rule.mdx
+  - rule: public/uploads/rules/do-you-use-url-rewrite-to-redirect-http-to-https/rule.mdx
+---
+
+Every website needs an SSL certificate so visitors can use HTTPS. For most sites, use a free certificate like [Let's Encrypt](https://letsencrypt.org). It gives the same encryption as a paid one and renews automatically.
+
+<endIntro />
+
+## Free certificates
+
+Free certificates come from certificate authorities like Let's Encrypt, which provides free, automated certificates for the web.
+
+Free certificates:
+
+- Give the same level of encryption as paid certificates
+- Show the same browser security indicator as paid certificates. Browsers used to show a green padlock in the address bar for HTTPS sites, but have since moved to a neutral icon
+- Renew automatically with tools like [Certify The Web](https://certifytheweb.com) or [win-acme](https://www.win-acme.com) - see [Do you automate SSL certificate renewals?](/how-to-manage-certificates)
+
+<imageEmbed
+  alt="Firefox site security panel for letsencrypt.org showing Secure Connection, verified by Let's Encrypt"
+  size="small"
+  showBorder={true}
+  figurePrefix="none"
+  figure="A site using a free certificate from Let's Encrypt"
+  src="/uploads/rules/free-or-paid-ssl-certificates/letsenc.png"
+/>
+
+## Paid certificates
+
+Paid certificates come from commercial certificate authorities like DigiCert, Sectigo and GlobalSign.
+
+Paid certificates can:
+
+- Include Organization Validation (OV) or Extended Validation (EV), where the certificate authority checks your company's identity
+- Include a warranty if a certificate is wrongly issued
+- Come with vendor support
+
+Paid certificates used to last longer than free ones, but that is no longer an advantage. All public certificates now have the same maximum lifetime, which is getting shorter each year, so they all need automated renewal.
+
+<imageEmbed
+  alt="Firefox site security panel for ssw.com.au showing Secure Connection, verified by COMODO CA Limited"
+  size="small"
+  showBorder={true}
+  figurePrefix="none"
+  figure="A site using a paid certificate from Comodo, now called Sectigo"
+  src="/uploads/rules/free-or-paid-ssl-certificates/comodo.png"
+/>
+
+## Which should you choose?
+
+Use a free certificate for almost every site, from blogs and test environments to large business websites.
+
+Choose a paid certificate only when you need one of its extras, such as:
+
+- A customer, contract or compliance requirement for OV or EV certificates
+- A warranty
+- Vendor support for certificate problems
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    At SSW, we use free Let's Encrypt certificates for our websites and web apps.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
