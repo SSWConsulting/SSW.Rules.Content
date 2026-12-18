@@ -109,6 +109,8 @@ The category-sync validator can update the reciprocal category indexes.
 
 Fill out [the pull request template](.github/pull_request_template.md) completely for every pull request, so reviewers get the context and detail they need. Replace each `INSTRUCTIONS` comment with your answer, and fill in every section, including Merge Danger.
 
+`gh pr create --body` bypasses the template, so read the file and use it as the PR body. Keep every heading and bold label in order. Report only evidence and reviews that actually happened, and say what wasn't verified. The body is ready when every section has an answer and no HTML comments remain.
+
 ## Validation
 
 Validate only the files relevant to the change. Install script-local dependencies when their `node_modules` directory is absent.
