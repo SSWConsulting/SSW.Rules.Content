@@ -3,10 +3,14 @@ type: rule
 title: Do you pick the best Large Language Model for your project?
 categories:
   - category: categories/artificial-intelligence/rules-to-better-ai-development.mdx
-seoDescription: When choosing an AI model for your application, it's crucial to
-  try out different Large Language Models (LLMs) before committing. Learn how to
-  do this efficiently with platforms like OpenRouter and Microsoft Foundry.
+seoDescription: Shortlist AI model classes from task requirements, then compare quality, context, latency, cost per accepted result, and risk using workflow-specific evals.
 uri: choosing-large-language-models
+related:
+  - rule: public/uploads/rules/decompose-ai-workflows/rule.mdx
+  - rule: public/uploads/rules/run-evals-on-ai-features/rule.mdx
+  - rule: public/uploads/rules/ai-model-quotas-and-regions/rule.mdx
+  - rule: public/uploads/rules/monitor-ai-cost-and-usage/rule.mdx
+  - rule: public/uploads/rules/feed-data-to-ai/rule.mdx
 authors:
   - title: Ulysses Maclaren
     url: https://www.ssw.com.au/people/ulysses-maclaren
@@ -25,33 +29,97 @@ created: 2025-01-30T18:21:37+11:00
 
 ---
 
-When building an AI-powered solution, developers will inevitably need to choose which Large Language Model (LLM) to use. Many powerful models exist (GPT, Claude, Gemini, Llama, Mistral, Grok, DeepSeek, Qwen, etc.), and they are always changing and subject to varying levels of news and hype.
+Choosing the newest model before defining the task can leave you paying for capabilities you do not need, while missing the output format or response time your application requires.
 
-When choosing one for a project, it can be hard to know which to pick, and if you're making the right choice - being wrong could cost valuable performance and UX points.
-
-Because different LLMs are good at different things, it's essential to test them on your specific use case to find which is the best.
+Choose model candidates from the workflow requirements, then test them on representative cases. Use public benchmarks and demos to identify candidates, then gather evidence from your application before recommending one.
 
 <endIntro />
 
-## Challenges in Implementing AI
+## What must the model do?
 
-* **Decision fatigue** - There's an overwhelming number of Language Models to choose from
-* **Different implementations** - Not all models use the same libraries or APIs
-* **Tweaking parameters** - To get the best result involves testing different parameters such as the temperature (creativity), token limit, reasoning effort, and more
-* **Cost accumulates rapidly** - Costs from API calls during testing can accumulate, particularly with large prompts or frequent calls
+First [decompose the workflow into testable tasks](/decompose-ai-workflows). For each task, agree the inputs, approved context, output contract, downstream consumer, and review requirements. A fixed routing label, extracted fields, and a cited explanation need different checks.
 
-Ultimately you need to test against different models to find one that fits your use case.
+Filter candidates by required input modalities, context capacity, output format, and tool support. Confirm these capabilities in current provider documentation and the target deployment. A model cannot compensate for missing source data or permissions. For Azure deployments, check [model availability and quotas](/ai-model-quotas-and-regions).
 
-## Shortlist with leaderboards, then test with your own prompts
+## Which model classes should you compare?
 
-Public leaderboards are a good way to narrow the field before you spend time and money testing:
+Use capability categories to form a shortlist before choosing named candidates. These categories overlap: a general-purpose model can also accept images or offer adjustable reasoning. Test whether candidates in each class meet the required quality and speed.
+
+| Model class | Plausible starting point | What to validate |
+| --- | --- | --- |
+| General-purpose | Drafting, summarization, rewriting, and everyday workflow support | Accuracy, required format, and review effort |
+| Reasoning-oriented | Multi-step analysis, conflicting records, planning, and ambiguous policy interpretation | Whether additional reasoning improves results enough to justify its time and cost |
+| Efficient | Stable classification, short outputs, and high-volume work | Performance on difficult cases as well as routine ones |
+| Multimodal | Images, screenshots, scanned documents, or mixed inputs | Support and accuracy for the actual input and output formats |
+| Audio or real-time | Transcription, speech, and interactive voice workflows | Streaming behavior, turn-taking, and end-to-end latency |
+| Embedding | Semantic search, similarity, and clustering | Retrieval relevance on the intended corpus; see [embeddings](/use-embeddings) |
+
+Keep other decisions separate:
+
+* **Capability and architecture** - Retrieval, ranking, moderation, tool use, and orchestration describe what the system does and how its parts work together. Retrieval finds candidates; reranking orders them. A more capable model does not supply missing approved context; see [feeding data to AI](/feed-data-to-ai)
+* **Deployment and operations** - Hosting, identity, permissions, approvals, retention, and logging describe how the system runs and is controlled. Evaluate open-weight models separately for licensing, hosting, customization, and operating constraints
+
+For named OpenAI candidates, consult the [current model-selection guide](https://developers.openai.com/api/docs/guides/model-selection). Confirm the exact model version and supported settings on the intended surface: chat, delegated work, a coding environment, or an API application. Access and controls on one surface do not establish what another supports.
+
+## Which decision drivers matter most?
+
+Start with the minimum acceptable quality. Specify what the output must get right, which evidence must support it, and when a person must review or take over. Then compare:
+
+* **Reasoning depth** - Does the task require several dependent steps or resolving conflicting information? Compare supported reasoning settings as well as model candidates
+* **Latency and scale** - Measure the complete task, including retrieval, tools, retries, and human review. Test expected bursts against actual organization, project, and model limits. Rate limits describe capacity; spending controls describe the permitted budget
+* **Cost per accepted result** - Include failed attempts, corrections, and later rework. A lower token price can still cost more per usable result. Follow the [cost and usage guidance](/monitor-ai-cost-and-usage) for the calculation
+* **Context and actions** - Confirm access to current, approved sources and any permitted tools. Model capability does not grant permission to read records or write to another system
+
+Check processing modes, residency restrictions, and current pricing for the chosen endpoint and deployment. A faster processing mode may not help when the delay is in a tool or review queue.
+
+If repeated input dominates cost, evaluate [prompt caching](/do-you-follow-best-practices-for-prompt-caching). It reuses processing of a matching prefix while generating a fresh answer. Reusing a saved answer is a separate application decision that needs freshness and access checks. Use the endpoint's current cache-read and cache-write rates rather than assuming the entire request is discounted.
+
+## Which output route fits the task?
+
+Choose the endpoint and output mechanism from the required result, separately from the model name. For an OpenAI API build:
+
+* **Bounded decision** - Compare the [Decisions API](https://developers.openai.com/api/docs/guides/decisions) for a condition check, fixed choice, or rubric score
+* **Generated response** - Use [Responses](https://developers.openai.com/api/docs/guides/text) for generated text or an explanation
+* **Custom structured object** - Use [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) with a JSON Schema defining required fields, types, and allowed values
+* **Tool request** - Use [function calling](https://developers.openai.com/api/docs/guides/function-calling), with authorization and execution controlled by the application
+
+A valid schema does not prove the values are correct. Check supported models, tools, settings, access, and pricing for the chosen endpoint before testing.
+
+## What evidence supports the recommendation?
+
+Define acceptance criteria before comparing models. Use the same representative held-out cases and score against the task's required outputs. Include missing context, ambiguous inputs, and cases requiring refusal or human escalation. Follow the [eval guidance](/run-evals-on-ai-features) for datasets, graders, and thresholds.
+
+Compare candidates on the same approved inputs, instructions, output requirements, and permitted tools. Record unavoidable differences in supported settings. If different models serve different steps, also test the complete workflow for errors passed between steps.
+
+Customer-facing outputs, sensitive data, system writes, and decisions with limited human review need stronger evidence and explicit review or approval rules. A more capable model does not grant permission to act or remove the need for safeguards. Keep unresolved risks and specialist validation visible in the recommendation.
+
+Record the model version, settings, product surface, endpoint, processing mode, pricing date, eval results, operating constraints, and why the alternatives were rejected. Choose a candidate that meets the agreed thresholds within the operating budget; revisit it when requirements or model behavior change.
+
+## What does a quality-first comparison look like?
+
+A support team tests two candidates on the same 100 tickets and requires at least 95 acceptable results. These invented costs include generation, retries, and review effort.
+
+| Candidate | Total cost | Accepted results | Cost per accepted result | Meets quality threshold? |
+| --- | --- | --- | --- | --- |
+| A | $18 | 90 | $0.20 | No |
+| B | $24 | 100 | $0.24 | Yes |
+
+**Figure: A lower cost per accepted result does not compensate for failing the quality threshold**
+
+B qualifies for further validation, including response time, sensitive-case handling, and review requirements. A cheaper candidate that misses urgent tickets needs investigation, a different route, or stronger review before use. Do not select it on cost alone.
+
+For recurring workflows, compare an efficient candidate with a justified alternative and the incumbent, if there is one. Route difficult cases to deeper reasoning only when evals validate both the routing decision and the subsequent result.
+
+## How do leaderboards help you shortlist candidates?
+
+Use public leaderboards to narrow the field before testing:
 
 * **[LMArena](https://lmarena.ai/)** - Ranks models by blind, head-to-head human votes
 * **[Artificial Analysis](https://artificialanalysis.ai/)** - Compares models on intelligence benchmarks, speed, and price
 
-Benchmarks only tell you how a model performs on someone else's tasks. Pick 2-3 candidates, then run them against real prompts from your application to see which one actually works best.
+Benchmarks measure performance on someone else's tasks. Pick 2-3 candidates, then test them on real prompts from your application.
 
-## AI Model Hubs - Experiment with different models
+## Where can you compare models?
 
 These platforms let you call many models from different providers through one API, so switching models is a configuration change rather than a rewrite. Most also let you test model responses interactively in a browser with configurable parameters.
 
@@ -146,4 +214,4 @@ Once you've identified the best model for your needs:
 2. **Keep your code provider-agnostic** - Use an OpenAI-compatible API or an abstraction like [Microsoft Agent Framework](/agentic-ai) so switching models later stays cheap
 3. **Re-test regularly** - New models are released every few months, and a newer, cheaper model might beat the one you picked
 
-This approach allows you to make an informed decision before committing financially, ensuring you're using the right AI model for your application.
+Keep the comparison results with the model decision so reviewers can see the evidence before the team commits to ongoing costs.
