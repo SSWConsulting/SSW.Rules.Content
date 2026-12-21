@@ -39,6 +39,8 @@ Either way, say what you verified and what you didn't.
 
 Before/After is optional. Use it only when there is a meaningful before state (a bug fix, a changed screen or output):
 
+Show screenshots in table side-by-side. With columns for Before and After.
+
 **Before:** <screenshot / clip / output / failing test run>
 
 **After:** <screenshot / clip / output / passing test run>
@@ -48,16 +50,41 @@ Before/After is optional. Use it only when there is a meaningful before state (a
 
 **Door:**
 
+<!--
+INSTRUCTIONS: put one word next to the label, then replace this comment with a short sentence or two if needed, or delete it.
+The word: "Two-way" (cheap to roll back) or "One-way" (destructive or hard to reverse, e.g. data migrations, deletions, published contracts).
+Explain underneath if it isn't obvious why.
+
+Example:
+**Door:** One-way
+
+Drops the legacy `Orders.Status` column, so rolling back means restoring from backup.
+-->
+
 **Blast Radius:**
+
+<!--
+INSTRUCTIONS: put one word next to the label, then replace this comment with a short sentence or two if needed, or delete it.
+The word: any single word that best describes the reach of this change.
+Underneath, if needed: what could break, who would notice, and how would we undo it? Think broken consumers, layout shift, mobile responsiveness, data loss.
+
+Example:
+**Blast Radius:** Exports
+
+A bug here would break CSV export for all customers. Revert the PR to undo it.
+-->
 
 **Security:**
 
 <!--
-INSTRUCTIONS: replace this comment and fill in Door, Blast Radius and Security.
-- Door: "two-way" if the change is cheap to roll back, or "one-way" if it is destructive or hard to reverse (data migrations, deletions, published contracts). Add a sentence if it isn't obvious.
-- Blast Radius: in a short sentence or two, what could break, who would notice, and how would we undo it? Think broken consumers, layout shift, mobile responsiveness, data loss.
-- Security: could this change introduce a security risk? Think authentication and authorization, input validation and injection, secrets or credentials, personal or sensitive data, new dependencies, and permission or infrastructure changes. Name any risk and how it's mitigated, or say why there's none.
-  Then list any security reviews done, and what they found. For example: Claude Code's /security-review, a static analysis or dependency scan, or a review by a security-focused colleague (e.g. Solution Architects). If none was done, say so.
+INSTRUCTIONS: put one word next to the label, then replace this comment with a short sentence or two if needed, or delete it.
+The word: any single word that best describes the security impact of this change.
+Underneath, if needed: the risk, how it's mitigated, and any security review done (e.g. Claude Code's /security-review, a dependency scan, or a security-focused colleague) and what it found. Think authentication and authorization, injection, secrets, personal data, new dependencies, and permission or infrastructure changes.
+
+Example:
+**Security:** Permissions
+
+Adds an export endpoint, restricted to users who can already view orders. /security-review found no issues.
 -->
 
 <!--
