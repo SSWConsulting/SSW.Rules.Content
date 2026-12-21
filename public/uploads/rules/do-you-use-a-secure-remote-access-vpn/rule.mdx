@@ -24,63 +24,58 @@ type: rule
 uri: do-you-use-a-secure-remote-access-vpn
 ---
 
-If you have a Remote Access VPN, it is important to ensure that the VPN is secure. VPNs are a common point of attack in cyber security incidents - if a bad actor can get into your VPN, they're in your network.
+A stolen VPN password can give an attacker access to internal services such as file shares. Require multi-factor authentication (MFA) for remote access and use a current VPN protocol.
 
 <endIntro />
 
-These days, the most important way to secure your VPN is to use MFA. The best way to set this up will depend on the VPN and current MFA solution you are using.
+## What should you require for remote access?
 
-It is also important to make sure that your VPN uses a secure protocol. Previously PPTP was a popular method, but this is now a deprecated service as it can be hacked very quickly using online tools. It is recommended to go with a provider that uses SSL or IPSec protocols.
+Use a supported VPN protocol such as OpenVPN or IKEv2/IPsec. Replace legacy protocols such as PPTP and require MFA for everyone who connects remotely.
 
-<imageEmbed
-  alt="Image"
-  size="large"
-  showBorder={false}
+<boxEmbed
+  style="greybox"
+  body={<>
+    A remote access VPN uses PPTP and accepts a username and password alone.
+  </>}
   figurePrefix="bad"
-  figure="PPTP should not be used, it is old and no longer secure"
-  src="/uploads/rules/do-you-use-a-secure-remote-access-vpn/vpn-pptp.png"
+  figure="A stolen password is enough to connect to a password-only VPN"
 />
 
+## How do you use OpenVPN Connect with Microsoft Entra ID?
 
-<imageEmbed
-  alt="Image"
-  size="large"
-  showBorder={false}
+<boxEmbed
+  style="greybox"
+  body={<>
+    OpenVPN Connect opens a browser so you can sign in with your work account. Microsoft Entra ID requires MFA before you can connect.
+  </>}
   figurePrefix="good"
-  figure="Cisco AnyConnect configured with Azure AD SSO and MFA"
-  src="/uploads/rules/do-you-use-a-secure-remote-access-vpn/cisco-vpn.png"
+  figure="OpenVPN Connect uses Entra single sign-on and MFA for remote access"
 />
 
+Configure OpenVPN Access Server to use Microsoft Entra ID for SAML single sign-on (SSO). Assign approved VPN users to the enterprise application and target it with a Conditional Access policy that requires MFA.
 
-<imageEmbed
-  alt="Image"
-  size="large"
-  showBorder={false}
+Test a VPN connection and check the Entra sign-in logs to confirm the MFA requirement was satisfied.
+
+## What if you already use Cisco AnyConnect?
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Cisco AnyConnect connects to a Cisco ASA configured for SAML sign-in with Microsoft Entra ID. A Conditional Access policy requires MFA for the VPN application.
+  </>}
   figurePrefix="good"
-  figure="Fortinet have their own MFA solution for VPN, FortiToken"
-  src="/uploads/rules/do-you-use-a-secure-remote-access-vpn/fortitoken-vpn.png"
+  figure="Cisco AnyConnect uses central MFA for VPN sign-in"
 />
 
+Fortinet VPNs can also use FortiToken for MFA.
 
-### More information on Cisco AnyConnect
+***
 
-If you're using Cisco AnyConnect and Azure AD, it is easy to set up authentication through SAML - so your Azure AD MFA will be applied to any VPN logins.
+### Learn more
 
-The basic steps are:
-
-1. In Azure AD, setup AnyConnect as an Enterprise application
-2. In Azure AD, add the users that you want to have VPN access
-3. Configure your Cisco ASA to use SAML for VPN authentication
-
-
-<imageEmbed
-  alt="Image"
-  size="large"
-  showBorder={false}
-  figurePrefix="none"
-  figure="Adding Cisco AnyConnect as an Enterprise Application in Azure AD"
-  src="/uploads/rules/do-you-use-a-secure-remote-access-vpn/ciscosaml.jpg"
-/>
-
-
-For more information, see Cisco's documentation [here](https://www.cisco.com/c/en/us/support/docs/security/anyconnect-secure-mobility-client/215935-configure-asa-anyconnect-vpn-with-micros.html).
+* [Configure SAML with Entra ID on OpenVPN Access Server](https://openvpn.net/as-docs/v3/tutorials/tutorial--saml-entra-id/) - Set up the server and enterprise application
+* [SAML authentication in OpenVPN Connect](https://openvpn.net/connect-docs/saml-authentication/) - See how the client opens the browser for sign-in
+* [Require MFA with Conditional Access](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength) - Configure the MFA requirement in Entra ID
+* [Do you use Conditional Access policies?](/conditional-access-policies) - Review how to pilot the policy
+* [Configure Cisco AnyConnect VPN with Microsoft MFA through SAML](https://www.cisco.com/c/en/us/support/docs/security/anyconnect-secure-mobility-client/215935-configure-asa-anyconnect-vpn-with-micros.html) - Set up SAML authentication for Cisco ASA
+* [Add FortiToken multi-factor authentication](https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/332870/add-fortitoken-multi-factor-authentication) - Require FortiToken for a Fortinet dialup VPN
