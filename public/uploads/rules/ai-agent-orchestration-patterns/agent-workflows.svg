@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="728" viewBox="0 0 840 728" role="img" aria-labelledby="title desc">
-  <title id="title">Seven ways to coordinate AI agents</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1528" viewBox="0 0 840 1528" role="img" aria-labelledby="title desc">
+  <title id="title">13 ways to coordinate AI agents</title>
   <desc id="desc">Arrows show who passes work to whom, from a one-way pipeline to independent reviews, feedback loops and competing prototypes.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -13,9 +13,10 @@
       .both { marker-start: url(#arrow) }
     </style>
   </defs>
-  <rect width="840" height="728" fill="#f6f7f8"/>
-  <path d="M0 104H840M0 208H840M0 312H840M0 416H840M0 520H840M0 624H840" stroke="#d5d8dc"/>
-  <g transform="translate(0 52)">
+  <rect width="840" height="1528" fill="#f6f7f8"/>
+  <rect y="0" width="840" height="44" fill="#222b35"/>
+  <text class="label" x="18" y="29" style="fill:#fff;font-size:20px">Who gets the work?</text>
+  <g transform="translate(0 96)">
     <text class="label" x="18" y="6">Pipeline</text>
     <use href="#step" x="265"/><text x="265" y="6">Write test</text>
     <use href="#step" x="502"/><text x="502" y="6">Fix export</text>
@@ -23,7 +24,8 @@
     <path class="flow" d="M347 0H419"/>
     <path class="flow" d="M584 0H656"/>
   </g>
-  <g transform="translate(0 156)">
+  <path d="M0 148H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 200)">
     <text class="label" x="18" y="6">Parallel workers</text>
     <use href="#step" x="265"/><text x="265" y="6">Split tasks</text>
     <use href="#step" x="502" y="-23"/><text x="502" y="-17">Trace request</text>
@@ -34,7 +36,29 @@
     <path class="flow" d="M584 -23H620V0H656"/>
     <path d="M584 23H620V0" stroke="#b32b30" stroke-width="2.5" fill="none"/>
   </g>
-  <g transform="translate(0 260)">
+  <path d="M0 252H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 304)">
+    <text class="label" x="18" y="6">Router</text>
+    <use href="#step" x="265"/><text x="265" y="6">Ticket</text>
+    <use href="#step" x="502"/><text x="502" y="6">Pick one</text>
+    <use href="#step" x="739" y="-23"/><text x="739" y="-17">Permissions</text>
+    <use href="#step" x="739" y="23"/><text x="739" y="29">Data</text>
+    <path class="flow" d="M347 0H419"/>
+    <path class="flow" d="M584 0H620V-23H656"/>
+    <path class="flow" d="M620 0V23H656"/>
+  </g>
+  <path d="M0 356H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 408)">
+    <text class="label" x="18" y="6">Handoff</text>
+    <use href="#step" x="265"/><text x="265" y="6">Support</text>
+    <use href="#step" x="502"/><text x="502" y="6">Case + findings</text>
+    <use href="#step" x="739"/><text x="739" y="6">API takes over</text>
+    <path class="flow" d="M347 0H419"/>
+    <path class="flow" d="M584 0H656"/>
+  </g>
+  <rect y="460" width="840" height="44" fill="#222b35"/>
+  <text class="label" x="18" y="489" style="fill:#fff;font-size:20px">Who makes the plan?</text>
+  <g transform="translate(0 556)">
     <text class="label" x="18" y="6">Orchestrator</text>
     <use href="#step" x="265"/><text x="265" y="6">Worker A</text>
     <use href="#step" x="502"/><text x="502" y="6">Lead agent</text>
@@ -42,7 +66,53 @@
     <path class="flow both" d="M348 0H419"/>
     <path class="flow both" d="M585 0H656"/>
   </g>
-  <g transform="translate(0 364)">
+  <path d="M0 608H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 660)">
+    <text class="label" x="18" y="6">Hierarchical</text>
+    <use href="#step" x="265"/><text x="265" y="6">Lead</text>
+    <use href="#step" x="502" y="-23"/><text x="502" y="-17">Web lead</text>
+    <use href="#step" x="502" y="23"/><text x="502" y="29">Mobile lead</text>
+    <use href="#step" x="739" y="-23"/><text x="739" y="-17">Web workers</text>
+    <use href="#step" x="739" y="23"/><text x="739" y="29">Mobile workers</text>
+    <path class="flow" d="M347 0H383V-23H419"/>
+    <path class="flow" d="M383 0V23H419"/>
+    <path class="flow" d="M584 -23H656"/>
+    <path class="flow" d="M584 23H656"/>
+  </g>
+  <path d="M0 712H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 764)">
+    <text class="label" x="18" y="6">Magentic</text>
+    <use href="#step" x="265"/><text x="265" y="6">Plan</text>
+    <use href="#step" x="502"/><text x="502" y="6">Delegate</text>
+    <use href="#step" x="739"/><text x="739" y="6">Check progress</text>
+    <path class="flow" d="M347 0H419"/>
+    <path class="flow" d="M584 0H656"/>
+    <path class="flow" d="M739 21V42H265V22"/>
+    <text x="502" y="35" style="font-size:15px">Stalled? Replan</text>
+  </g>
+  <rect y="816" width="840" height="44" fill="#222b35"/>
+  <text class="label" x="18" y="845" style="fill:#fff;font-size:20px">How do agents share discoveries?</text>
+  <g transform="translate(0 912)">
+    <text class="label" x="18" y="6">Swarm</text>
+    <use href="#step" x="265"/><text x="265" y="6">UI agent</text>
+    <use href="#step" x="502"/><text x="502" y="6">API agent</text>
+    <use href="#step" x="739"/><text x="739" y="6">CSV agent</text>
+    <path class="flow both" d="M348 0H419"/>
+    <path class="flow both" d="M585 0H656"/>
+    <path class="flow both" d="M265 22V36H739V22"/>
+  </g>
+  <path d="M0 964H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 1016)">
+    <text class="label" x="18" y="6">Blackboard</text>
+    <use href="#step" x="265"/><text x="265" y="6">UI agent</text>
+    <use href="#step" x="502"/><text x="502" y="6">Shared evidence</text>
+    <use href="#step" x="739"/><text x="739" y="6">CSV agent</text>
+    <path class="flow both" d="M348 0H419"/>
+    <path class="flow both" d="M585 0H656"/>
+  </g>
+  <rect y="1068" width="840" height="44" fill="#222b35"/>
+  <text class="label" x="18" y="1097" style="fill:#fff;font-size:20px">How do you check the result?</text>
+  <g transform="translate(0 1164)">
     <text class="label" x="18" y="6">Council</text>
     <use href="#step" x="265"/><text x="265" y="6">Same change</text>
     <use href="#step" x="502" y="-23"/><text x="502" y="-17">Review A</text>
@@ -53,7 +123,8 @@
     <path class="flow" d="M584 -23H620V0H656"/>
     <path d="M584 23H620V0" stroke="#b32b30" stroke-width="2.5" fill="none"/>
   </g>
-  <g transform="translate(0 468)">
+  <path d="M0 1216H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 1268)">
     <text class="label" x="18" y="6">Maker-checker</text>
     <use href="#step" x="265"/><text x="265" y="6">Maker</text>
     <use href="#step" x="502"/><text x="502" y="6">Checker</text>
@@ -63,7 +134,8 @@
     <path class="flow" d="M502 21V36H265V22"/>
     <text x="383" y="29">Fail</text>
   </g>
-  <g transform="translate(0 572)">
+  <path d="M0 1320H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 1372)">
     <text class="label" x="18" y="6">Debate</text>
     <use href="#step" x="265"/><text x="265" y="6">Stream CSV</text>
     <use href="#step" x="502"/><text x="502" y="6">Queue a job</text>
@@ -72,7 +144,8 @@
     <path class="flow" d="M420 7H348"/>
     <path class="flow" d="M584 0H656"/>
   </g>
-  <g transform="translate(0 676)">
+  <path d="M0 1424H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 1476)">
     <text class="label" x="18" y="6">Tournament</text>
     <use href="#step" x="265" y="-23"/><text x="265" y="-17">Prototype A</text>
     <use href="#step" x="265" y="23"/><text x="265" y="29">Prototype B</text>

@@ -1,7 +1,7 @@
 ---
 type: rule
 title: Do you know the different AI agent orchestration patterns?
-seoDescription: Choose between a pipeline, parallel workers, an orchestrator, a council, a maker and checker, a debate or a tournament with 7 example prompts for AI agents.
+seoDescription: Compare 13 AI agent orchestration patterns using one export bug. See how to route, delegate and review work, with a diagram and a prompt for each pattern.
 guid: a908fa49-6063-476c-a068-a12182357e77
 uri: ai-agent-orchestration-patterns
 created: 2026-12-23T00:06:18.000Z
@@ -19,7 +19,7 @@ isArchived: false
 
 You ask 3 AI agents to review your new "Export orders" button. All 3 approve it. Your customer filters the list to 243 orders, clicks Export and gets the 20 rows on page 1.
 
-**AI agent orchestration** is how you divide the work, decide what each agent sees and bring their results together. For this review, give one agent a specific job. "Check that the CSV contains all 243 matching orders, each exactly once."
+**AI agent orchestration** is how you divide the work, decide what each agent sees and bring their results together. Give one reviewer a specific job. Ask it to check that the CSV contains all 243 matching orders, each exactly once.
 
 <endIntro />
 
@@ -31,16 +31,25 @@ Add another agent when you can name the job it will do independently, or the ass
 
 ## Which pattern fits your task?
 
+These 13 patterns overlap. A council can run in parallel, and an orchestrator can call on a council. Start with the decision you need to make.
+
+* **Who gets the work?** - Choose the steps, divide the tasks or pick a specialist
+* **Who makes the plan?** - Give a lead agent responsibility for delegating and tracking work
+* **How do agents share discoveries?** - Let them talk directly or update a shared record
+* **How do you check the result?** - Review one solution or compare several
+
 <imageEmbed
   src="/uploads/rules/ai-agent-orchestration-patterns/agent-workflows.svg"
-  alt="A pipeline passes work along. Parallel workers split it. An orchestrator assigns it. A council reviews it independently. A checker sends work back. Debaters challenge each other. A tournament compares finished alternatives."
+  alt="13 workflows grouped by who gets the work, who makes the plan, how agents share discoveries and how they check the result. Each flow is explained below."
   size="large"
   showBorder={false}
   figurePrefix="none"
   figure="Follow the arrows to see who gets the next turn in each pattern"
 />
 
-Each prompt uses the same export bug. Try one in a coding tool that supports [subagents](/when-to-use-skills-agents-subagents-mcps-plugins). You can also use separate chats and pass the results between them yourself.
+Each prompt uses the same export bug. Try one in a tool that supports [subagents](/when-to-use-skills-agents-subagents-mcps-plugins). If your tool can't run nested agents or let them message each other, use separate chats and pass the results between them yourself.
+
+## Who gets the work?
 
 ### Pipeline - Does each step need the previous result?
 
@@ -62,6 +71,29 @@ button's request and another inspect the API's default page size.
 Keep both read-only. Show me where the limit first takes effect.
 ```
 
+### Router - Can you pick the specialist up front?
+
+A router looks at the incoming request and sends it to one specialist. For example, a customer who can't see Export needs different help from one who gets an incomplete CSV.
+
+```text
+Triage this export ticket. If the button is missing, route it to
+the permissions agent. If rows are missing, route it to the data
+agent. If you can't tell, ask the customer what they see.
+```
+
+### Handoff - Did you discover who should take over?
+
+With a handoff, the agent already working on the task passes responsibility to another. Include what it ruled out so the next agent can pick up where it left off.
+
+```text
+Have the support agent reproduce the issue. If the download
+contains exactly one page, hand the case to the API agent.
+Pass along the filters, request and row count. The API agent
+owns the investigation from there.
+```
+
+## Who makes the plan?
+
 ### Orchestrator - Who decides what to investigate next?
 
 Let a lead agent choose the subtasks as it discovers how the export works. It might find a background job you didn't know existed.
@@ -71,6 +103,53 @@ Trace the export from the button to the CSV. Delegate each
 component you discover to a subagent as needed. Combine their
 findings into one explanation with file and line references.
 ```
+
+### Hierarchical - Does each team need its own lead?
+
+Use a hierarchy when the work spans several teams, each with its own subtasks. For a single button fix, skip the extra layer.
+
+```text
+Check every export in the web and mobile apps. Assign a lead
+to each app. Have each lead delegate one check per export and
+report only failures. Combine both reports by API endpoint.
+```
+
+### Magentic - What happens when the plan stalls?
+
+A Magentic manager keeps a record of facts, open questions and progress. If the workers keep coming back with the same evidence, the manager changes the plan.
+
+```text
+Lead the investigation into why some exports stop at 20 rows.
+Assign checks to the UI and API agents. Track what each proves
+and what's still unknown. Replan after 2 checks with no new
+evidence. Stop after 6 checks and report what you found.
+```
+
+## How do agents share discoveries?
+
+### Swarm - Can the agents coordinate directly?
+
+In a swarm, peers decide who can help next. No lead assigns each step. Limit the number of exchanges so the UI and API agents can't keep sending the same question back and forth.
+
+```text
+Let the UI, API and CSV agents contact each other directly.
+Start with the agent that can reproduce the missing rows.
+Pass on the row count at each boundary. Stop when you find
+where 243 becomes 20, or after 5 exchanges.
+```
+
+### Blackboard - Do several agents need the same evidence?
+
+A blackboard is a shared record agents read and update. A new finding can trigger the next investigation without anyone having to choose a recipient.
+
+```text
+Give the UI, API and CSV agents a shared table. For each test
+case, record the filter, expected count, API count and CSV count.
+Have each agent fill in its column and investigate any mismatch
+with the previous column. Keep the original counts as evidence.
+```
+
+## How do you check the result?
 
 ### Council - Do you need independent opinions?
 
@@ -141,3 +220,5 @@ What if the first agent missed a deadline? If everyone only sees its summary, yo
 * [Do you let your AI agent sessions message each other?](/ai-agent-session-messaging)
 * [Anthropic - Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 * [Microsoft - AI agent orchestration patterns](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns)
+* [Microsoft - Magentic orchestration](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/magentic)
+* [Strands Agents - Swarm](https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/)
