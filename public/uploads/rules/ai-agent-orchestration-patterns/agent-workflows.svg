@@ -18,9 +18,9 @@
   <text class="label" x="18" y="29" style="fill:#fff;font-size:20px">Who gets the work?</text>
   <g transform="translate(0 96)">
     <text class="label" x="18" y="6">Pipeline</text>
-    <use href="#step" x="265"/><text x="265" y="6">Write test</text>
-    <use href="#step" x="502"/><text x="502" y="6">Fix export</text>
-    <use href="#step" x="739"/><text x="739" y="6">Verify fix</text>
+    <use href="#step" x="265"/><text x="265" y="6">Set criteria</text>
+    <use href="#step" x="502"/><text x="502" y="6">Do the work</text>
+    <use href="#step" x="739"/><text x="739" y="6">Check result</text>
     <path class="flow" d="M347 0H419"/>
     <path class="flow" d="M584 0H656"/>
   </g>
@@ -28,8 +28,8 @@
   <g transform="translate(0 200)">
     <text class="label" x="18" y="6">Parallel workers</text>
     <use href="#step" x="265"/><text x="265" y="6">Split tasks</text>
-    <use href="#step" x="502" y="-23"/><text x="502" y="-17">Trace request</text>
-    <use href="#step" x="502" y="23"/><text x="502" y="29">Inspect API</text>
+    <use href="#step" x="502" y="-23"/><text x="502" y="-17">Task A</text>
+    <use href="#step" x="502" y="23"/><text x="502" y="29">Task B</text>
     <use href="#step" x="739"/><text x="739" y="6">Combine</text>
     <path class="flow" d="M347 0H383V-23H419"/>
     <path class="flow" d="M383 0V23H419"/>
@@ -39,10 +39,10 @@
   <path d="M0 252H840" stroke="#d5d8dc"/>
   <g transform="translate(0 304)">
     <text class="label" x="18" y="6">Router</text>
-    <use href="#step" x="265"/><text x="265" y="6">Ticket</text>
+    <use href="#step" x="265"/><text x="265" y="6">Request</text>
     <use href="#step" x="502"/><text x="502" y="6">Pick one</text>
-    <use href="#step" x="739" y="-23"/><text x="739" y="-17">Permissions</text>
-    <use href="#step" x="739" y="23"/><text x="739" y="29">Data</text>
+    <use href="#step" x="739" y="-23"/><text x="739" y="-17">Specialist A</text>
+    <use href="#step" x="739" y="23"/><text x="739" y="29">Specialist B</text>
     <path class="flow" d="M347 0H419"/>
     <path class="flow" d="M584 0H620V-23H656"/>
     <path class="flow" d="M620 0V23H656"/>
@@ -50,9 +50,9 @@
   <path d="M0 356H840" stroke="#d5d8dc"/>
   <g transform="translate(0 408)">
     <text class="label" x="18" y="6">Handoff</text>
-    <use href="#step" x="265"/><text x="265" y="6">Support</text>
-    <use href="#step" x="502"/><text x="502" y="6">Case + findings</text>
-    <use href="#step" x="739"/><text x="739" y="6">API takes over</text>
+    <use href="#step" x="265"/><text x="265" y="6">First agent</text>
+    <use href="#step" x="502"/><text x="502" y="6">Pass context</text>
+    <use href="#step" x="739"/><text x="739" y="6">New owner</text>
     <path class="flow" d="M347 0H419"/>
     <path class="flow" d="M584 0H656"/>
   </g>
@@ -70,10 +70,10 @@
   <g transform="translate(0 660)">
     <text class="label" x="18" y="6">Hierarchical</text>
     <use href="#step" x="265"/><text x="265" y="6">Lead</text>
-    <use href="#step" x="502" y="-23"/><text x="502" y="-17">Web lead</text>
-    <use href="#step" x="502" y="23"/><text x="502" y="29">Mobile lead</text>
-    <use href="#step" x="739" y="-23"/><text x="739" y="-17">Web workers</text>
-    <use href="#step" x="739" y="23"/><text x="739" y="29">Mobile workers</text>
+    <use href="#step" x="502" y="-23"/><text x="502" y="-17">Team lead A</text>
+    <use href="#step" x="502" y="23"/><text x="502" y="29">Team lead B</text>
+    <use href="#step" x="739" y="-23"/><text x="739" y="-17">Team A</text>
+    <use href="#step" x="739" y="23"/><text x="739" y="29">Team B</text>
     <path class="flow" d="M347 0H383V-23H419"/>
     <path class="flow" d="M383 0V23H419"/>
     <path class="flow" d="M584 -23H656"/>
@@ -94,9 +94,9 @@
   <text class="label" x="18" y="845" style="fill:#fff;font-size:20px">How do agents share discoveries?</text>
   <g transform="translate(0 912)">
     <text class="label" x="18" y="6">Swarm</text>
-    <use href="#step" x="265"/><text x="265" y="6">UI agent</text>
-    <use href="#step" x="502"/><text x="502" y="6">API agent</text>
-    <use href="#step" x="739"/><text x="739" y="6">CSV agent</text>
+    <use href="#step" x="265"/><text x="265" y="6">Agent A</text>
+    <use href="#step" x="502"/><text x="502" y="6">Agent B</text>
+    <use href="#step" x="739"/><text x="739" y="6">Agent C</text>
     <path class="flow both" d="M348 0H419"/>
     <path class="flow both" d="M585 0H656"/>
     <path class="flow both" d="M265 22V36H739V22"/>
@@ -104,9 +104,9 @@
   <path d="M0 964H840" stroke="#d5d8dc"/>
   <g transform="translate(0 1016)">
     <text class="label" x="18" y="6">Blackboard</text>
-    <use href="#step" x="265"/><text x="265" y="6">UI agent</text>
-    <use href="#step" x="502"/><text x="502" y="6">Shared evidence</text>
-    <use href="#step" x="739"/><text x="739" y="6">CSV agent</text>
+    <use href="#step" x="265"/><text x="265" y="6">Agent A</text>
+    <use href="#step" x="502"/><text x="502" y="6">Shared record</text>
+    <use href="#step" x="739"/><text x="739" y="6">Agent B</text>
     <path class="flow both" d="M348 0H419"/>
     <path class="flow both" d="M585 0H656"/>
   </g>
@@ -114,7 +114,7 @@
   <text class="label" x="18" y="1097" style="fill:#fff;font-size:20px">How do you check the result?</text>
   <g transform="translate(0 1164)">
     <text class="label" x="18" y="6">Council</text>
-    <use href="#step" x="265"/><text x="265" y="6">Same change</text>
+    <use href="#step" x="265"/><text x="265" y="6">Same work</text>
     <use href="#step" x="502" y="-23"/><text x="502" y="-17">Review A</text>
     <use href="#step" x="502" y="23"/><text x="502" y="29">Review B</text>
     <use href="#step" x="739"/><text x="739" y="6">Weigh evidence</text>
@@ -137,8 +137,8 @@
   <path d="M0 1320H840" stroke="#d5d8dc"/>
   <g transform="translate(0 1372)">
     <text class="label" x="18" y="6">Debate</text>
-    <use href="#step" x="265"/><text x="265" y="6">Stream CSV</text>
-    <use href="#step" x="502"/><text x="502" y="6">Queue a job</text>
+    <use href="#step" x="265"/><text x="265" y="6">Argue for A</text>
+    <use href="#step" x="502"/><text x="502" y="6">Argue for B</text>
     <use href="#step" x="739"/><text x="739" y="6">Decide</text>
     <path class="flow" d="M347 -7H419"/>
     <path class="flow" d="M420 7H348"/>
@@ -147,10 +147,10 @@
   <path d="M0 1424H840" stroke="#d5d8dc"/>
   <g transform="translate(0 1476)">
     <text class="label" x="18" y="6">Tournament</text>
-    <use href="#step" x="265" y="-23"/><text x="265" y="-17">Prototype A</text>
-    <use href="#step" x="265" y="23"/><text x="265" y="29">Prototype B</text>
-    <use href="#step" x="502"/><text x="502" y="6">Same tests</text>
-    <use href="#step" x="739"/><text x="739" y="6">Pick a winner</text>
+    <use href="#step" x="265" y="-23"/><text x="265" y="-17">Solution A</text>
+    <use href="#step" x="265" y="23"/><text x="265" y="29">Solution B</text>
+    <use href="#step" x="502"/><text x="502" y="6">Same criteria</text>
+    <use href="#step" x="739"/><text x="739" y="6">Judge results</text>
     <path class="flow" d="M347 -23H383V0H419"/>
     <path d="M347 23H383V0" stroke="#b32b30" stroke-width="2.5" fill="none"/>
     <path class="flow" d="M584 0H656"/>

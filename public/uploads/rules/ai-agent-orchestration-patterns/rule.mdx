@@ -1,7 +1,7 @@
 ---
 type: rule
 title: Do you know the different AI agent orchestration patterns?
-seoDescription: Compare 13 AI agent orchestration patterns using one export bug. See how to route, delegate and review work, with a diagram and a prompt for each pattern.
+seoDescription: Learn when to use one AI agent and when to use several. Compare 13 patterns for delegating tasks, sharing context and reviewing work.
 guid: a908fa49-6063-476c-a068-a12182357e77
 uri: ai-agent-orchestration-patterns
 created: 2026-12-23T00:06:18.000Z
@@ -17,23 +17,26 @@ categories:
 isArchived: false
 ---
 
+When you add a second AI agent to a task, should it work alongside the first, take over the next step or review the result independently?
 
-**AI agent orchestration** is how you divide the work, decide what each agent sees and bring their results together. Give one reviewer a specific job. Ask it to check that the CSV contains all 243 matching orders, each exactly once.
+**AI agent orchestration** is how you divide work between agents, decide what they share and bring their results together.
+
+For a **handoff**, pass on what the first agent has already tried. For an **independent review**, share the brief and the work, but leave out the first agent's conclusions.
 
 <endIntro />
 
 ## When is one agent enough?
 
-Start with one agent. If you can reproduce the bug with a 21st order, ask it to write a failing test, fix the export and rerun the test. Every extra agent has to read the brief, and you have to check its work.
+Start with one agent. If every step needs the same context and depends on the previous step, handing the work back and forth costs time and can lose important details.
 
-Add another agent when you can name the job it will do independently, or the assumption you want it to challenge.
+Before adding another agent, ask yourself, "What can this agent do without repeating work?" If you can't name a distinct job, stick with one.
 
 ## Which pattern fits your task?
 
-These 13 patterns overlap. A council can run in parallel, and an orchestrator can call on a council. Start with the decision you need to make.
+Start with the decision you need to make.
 
-* **Who gets the work?** - Choose the steps, divide the tasks or pick a specialist
-* **Who makes the plan?** - Give a lead agent responsibility for delegating and tracking work
+* **Who gets the work?** - Decide which tasks can run together and which need a handoff
+* **Who makes the plan?** - Decide whether you or a lead agent will divide up the work
 * **How do agents share discoveries?** - Let them talk directly or update a shared record
 * **How do you check the result?** - Review one solution or compare several
 
@@ -43,173 +46,162 @@ These 13 patterns overlap. A council can run in parallel, and an orchestrator ca
   size="large"
   showBorder={false}
   figurePrefix="none"
-  figure="Follow the arrows to see who gets the next turn in each pattern"
+  figure="Follow the arrows to see who passes work or feedback to whom"
 />
 
-Each prompt uses the same export bug. Try one in a tool that supports [subagents](/when-to-use-skills-agents-subagents-mcps-plugins). If your tool can't run nested agents or let them message each other, use separate chats and pass the results between them yourself.
+To try a pattern, add the prompt below it to your own task brief. Check whether your tool supports [subagents](/when-to-use-skills-agents-subagents-mcps-plugins) and [messages between agents](/ai-agent-session-messaging). You can also pass the results between separate chats yourself.
 
 ## Who gets the work?
 
 ### Pipeline - Does each step need the previous result?
 
-Use a pipeline when you know the steps in advance. Give each agent something specific to pass on.
+Use a pipeline when the steps follow a known order and each needs a different skill. Agree on what each agent must deliver before the next one starts.
 
 ```text
-Ask one agent to reproduce the missing orders in a failing test.
-Give that test to a second agent to fix the export.
-Have a third run the original test against the fix and report the result.
+Have one agent turn my brief into acceptance criteria.
+Give those criteria to a second agent to do the work.
+Ask a third to check the result against each criterion.
 ```
 
 ### Parallel workers - Can you split the work up front?
 
-Give each worker a separate part of the system. If several agents need to edit files, use [Git worktrees](/git-worktrees) to keep their changes separate.
+Give each worker a task it can finish without waiting for the others. If they need to edit the same files, use [Git worktrees](/git-worktrees) to keep the changes separate.
 
 ```text
-Trace the 20-row limit in parallel. Have one agent inspect the
-button's request and another inspect the API's default page size.
-Keep both read-only. Show me where the limit first takes effect.
+Run one agent per item on my list. Give each the same reporting
+format. Combine their findings and flag any contradictions.
 ```
 
 ### Router - Can you pick the specialist up front?
 
-A router looks at the incoming request and sends it to one specialist. For example, a customer who can't see Export needs different help from one who gets an incomplete CSV.
+A router reads the request and selects one specialist. Give it a way to handle requests that don't fit any of the available roles.
 
 ```text
-Triage this export ticket. If the button is missing, route it to
-the permissions agent. If rows are missing, route it to the data
-agent. If you can't tell, ask the customer what they see.
+Choose the specialist whose skills best match this request.
+If two roles fit, ask me one question to decide between them.
 ```
 
 ### Handoff - Did you discover who should take over?
 
-With a handoff, the agent already working on the task passes responsibility to another. Include what it ruled out so the next agent can pick up where it left off.
+An agent can discover partway through a task that another agent is better placed to finish it. The new agent takes responsibility for the next decision.
 
 ```text
-Have the support agent reproduce the issue. If the download
-contains exactly one page, hand the case to the API agent.
-Pass along the filters, request and row count. The API agent
-owns the investigation from there.
+When you reach the limit of your expertise, hand the task to
+the right specialist. Pass on the goal, what you've ruled out
+and the next question to answer.
 ```
 
 ## Who makes the plan?
 
-### Orchestrator - Who decides what to investigate next?
+### Orchestrator - Do you need a lead agent to divide the work?
 
-Let a lead agent choose the subtasks as it discovers how the export works. It might find a background job you didn't know existed.
+Use an orchestrator when you know the outcome you want but can't list all the subtasks yet. The lead agent decides what to delegate and stays responsible for the final result.
 
 ```text
-Trace the export from the button to the CSV. Delegate each
-component you discover to a subagent as needed. Combine their
-findings into one explanation with file and line references.
+Read my brief and identify the work you can delegate.
+Give each subagent a clear deliverable. Check their results
+against the brief and return one recommendation.
 ```
 
 ### Hierarchical - Does each team need its own lead?
 
-Use a hierarchy when the work spans several teams, each with its own subtasks. For a single button fix, skip the extra layer.
+A hierarchy adds another level of delegation. Use it when each part of the work needs several specialists and someone to resolve disagreements between them.
 
 ```text
-Check every export in the web and mobile apps. Assign a lead
-to each app. Have each lead delegate one check per export and
-report only failures. Combine both reports by API endpoint.
+Assign a lead to each area of work. Let each lead delegate
+to its own specialists and resolve issues within its area.
+Bring decisions that affect multiple areas back to me.
 ```
 
 ### Magentic - What happens when the plan stalls?
 
-A Magentic manager keeps a record of facts, open questions and progress. If the workers keep coming back with the same evidence, the manager changes the plan.
+A Magentic manager keeps a record of facts, open questions and progress. If the agents keep coming back with the same evidence, the manager changes the plan.
 
 ```text
-Lead the investigation into why some exports stop at 20 rows.
-Assign checks to the UI and API agents. Track what each proves
-and what's still unknown. Replan after 2 checks with no new
-evidence. Stop after 6 checks and report what you found.
+Delegate the open questions and track what each agent learns.
+After 2 attempts with no new evidence, change the plan.
+Stop after 6 attempts and tell me what's still unknown.
 ```
 
 ## How do agents share discoveries?
 
 ### Swarm - Can the agents coordinate directly?
 
-In a swarm, peers decide who can help next. No lead assigns each step. Limit the number of exchanges so the UI and API agents can't keep sending the same question back and forth.
+In a swarm, agents decide which peer can help next. Set a limit so they can't keep passing the same question around.
 
 ```text
-Let the UI, API and CSV agents contact each other directly.
-Start with the agent that can reproduce the missing rows.
-Pass on the row count at each boundary. Stop when you find
-where 243 becomes 20, or after 5 exchanges.
+Let the specialists contact each other directly. With each
+request, include what you've learnt and what you still need.
+Stop after 5 exchanges and flag unresolved questions.
 ```
 
 ### Blackboard - Do several agents need the same evidence?
 
-A blackboard is a shared record agents read and update. A new finding can trigger the next investigation without anyone having to choose a recipient.
+A blackboard is a shared record that agents read and update. Each agent watches for findings relevant to its work. The agent posting a finding doesn't need to know who will use it.
 
 ```text
-Give the UI, API and CSV agents a shared table. For each test
-case, record the filter, expected count, API count and CSV count.
-Have each agent fill in its column and investigate any mismatch
-with the previous column. Keep the original counts as evidence.
+Give the agents a shared table of claims, sources and open
+questions. Have each agent check the table before starting
+and update it whenever new evidence changes a conclusion.
 ```
 
 ## How do you check the result?
 
 ### Council - Do you need independent opinions?
 
-Give reviewers the same change and different questions. Keep their first reviews separate so one confident answer can't steer the others.
+Give reviewers the same work and different questions. Keep their first reviews separate so one confident answer can't steer the others.
 
 <boxEmbed
   style="greybox"
   body={<>
-    Ask 3 agents if this PR is ready. Approve it if 2 agree.
+    Ask 3 agents to review the work. Accept it if 2 agree.
   </>}
   figurePrefix="bad"
-  figure="A majority vote can bury the one reviewer who found a missing order"
+  figure="A majority vote can hide a problem only one reviewer spotted"
 />
 
 <boxEmbed
   style="greybox"
   body={<>
-    Have 3 agents review this PR independently. Ask one to check which orders are included, one to check who can export them and one to check memory use on large exports. Combine the findings. For each concern, give me a test or a line of code I can check.
+    Ask 3 agents to review the work independently. Have one check the brief, one challenge the assumptions and one look for missing evidence. Combine the findings and show me any disagreements with the evidence on each side.
   </>}
   figurePrefix="good"
   figure="Each reviewer checks a different risk and gives you evidence"
 />
 
-### Maker-checker - Does the first attempt need a second pair of eyes?
+### Maker-checker - Does the work need a second pair of eyes?
 
-Give the checker the requirements and the patch. Leave out the maker's explanation so the checker has to verify the result.
+Give the checker the original brief and the result. Leave out the maker's reasoning so the checker forms its own view. Send specific issues back to the maker for revision.
 
 ```text
-Ask one agent to fix the export. Have a fresh reviewer check the
-patch with 21 matching orders and 1 excluded order. Send any
-failing case back to the maker. After one retry, report the result.
+Have one agent draft the work and a fresh agent check it against
+my brief. Give the maker one revision, then ask the checker
+to report which issues remain.
 ```
 
 ### Debate - Which assumption would change your decision?
 
-In a council, reviewers work independently. In a debate, they read and challenge each other's arguments. One round may be enough to uncover a missing fact, such as how long the server keeps a request open.
+In a council, reviewers work independently. In a debate, they read and challenge each other's arguments. Use a debate to find out what evidence would settle a disagreement.
 
 ```text
-Have one agent argue for streaming the CSV and another for a
-background job. Let each challenge one assumption in the other's
-case. Tell me what to measure before we choose.
+Give each agent a different option to defend. Have each challenge
+the strongest argument for the other option. Identify one fact
+I could check that would change the recommendation.
 ```
 
 ### Tournament - Can you test competing solutions fairly?
 
-Use a tournament when you can afford multiple attempts and define the winning criteria up front.
+Use a tournament when you can afford several attempts and agree on how to judge them before you see the results.
 
 ```text
-Have 2 agents prototype different export fixes in separate worktrees.
-Run both on the same 100,000 test orders. Reject any solution
-that exports the wrong IDs or duplicates a row. Of the passing
-solutions, recommend the one with lower peak memory use.
+Have 2 agents solve the task independently. Give a judge both
+results without the authors' names. Apply the same criteria
+to each and tell me if neither meets the brief.
 ```
 
 ## How do you combine patterns?
 
-Say you're preparing a client proposal. Start with a **pipeline**. One agent extracts commitments from the meeting notes. The next drafts the proposal from that list.
-
-Now ask a **council** to review the draft against the original notes. One reviewer checks dates, another checks prices and a third looks for promises the client never asked for.
-
-What if the first agent missed a deadline? If everyone only sees its summary, you've handed every reviewer the same blind spot. Give them the source, then resolve any disagreements yourself.
+An **orchestrator** can split the work between **parallel workers**, then ask a **council** to review the combined result. Give the council your original brief. If the lead agent misunderstood a requirement, reviewers who only see its plan may miss the same thing.
 
 ***
 
