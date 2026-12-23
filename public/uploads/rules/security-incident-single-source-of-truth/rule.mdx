@@ -10,6 +10,8 @@ authors:
     url: https://github.com/harley-j
   - title: Matt Wicks
     url: https://www.ssw.com.au/people/matt-wicks
+  - title: Brady Stroud
+    url: https://www.ssw.com.au/people/brady-stroud
 related:
   - rule: public/uploads/rules/open-policy-personal-data-breaches/rule.mdx
 categories:
@@ -24,6 +26,8 @@ Keep one incident page as the source of truth. Every log extract, screenshot, fi
 
 <endIntro />
 
+<youtubeEmbed url="https://www.youtube.com/shorts/vh9JKXZQ__E" description="Video: Cybersecurity's Toughest Decision: When Is It Time to Pull the Plug? | Adam Cogan (1 min)" />
+
 ## Why shouldn't email be your source of truth?
 
 Email is a copy, not a record. Once it's sent you can't correct it, and every reply forks the story.
@@ -37,7 +41,7 @@ Email is a copy, not a record. Once it's sent you can't correct it, and every re
 
 Create the page the moment you declare the incident. Use Confluence, SharePoint or whatever your team already lives in. Keep it to four parts:
 
-* **Status** - Current severity, incident owner and the time of the next update, at the top
+* **Status** - Current severity, incident owner, who can take production offline and the time of the next update, at the top
 * **Timeline** - A timestamped entry for every finding, action and decision
 * **Evidence** - Log extracts, screenshots and file hashes, each noting who collected it and when
 * **Actions** - What's contained, what's outstanding and who owns each item
@@ -50,6 +54,16 @@ Create the page the moment you declare the incident. Use Confluence, SharePoint 
   figure=""
   style="warning"
 />
+
+## Who decides to pull the plug?
+
+Sometimes the safest thing to do is switch the system off - disable the API, take the site offline or revoke the keys - even though it costs the business money. Nobody wants to make that call at 2am, so it usually doesn't get made, and the leak keeps going.
+
+Decide it before you need it:
+
+* **Name the decision owner** - Agree with the client who can take production offline (e.g. the Product Owner or CTO), and who stands in when they're away
+* **Agree the threshold** - Write down when you turn it off, e.g. personal data is leaking right now, or an attacker still has access
+* **Record it on the incident page** - Put the decision owner under Status, and log every shutdown decision in the Timeline with who made it and why
 
 ## What should the email say?
 
