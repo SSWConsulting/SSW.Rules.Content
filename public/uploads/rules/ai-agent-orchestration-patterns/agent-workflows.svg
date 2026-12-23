@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="728" viewBox="0 0 840 728" role="img" aria-labelledby="title desc">
+  <title id="title">Seven ways to coordinate AI agents</title>
+  <desc id="desc">Arrows show who passes work to whom, from a one-way pipeline to independent reviews, feedback loops and competing prototypes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#b32b30"/>
+    </marker>
+    <rect id="step" x="-80" y="-19" width="160" height="38" rx="8" fill="#fff" stroke="#a6adb7" stroke-width="1.5"/>
+    <style>
+      text { font: 18px Arial, sans-serif; fill: #222b35; text-anchor: middle }
+      .label { font-weight: bold; text-anchor: start }
+      .flow { fill: none; stroke: #b32b30; stroke-width: 2.5; marker-end: url(#arrow) }
+      .both { marker-start: url(#arrow) }
+    </style>
+  </defs>
+  <rect width="840" height="728" fill="#f6f7f8"/>
+  <path d="M0 104H840M0 208H840M0 312H840M0 416H840M0 520H840M0 624H840" stroke="#d5d8dc"/>
+  <g transform="translate(0 52)">
+    <text class="label" x="18" y="6">Pipeline</text>
+    <use href="#step" x="265"/><text x="265" y="6">Write test</text>
+    <use href="#step" x="502"/><text x="502" y="6">Fix export</text>
+    <use href="#step" x="739"/><text x="739" y="6">Verify fix</text>
+    <path class="flow" d="M347 0H419"/>
+    <path class="flow" d="M584 0H656"/>
+  </g>
+  <g transform="translate(0 156)">
+    <text class="label" x="18" y="6">Parallel workers</text>
+    <use href="#step" x="265"/><text x="265" y="6">Split tasks</text>
+    <use href="#step" x="502" y="-23"/><text x="502" y="-17">Trace request</text>
+    <use href="#step" x="502" y="23"/><text x="502" y="29">Inspect API</text>
+    <use href="#step" x="739"/><text x="739" y="6">Combine</text>
+    <path class="flow" d="M347 0H383V-23H419"/>
+    <path class="flow" d="M383 0V23H419"/>
+    <path class="flow" d="M584 -23H620V0H656"/>
+    <path d="M584 23H620V0" stroke="#b32b30" stroke-width="2.5" fill="none"/>
+  </g>
+  <g transform="translate(0 260)">
+    <text class="label" x="18" y="6">Orchestrator</text>
+    <use href="#step" x="265"/><text x="265" y="6">Worker A</text>
+    <use href="#step" x="502"/><text x="502" y="6">Lead agent</text>
+    <use href="#step" x="739"/><text x="739" y="6">Worker B</text>
+    <path class="flow both" d="M348 0H419"/>
+    <path class="flow both" d="M585 0H656"/>
+  </g>
+  <g transform="translate(0 364)">
+    <text class="label" x="18" y="6">Council</text>
+    <use href="#step" x="265"/><text x="265" y="6">Same change</text>
+    <use href="#step" x="502" y="-23"/><text x="502" y="-17">Review A</text>
+    <use href="#step" x="502" y="23"/><text x="502" y="29">Review B</text>
+    <use href="#step" x="739"/><text x="739" y="6">Weigh evidence</text>
+    <path class="flow" d="M347 0H383V-23H419"/>
+    <path class="flow" d="M383 0V23H419"/>
+    <path class="flow" d="M584 -23H620V0H656"/>
+    <path d="M584 23H620V0" stroke="#b32b30" stroke-width="2.5" fill="none"/>
+  </g>
+  <g transform="translate(0 468)">
+    <text class="label" x="18" y="6">Maker-checker</text>
+    <use href="#step" x="265"/><text x="265" y="6">Maker</text>
+    <use href="#step" x="502"/><text x="502" y="6">Checker</text>
+    <use href="#step" x="739"/><text x="739" y="6">Pass</text>
+    <path class="flow" d="M347 0H419"/>
+    <path class="flow" d="M584 0H656"/>
+    <path class="flow" d="M502 21V36H265V22"/>
+    <text x="383" y="29">Fail</text>
+  </g>
+  <g transform="translate(0 572)">
+    <text class="label" x="18" y="6">Debate</text>
+    <use href="#step" x="265"/><text x="265" y="6">Stream CSV</text>
+    <use href="#step" x="502"/><text x="502" y="6">Queue a job</text>
+    <use href="#step" x="739"/><text x="739" y="6">Decide</text>
+    <path class="flow" d="M347 -7H419"/>
+    <path class="flow" d="M420 7H348"/>
+    <path class="flow" d="M584 0H656"/>
+  </g>
+  <g transform="translate(0 676)">
+    <text class="label" x="18" y="6">Tournament</text>
+    <use href="#step" x="265" y="-23"/><text x="265" y="-17">Prototype A</text>
+    <use href="#step" x="265" y="23"/><text x="265" y="29">Prototype B</text>
+    <use href="#step" x="502"/><text x="502" y="6">Same tests</text>
+    <use href="#step" x="739"/><text x="739" y="6">Pick a winner</text>
+    <path class="flow" d="M347 -23H383V0H419"/>
+    <path d="M347 23H383V0" stroke="#b32b30" stroke-width="2.5" fill="none"/>
+    <path class="flow" d="M584 0H656"/>
+  </g>
+</svg>
