@@ -31,10 +31,10 @@ You should use a modern virtual private network (VPN) and require **multi-factor
 
 ## How should you secure remote access?
 
-* You should use a supported protocol such as OpenVPN or IKEv2/IPsec and retire legacy protocols such as PPTP.
-* Connect your VPN to your identity provider so you can enforce MFA and manage access centrally.
-* Limit each person's access to the resources they need for their role.
-* Keep the VPN server and client software up to date.
+* You should use a supported protocol such as OpenVPN or IKEv2/IPsec and retire legacy protocols such as PPTP
+* Connect your VPN to your identity provider so you can enforce MFA and manage access centrally
+* Limit each person's access to the resources they need for their role
+* Keep the VPN server and client software up to date
 
 <imageEmbed
   alt="Windows VPN settings with PPTP selected"
@@ -55,10 +55,10 @@ OpenVPN is a good option if your organisation uses Microsoft 365. With an OpenVP
 
 Here's how it works when you configure Microsoft Entra Conditional Access to require MFA for the VPN application.
 
-1. The employee starts a connection in OpenVPN Connect.
-2. Their browser opens so they can sign in with their work account.
-3. Microsoft Entra ID checks whether the sign-in satisfies the MFA requirement and prompts the employee if needed.
-4. The VPN gives the employee access to the resources they're authorised to use.
+1. The employee starts a connection in OpenVPN Connect
+2. Their browser opens so they can sign in with their work account
+3. Microsoft Entra ID checks whether the sign-in satisfies the MFA requirement and prompts the employee if needed
+4. The VPN gives the employee access to the resources they're authorised to use
 
 <imageEmbed
   alt="OpenVPN Connect dialog directing you to authenticate in your browser"
@@ -114,7 +114,7 @@ You should also test that a user who cancels a required MFA prompt can't connect
 
 ### Learn more
 
-* [SAML authentication in OpenVPN Connect](https://openvpn.net/connect-docs/saml-authentication/) - See how the client opens the browser for sign-in
+* [SAML authentication in OpenVPN Connect](https://openvpn.net/connect-docs/saml-authentication) - See how the client opens the browser for sign-in
 * [Require MFA with Conditional Access](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength) - Configure the MFA requirement in Entra ID
 * [Do you use Conditional Access policies?](/conditional-access-policies) - Review how to pilot the policy
 * [Configure Cisco AnyConnect VPN with Microsoft MFA through SAML](https://www.cisco.com/c/en/us/support/docs/security/anyconnect-secure-mobility-client/215935-configure-asa-anyconnect-vpn-with-micros.html) - Set up SAML authentication for Cisco ASA
