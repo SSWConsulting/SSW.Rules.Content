@@ -1,0 +1,117 @@
+---
+type: rule
+title: Do you write for AI readers?
+seoDescription: Write emails and documents that AI assistants can summarize correctly. Use visible labels, stable identifiers, structured attachments, and a summary at the top.
+guid: b37cebc7-b5b3-458f-91f5-fe9f131ac275
+uri: anticipate-ai-readers
+created: 2026-11-11T00:00:00.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/do-not-bury-your-headline/rule.mdx
+  - rule: public/uploads/rules/number-tasks-questions/rule.mdx
+  - rule: public/uploads/rules/add-days-to-dates/rule.mdx
+  - rule: public/uploads/rules/ai-prompt-xml/rule.mdx
+  - rule: public/uploads/rules/design-for-agent-experience/rule.mdx
+  - rule: public/uploads/rules/ai-optimization-geo-aeo/rule.mdx
+  - rule: public/uploads/rules/avoid-automation-bias/rule.mdx
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-ai.mdx
+  - category: categories/communication/rules-to-better-email.mdx
+archivedreason: null
+isArchived: false
+---
+
+Copilot in Outlook and Gemini in Gmail can summarize an email before a person opens it, and the recipient may read only that summary. If the AI drops your deadline or mixes up who owns a task, the recipient acts on the wrong version of your message.
+
+Write for both readers. Labels, full dates, and IDs help an AI parse the email and help a busy person scan it.
+
+<endIntro />
+
+## How do AI assistants read your email?
+
+[Copilot scans a thread for key points](https://support.microsoft.com/office/summarize-an-email-thread-with-copilot-in-outlook-a79873f2-396b-46dc-b852-7fe5947ab640) and shows its summary above the email, so a detail it skips may never reach the recipient.
+
+## Use visible labels as keys
+
+Put each important fact on its own line, with a short label in front. An AI can lift a labelled line directly into a summary, and a person can find it in seconds.
+
+* **Action:** what you need, and from whom
+* **Due:** a full date with the day name, for example Friday 20 Nov 2026
+* **Decision:** what was agreed
+* **Blocked by:** what stops progress
+
+Use stable identifiers instead of descriptions. A PBI number, a PR URL, or a file name lets an agent find the exact item. "The bug from last week" does not.
+
+<emailEmbed
+  from=""
+  to="Bob"
+  cc=""
+  bcc=""
+  subject="Website launch"
+  shouldDisplayBody={true}
+  body={<>
+    Hi Bob,
+
+    Following up on what we discussed, can you sort out the thing with the DNS before next Friday? Sarah is also waiting on the screenshots. The figures are in the attached screenshot of the table.
+  </>}
+  figurePrefix="bad"
+  figure="The AI must guess what 'the thing', 'next Friday' and the image contain"
+/>
+
+<emailEmbed
+  from=""
+  to="Bob"
+  cc="Sarah"
+  bcc=""
+  subject="Website launch - 2 actions for Bob by Friday 20 Nov 2026"
+  shouldDisplayBody={true}
+  body={<>
+    Hi Bob,
+
+    **Summary:** The launch is on track. 2 actions for you block the go-live.
+
+    **Action 1:** Change the DNS A record for northwind.com to the new App Service (PBI #1234)
+
+    **Action 2:** Send the 3 store screenshots to Sarah
+
+    **Due:** Friday 20 Nov 2026
+
+    **Decision:** We launch with English only. Other languages come in v2.
+  </>}
+  figurePrefix="good"
+  figure="Each fact has a label, an owner, a full date, and an ID"
+/>
+
+## Send data as text
+
+An assistant reads text reliably. It reads images of text less reliably, and some tools skip them. Copilot in Outlook can [summarize attached Word, PowerPoint, and PDF files](https://office365itpros.com/2025/06/23/summarize-attachment-outlook/), but each attachment is a separate step, and encrypted files are not summarized.
+
+* Paste a table as a table, not a screenshot
+* Attach data as `.csv` or `.xlsx`, not as an image of a spreadsheet
+* Attach an `.ics` file for a meeting, so a calendar or an agent can add it without retyping
+* Put the actions and dates in the email body, even when the detail is in an attachment
+
+## Put a summary at the top of long documents
+
+For a long proposal, a report, or a handover, start with a short labelled summary. It helps a person and an AI summarizer in the same way, and needs no special note.
+
+```markdown
+**Purpose:** Fixed-price proposal for the Northwind website rebuild
+**Price:** $120,000 across 4 phases, starting Monday 1 Feb 2027
+**Decisions needed:** Hosting, languages for v1, and the launch date
+```
+
+<boxEmbed
+  body={<>
+    Never hide text from the people who read your email, for example in white or zero-size text. Researchers showed that [hidden text in an email can make Gemini add a fake security warning to its summary](https://www.tomshardware.com/tech-industry/cyber-security/investigation-reveals-google-gemini-for-workspace-flaw-that-could-have-been-exploited-to-enlist-the-ai-in-phishing-schemes-summarize-this-email-tool-would-faithfully-obey-malicious-instructions-hidden-inside-an-email). That is a prompt injection attack.
+  </>}
+  figurePrefix="none"
+  figure="Everything in your email should be visible to people"
+  style="warning"
+/>
+
+## Check the AI version before you send
+
+For an important email, paste your draft into an AI assistant and ask "What are the actions, owners and due dates in this email?" If the answer is wrong or incomplete, fix the email, not the answer. See [Do you avoid automation bias?](/avoid-automation-bias) for why the recipient must still check the original.
