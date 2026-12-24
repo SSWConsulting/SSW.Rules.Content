@@ -16,6 +16,8 @@ redirects:
   - general-do-you-know-rules-are-made-for-the-guidance-of-wise-men-and-the-obedience-of-fools
   - do-you-know-rules-are-made-for-the-guidance-of-wise-men-and-the-obedience-of-fools
   - continual-improvement
+related:
+  - rule: public/uploads/rules/provide-the-reason-behind-rules/rule.mdx
 guid: 7b3f3fcc-e34e-43f8-beb7-394af6665f21
 seoDescription: 'Rules are made for guidance of wise men and obedience of fools. Establishing clear procedures can streamline decision-making and maintain consistency, but it''s essential to continually improve standards as they may become outdated or flawed.'
 created: 2009-02-28T09:44:50.000Z
@@ -29,7 +31,7 @@ archivedreason: null
 
 Whenever you're doing something more than once there should be a clear procedure. We call them “standards” or “rules”. That means that there should be lots of standards.
 
-A good standard systematizes the routine and humanizes the exception. In other words, rules should make common decisions faster and more consistent, while still leaving room for judgment when the situation does not fit the usual pattern. (e.g.  I have a funeral and I know you don't usually grant unpaid leave but I'd like to ask for an exception)
+A good standard systematizes the routine and humanizes the exception. In other words, rules should make common decisions faster and more consistent, while still leaving room for judgment when the situation does not fit the usual pattern. (e.g. "Ask for help if you're stuck for an hour" is a good default, but what counts as stuck?)
 
 <boxEmbed
   style="info"
@@ -68,6 +70,107 @@ There are pros and cons to having standards:
 />
 
 Source: [video of blindly following unnecessary rules (10 sec)](https://x.com/Naziahasan42/status/2105274871731392811).
+
+## What if the words don't settle it?
+
+Find the word your decision depends on, and ask what it's there for. Then check your answer:
+
+* **Does it fit the words?** - If not, you're rewriting the rule. Ask its owner to change it
+* **Does it keep the safeguard?** - If the rule is there to check you, your reading must be as strict as the rule, and someone else must be able to check it. Being sure doesn't count
+
+Try it on these 3. Answer each question before you read on.
+
+### 1. What counts as "stuck"?
+
+An artist asked the frontiersman Daniel Boone if he ever got lost. ["I can't say as ever I was lost,"](https://quoteinvestigator.com/2025/06/15/bewildered/) said Boone, "but I was bewildered once for three days."
+
+Bob's rule is "If you're **stuck** on one bug for more than an hour, [ask someone to help](/do-you-ask-questions-where-youre-stuck)". He's 25 minutes in. His AI agent is on its 4th fix, and each one fails differently.
+
+**What do Boone and Bob have in common?**
+
+Both are lost, and neither will admit it.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "It has only been 25 minutes. One more fix."
+  </>}
+  figurePrefix="bad"
+  figure="Only looks at the clock"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "I've stopped learning about this bug. I'm stuck, so I'll ask now."
+  </>}
+  figurePrefix="good"
+  figure="You're stuck as soon as you stop learning about the bug"
+/>
+
+Bob should still ask after an hour, in case he hasn't noticed that he's stuck.
+
+### 2. What counts as "understanding"?
+
+Surgical teams count sponges so none get left inside the patient. In [a study of 34 cases where something was left behind](https://pubmed.ncbi.nlm.nih.gov/18589366/), 21 had a count reported as correct.
+
+Bob has to "completely **understand** everything" [his AI agent has done](/ai-assisted-development-workflow). It renamed a namespace across 2,300 files.
+
+**What could a careful person still miss in both?**
+
+You can look at everything and still miss a mistake.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "Everything means everything. I'll scroll through all 2,300 files."
+  </>}
+  figurePrefix="bad"
+  figure="By file 200, he'll struggle to spot a mistake"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "I understand a change when I can say how it could break. So I'll:
+
+    1. Get the agent to write the rename as a script, and read it
+    2. Run it on the same starting commit, and diff the result against the PR
+    3. Test the edge cases, and list them in the PR"
+  </>}
+  figurePrefix="good"
+  figure="Every line is accounted for, and anyone can repeat the check"
+/>
+
+If the agent made 2,300 separate edits, the script won't match the PR. Split it up and review each part.
+
+### 3. What counts as "knowing"?
+
+In World War II, a British minister could detain people if he had "reasonable cause to believe" they had hostile associations. Robert Liversidge asked what the cause was. The minister gave no details.
+
+Bob's rule is to [take every red build seriously](/dangers-of-tolerating-test-failures). His PR changes 1 label, but the invoice test is red. "It's always the same tests that fail," says the team, "so we **know** everything is really OK."
+
+**What do the minister and the team have in common?**
+
+They're sure, but they haven't shown anyone why. With the country at war, [4 of the 5 judges](https://en.wikisource.org/wiki/Liversidge_v_Anderson) took the minister's word for it. Lord Atkin didn't: "'If A has a broken ankle' does not mean and cannot mean 'if A thinks that he has a broken ankle.'" His view was ["later vindicated"](https://www.hcourt.gov.au/assets/publications/speeches/former-justices/kiefelj/KiefelCJ28Nov2017_1.pdf).
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "Tests protect invoices. A label can't break an invoice. Merge!"
+  </>}
+  figurePrefix="bad"
+  figure="Uses the purpose of the rule as an excuse to skip it"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "I'll find out why it's red before I merge."
+  </>}
+  figurePrefix="good"
+  figure="Sometimes the best reading is to follow the rule exactly"
+/>
 
 ## Enhancing standards through continuous and collaborative improvement
 
