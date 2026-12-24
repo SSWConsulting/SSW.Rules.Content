@@ -1,0 +1,86 @@
+---
+type: rule
+title: Do you write guiding documents?
+seoDescription: Write a short guiding document that says what you're for and what gives way, so people can decide well when no rule covers the case.
+guid: 46b41ac4-a424-42f8-af36-f1f5eacbd187
+uri: write-guiding-documents
+created: 2026-12-24T00:04:36.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/wise-men-improve-rules/rule.mdx
+  - rule: public/uploads/rules/test-principles-against-real-decisions/rule.mdx
+  - rule: public/uploads/rules/provide-the-reason-behind-rules/rule.mdx
+  - rule: public/uploads/rules/have-a-clear-mission-statement/rule.mdx
+  - rule: public/uploads/rules/write-agents-md/rule.mdx
+categories:
+  - category: categories/company-operations/rules-to-better-business-management.mdx
+  - category: categories/client-engagement/rules-to-better-software-consultants-working-in-a-team.mdx
+archivedreason: null
+isArchived: false
+---
+
+A Northwind customer's system is down. Bob can send a workaround now, or spend 2 hours finding the cause. No rule covers it, and his manager is on a plane.
+
+Rules cover the cases you expected. A guiding document helps with the rest, because it says what you're trying to do and what comes first when 2 goals clash.
+
+<endIntro />
+
+## What makes a good one?
+
+Everyone is in favour of quality, so "We value quality" won't help Bob choose. Test each line by asking: **could a sensible team choose the opposite?**
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **Northwind values**
+
+    * Excellence
+    * Innovation
+    * Putting people first
+  </>}
+  figurePrefix="bad"
+  figure="Nobody would disagree, so Bob still has to guess"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    **How Northwind support decides**
+
+    * **Our goal** - Customers can fix it themselves next time
+    * **What comes first** - A correct answer matters more than a quick one. If we aren't sure, we say so, and say when we will be
+    * **Who counts** - The customer, everyone who uses their system, and whoever is on support
+    * **The limits** - If their system is down, we get it running first and explain later
+    * **Example** - A customer needs the same reset for the 3rd time this month. We do the reset, show them how, and find out why it keeps happening
+    * **Owner** - The support lead
+  </>}
+  figurePrefix="good"
+  figure="Bob has his answer: workaround now, cause later"
+/>
+
+Good ones say what they'll give up:
+
+* **[Agile Manifesto](https://agilemanifesto.org/)** - "Working software over comprehensive documentation"
+* **[UK Government Design Principles](https://www.gov.uk/guidance/government-design-principles)** - "If we have to sacrifice elegance - so be it" (on accessibility)
+
+## What should you include?
+
+Keep it to 1 page:
+
+* **The goal** - What you want, and who it's for. Your [mission statement](/have-a-clear-mission-statement) is a good start
+* **What comes first** - Which goal matters most when 2 clash, and [why](/provide-the-reason-behind-rules)
+* **Who counts** - Everyone affected, including people who aren't part of the discussion
+* **The limits** - What it doesn't justify
+* **An example** - A real decision it changed
+* **An owner** - Who can change it
+
+## Where do you start?
+
+1. **Find what's missing** - Think of a time someone followed the rules and you still didn't like the result. Your reason probably isn't written down
+2. **Write it down** - Matplotlib's maintainers turned away a ready-made pull request for a reason that wasn't in their guide. 9 days later, [they added it](/test-principles-against-real-decisions)
+3. **Test it** - [Try it on real decisions](/test-principles-against-real-decisions). If it doesn't change any, it isn't ready
+4. **Use it** - Quote it when you make a decision, and link it from your [AGENTS.md](/write-agents-md) so your AI agents get the reasons too
+
+You still need rules. Use the guiding document [when their words don't settle a decision](/wise-men-improve-rules).
