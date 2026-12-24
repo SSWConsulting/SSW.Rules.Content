@@ -12,6 +12,8 @@ authors:
     url: 'https://www.ssw.com.au/people/cameron-shaw'
   - title: Hajir Lesani
     url: 'https://www.ssw.com.au/people/hajir-lesani'
+  - title: Ian Hoffman
+    url: 'https://www.ssw.com.au/people/ian-hoffman'
 redirects:
   - general-do-you-know-rules-are-made-for-the-guidance-of-wise-men-and-the-obedience-of-fools
   - do-you-know-rules-are-made-for-the-guidance-of-wise-men-and-the-obedience-of-fools
@@ -59,7 +61,7 @@ There are pros and cons to having standards:
 * They have errors as they are written by imperfect people
 * People will sometimes follow an inappropriate rule. A set of rules can never predict every path, so cases can and will appear that the standards fail to cater for
 
-<imageEmbed alt="Image" size="large" showBorder={false} figurePrefix="none" figure="As this sign demonstrates, no rule is universal" src="/uploads/rules/wise-men-improve-rules/white-sign.jpg" />
+<imageEmbed alt="Roadside sign reading 'I before E except after C - disproved by science'" size="large" showBorder={false} figurePrefix="none" figure="As this sign demonstrates, no rule is universal" src="/uploads/rules/wise-men-improve-rules/white-sign.jpg" />
 
 <imageEmbed
   src="/uploads/rules/wise-men-improve-rules/following-unnecessary-rules-meme.gif"
@@ -79,17 +81,15 @@ Find the word your decision depends on, and ask what it's there for. Then check 
 * **Does it fit the words?** - If not, you're rewriting the rule. Ask its owner to change it
 * **Does it keep the safeguard?** - If the rule is there to check you, your reading must be as strict as the rule, and someone else must be able to check it. Being sure doesn't count
 
-Try it on these 3. Answer each question before you read on.
+Here's how that works in 3 real situations.
 
 ### 1. What counts as "stuck"?
 
-An artist asked the frontiersman Daniel Boone if he ever got lost. ["I can't say as ever I was lost,"](https://quoteinvestigator.com/2025/06/15/bewildered/) said Boone, "but I was bewildered once for three days."
+You're stuck as soon as you stop learning about the problem, not when the clock runs out.
 
-Bob's rule is "If you're **stuck** on one bug for more than an hour, [ask someone to help](/do-you-ask-questions-where-youre-stuck)". He's 25 minutes in. His AI agent is on its 4th fix, and each one fails differently.
+An artist asked the frontiersman Daniel Boone if he ever got lost. ["I can't say as ever I was lost,"](https://quoteinvestigator.com/2025/06/15/bewildered) said Boone, "but I was bewildered once for three days."
 
-**What do Boone and Bob have in common?**
-
-Both are lost, and neither will admit it.
+Bob's rule is "If you're **stuck** on one bug for more than an hour, [ask someone to help](/do-you-ask-questions-where-youre-stuck)". He's 25 minutes in. His AI agent is on its 4th fix, and each one fails differently. Like Boone, Bob is lost but won't admit it.
 
 <boxEmbed
   style="greybox"
@@ -106,20 +106,18 @@ Both are lost, and neither will admit it.
     "I've stopped learning about this bug. I'm stuck, so I'll ask now."
   </>}
   figurePrefix="good"
-  figure="You're stuck as soon as you stop learning about the bug"
+  figure="Asks as soon as he stops learning about the bug"
 />
 
-Bob should still ask after an hour, in case he hasn't noticed that he's stuck.
+Ask when you stop learning, and after an hour at the latest. The hour is the limit, not the target.
 
 ### 2. What counts as "understanding"?
 
-Surgical teams count sponges so none get left inside the patient. In [a study of 34 cases where something was left behind](https://pubmed.ncbi.nlm.nih.gov/18589366/), 21 had a count reported as correct.
+You understand a change when you can say how it could break, not when you've looked at every line.
 
-Bob has to "completely **understand** everything" [his AI agent has done](/ai-assisted-development-workflow). It renamed a namespace across 2,300 files.
+Surgical teams count sponges so none get left inside the patient. In [a study of 34 cases where something was left behind](https://pubmed.ncbi.nlm.nih.gov/18589366), 21 had a count reported as correct.
 
-**What could a careful person still miss in both?**
-
-You can look at everything and still miss a mistake.
+Bob has to "completely **understand** everything" [his AI agent has done](/ai-assisted-development-workflow). It renamed a namespace across 2,300 files. Like the sponge count, looking at everything can still miss a mistake.
 
 <boxEmbed
   style="greybox"
@@ -147,13 +145,13 @@ If the agent made 2,300 separate edits, the script won't match the PR. Split it 
 
 ### 3. What counts as "knowing"?
 
+You know something when you can show someone else why, not when you're sure.
+
 In World War II, a British minister could detain people if he had "reasonable cause to believe" they had hostile associations. Robert Liversidge asked what the cause was. The minister gave no details.
 
-Bob's rule is to [take every red build seriously](/dangers-of-tolerating-test-failures). His PR changes 1 label, but the invoice test is red. "It's always the same tests that fail," says the team, "so we **know** everything is really OK."
+Bob's rule is to [take every red build seriously](/dangers-of-tolerating-test-failures). His PR changes 1 label, but the invoice test is red. "It's always the same tests that fail," says the team, "so we **know** everything is really OK." Like the minister, the team is sure but hasn't shown anyone why.
 
-**What do the minister and the team have in common?**
-
-They're sure, but they haven't shown anyone why. With the country at war, [4 of the 5 judges](https://en.wikisource.org/wiki/Liversidge_v_Anderson) took the minister's word for it. Lord Atkin didn't: "'If A has a broken ankle' does not mean and cannot mean 'if A thinks that he has a broken ankle.'" His view was ["later vindicated"](https://www.hcourt.gov.au/assets/publications/speeches/former-justices/kiefelj/KiefelCJ28Nov2017_1.pdf).
+With the country at war, [4 of the 5 judges](https://en.wikisource.org/wiki/Liversidge_v_Anderson) took the minister's word for it. Lord Atkin didn't: "'If A has a broken ankle' does not mean and cannot mean 'if A thinks that he has a broken ankle.'" His view was ["later vindicated"](https://www.hcourt.gov.au/assets/publications/speeches/former-justices/kiefelj/KiefelCJ28Nov2017_1.pdf).
 
 <boxEmbed
   style="greybox"
