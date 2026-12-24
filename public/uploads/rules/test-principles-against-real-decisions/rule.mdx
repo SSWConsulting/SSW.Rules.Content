@@ -1,0 +1,80 @@
+---
+type: rule
+title: Do you test your principles against real decisions?
+seoDescription: Test a principle on a real decision to see whether it changes what you do. If it never does, rewrite it or drop it.
+guid: 8ee83642-9b4d-43d9-afd1-469e7f25620e
+uri: test-principles-against-real-decisions
+created: 2026-12-24T00:04:36.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/wise-men-improve-rules/rule.mdx
+  - rule: public/uploads/rules/labels-in-github/rule.mdx
+categories:
+  - category: categories/client-engagement/rules-to-better-software-consultants-working-in-a-team.mdx
+archivedreason: null
+isArchived: false
+---
+
+Northwind has a sign on the wall that says "We put people first". Bob has to decide whether to merge a pull request, and the sign doesn't help him.
+
+If a principle never changes a decision, you don't need it. Test yours on a real decision before you ask anyone to follow it.
+
+<endIntro />
+
+## Would you merge this?
+
+An easy fix isn't always a welcome one. Matplotlib is a Python charting library. In February 2026, a maintainer found [a possible speed-up](https://github.com/matplotlib/matplotlib/issues/31130) that was "largely a find-and-replace", and labelled it "Good First Issue". 2 hours later, [an AI agent sent the change](https://github.com/matplotlib/matplotlib/pull/31132). The steps below show whether to merge it.
+
+## How do you test a principle?
+
+Let's test this one: **Help people use and grow their skills on things worth doing.**
+
+1. **Find the word** - The [label](/labels-in-github) means "a **good** Issue for developers new to the project". Good in what way?
+2. **Read it literally** - It's easy enough for a beginner. Here's the change, so merge it. A sensible person could stop here
+3. **Read it through the principle** - Anyone can make the edit, but a newcomer learns from making it. So a good first issue is one that teaches the person who does it
+4. **Take the principle away** - Does your answer change? Here it can, because you'd probably read "good" as "easy". If your answer stays the same, the rule was enough
+5. **Argue the other side** - "Turning away a fix to save an exercise is making work for the sake of it." That's fair if no newcomer needs the exercise
+6. **Find what would change your answer** - If the bug is hurting users today, take the label off and merge. If nothing would change it, you'd made up your mind before you started
+7. **Say who pays** - Here, users wait for a speed-up. On client work it could be the client, so ask them first
+8. **Write the reason down** - The next person can then follow the rule without working it out again
+
+## What did the maintainers do?
+
+They closed the PR within the hour. One explained: ["We could do that quickly ourselves, but we leave them intentionally open"](https://github.com/matplotlib/matplotlib/pull/31132) for newcomers to learn on. They also pointed out that AI makes code cheap to write, but people still have to review it.
+
+But neither the label nor the guide said what these issues were for. 9 days later, [the guide did](https://github.com/matplotlib/matplotlib/pull/31142):
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "...well documented issues, that do not require a deep understanding of the internals of Matplotlib."
+  </>}
+  figurePrefix="bad"
+  figure="Before - Says the issues are easy, so an easy fix looks welcome"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    "Good first issues are intended to onboard newcomers with a genuine interest in improving Matplotlib..."
+  </>}
+  figurePrefix="good"
+  figure="After - Says who the issues are for, so nobody has to guess"
+/>
+
+## Can you use it somewhere else?
+
+A good principle works outside the case you wrote it for.
+
+The UK's last sieve maker retired in 2010, and the craft was [listed as extinct](https://heritagecrafts.org.uk/sieve-and-riddle-making). Steve Overthrow brought it back. Then he stopped taking orders, because he's training a new maker. Filling orders wouldn't teach anyone else the craft, so the same principle works here.
+
+## Now test your own
+
+Pick 3 decisions your team argued about. Get 2 people to test the principle on each one separately, then compare answers:
+
+* **It changed a decision for the better** - Keep it, and share the example with your team
+* **It changed nothing** - Rewrite it or drop it
+* **It can justify anything** - Say what it doesn't cover
+* **You got different answers** - Either the principle is unclear or the question is hard. Find out which
