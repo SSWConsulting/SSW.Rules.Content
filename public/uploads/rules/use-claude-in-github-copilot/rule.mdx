@@ -1,0 +1,85 @@
+---
+type: rule
+title: Do you use Claude as a coding agent in GitHub Copilot?
+seoDescription: Turn on the Claude agent in GitHub Copilot settings and hand it issues and pull requests using your existing Copilot subscription.
+guid: 24a487a6-7dc8-40f2-8191-02237e2b42aa
+uri: use-claude-in-github-copilot
+created: 2026-12-24T05:05:29.000Z
+authors:
+  - title: Hajir Lesani
+    url: https://www.ssw.com.au/people/hajir-lesani
+related:
+  - rule: public/uploads/rules/write-agents-md/rule.mdx
+  - rule: public/uploads/rules/cloud-ai-agents/rule.mdx
+  - rule: public/uploads/rules/automatic-code-reviews-github/rule.mdx
+  - rule: public/uploads/rules/manage-security-risks-when-adopting-ai-solutions/rule.mdx
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-agentic-engineering.mdx
+archivedreason: null
+isArchived: false
+---
+
+Your team already pays for GitHub Copilot, but some tasks would suit Claude better. So developers buy a second subscription, or copy code into a chat window and paste the answer back. The chat can't see the whole repository, can't run the tests, and nobody can see what was asked.
+
+GitHub offers Claude as a [third-party coding agent](https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents). It is built on the Claude Agent SDK, runs in the cloud, and uses your existing Copilot subscription. You give it a task, it opens a pull request, and you review it.
+
+<endIntro />
+
+## How do you turn on Claude?
+
+The Claude agent must be enabled before you can pick it.
+
+### Personal account
+
+1. Click your profile picture | **Copilot settings**
+2. In the sidebar, under **Copilot**, open **Copilot in the cloud** (also called **Cloud agent**)
+3. Under **Partner agents**, turn on **Claude**
+4. Under **Repository access**, check your repository is allowed
+
+<imageEmbed
+  alt="GitHub Copilot settings with the Allow Claude coding agent toggle turned on"
+  size="large"
+  showBorder={true}
+  figurePrefix="none"
+  figure="Claude is turned on under Partner Agents"
+  src="/uploads/rules/use-claude-in-github-copilot/turn-on-claude-partner-agent.png"
+/>
+
+### Organization
+
+On Copilot Business or Enterprise, an administrator must first allow the Claude agent in the [Copilot policies](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies). The owner of the repository must also enable it under **Settings** | **Copilot** | **Cloud agent**.
+
+## How do you give Claude a task?
+
+| Where | What to do | Good for |
+| --- | --- | --- |
+| **Agents tab** | Open the repository's **Agents** tab, select Claude and describe the task | New work that has no issue yet |
+| **Issue** | Assign the issue to Claude | Work already in your backlog |
+| **Pull request** | Mention Claude in a comment | Changes after a review |
+
+When you start a task from the **Agents** tab or **Assign to Agent** on an issue, use the agent picker beside the model picker. It is set to **Copilot** by default, so change it to **Claude** before you submit. If Claude is not listed, check that your organization policy and the repository both allow it.
+
+<boxEmbed
+  style="tips"
+  body={<>
+    **Tip:** State the problem, how to prove it is fixed, and what not to touch. Put rules that apply to every task in your [AGENTS.md](/write-agents-md).
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+## What should you check before you enable it?
+
+* **Approval** - Your code is processed by another model provider. Get your company's and your client's approval first
+* **Cost** - Each session uses GitHub Actions minutes and AI credits
+* **Maturity** - Third-party agents are in public preview, so settings and behaviour can change
+* **Review** - Treat the pull request like any other. A person reads it before it is merged
+
+<boxEmbed
+  style="warning"
+  body={<>
+    **Warning:** Don't turn on Claude for a client's repository without their written approval.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
