@@ -1,0 +1,87 @@
+---
+type: rule
+title: Do you break an AI workflow into tasks before choosing a model?
+seoDescription: Break a broad AI request into small tasks with a clear input, output, and check, so you can test each one before you choose a model.
+guid: d7596f90-9467-4d62-ba02-1d5dc9e80656
+uri: decompose-ai-workflows
+created: 2026-12-09T01:20:02.476Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-ai-development.mdx
+archivedreason: null
+isArchived: false
+---
+
+A property manager asks for "AI to handle maintenance requests". The team picks a model and demos a friendly reply to a tenant. Then they learn that the real job is to work out who pays for the repair and send it to the right contractor. The demo tested the wrong thing.
+
+OpenAI's partner training teaches teams to look at the work before the model. Break the request into small tasks, and describe each one clearly enough to test.
+
+<endIntro />
+
+## Describe each task
+
+For each task, write down:
+
+* **Input** - What does the AI get, and where does it come from?
+* **Output** - What must it return, and who or what uses it next?
+* **Check** - How do you know the result is right?
+* **Fallback** - What happens when the AI is unsure or information is missing?
+
+If you cannot fill in one of these, you have found your next question for the customer. If the input depends on company documents or records, see [how to feed data to AI](/feed-data-to-ai).
+
+## Example
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+We need the smartest model to handle maintenance requests from start to finish.
+
+  </>}
+  figurePrefix="bad"
+  figure="This names a whole workflow, so nobody can test whether a model does it well"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+**Task 1: Read the request**
+
+* **Input** - The tenant's email and photos
+* **Output** - Address, problem, and urgency, saved to the job system
+* **Check** - Compare with 50 past requests
+* **Fallback** - Ask the tenant for missing details
+
+**Task 2: Find who pays**
+
+* **Input** - The problem and the signed lease
+* **Output** - Landlord or tenant, with the lease clause
+* **Check** - The property manager approves each answer
+* **Fallback** - Send unclear leases to the property manager
+
+**Task 3: Choose a contractor**
+
+* **Input** - The problem, urgency, and address
+* **Output** - One contractor from the approved list
+* **Check** - The contractor covers that trade and area
+* **Fallback** - Leave the job unassigned and alert the property manager
+
+  </>}
+  figurePrefix="good"
+  figure="Each task can be tested on its own, and task 3 may not need AI at all"
+/>
+
+## Keep the build simple
+
+Separate tasks do not always need separate models or agents. Start with the simplest version that passes your checks, and use normal code where a fixed rule is enough.
+
+Split the work into separate AI calls when you need to check a result before the next step, or when tests show that a task needs a different model. Each extra call adds cost and delay, and can pass on an earlier mistake. Test the whole workflow as well as each task.
+
+Next, turn your checks into [evals](/run-evals-on-ai-features), [choose a model](/choosing-large-language-models), and [check that the project is ready to build](/check-ai-project-readiness).
+
+***
+
+Inspired by the task decomposition lessons in OpenAI's partner training. See also Anthropic's guide to [building effective agents](https://www.anthropic.com/research/building-effective-agents).
