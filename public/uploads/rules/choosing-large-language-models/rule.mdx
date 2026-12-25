@@ -42,6 +42,17 @@ Because different LLMs are good at different things, it's essential to test them
 
 Ultimately you need to test against different models to find one that fits your use case.
 
+## Start with the task
+
+[Break the workflow into tasks](/decompose-ai-workflows) before you compare models. Then rule out any model that cannot do the job:
+
+* **Input** - Can it read what you have, such as images, audio, or long documents?
+* **Output** - Can it return the format your app needs?
+* **Speed** - Is it fast enough for the person or system that is waiting?
+* **Hosting** - Is it available in your region, with enough [quota](/ai-model-quotas-and-regions)?
+
+Try a small, cheap model first. Move to a larger or reasoning model only if your tests show that the small one is not good enough. If the model gives wrong answers because it cannot see the right information, fix [the data you give it](/feed-data-to-ai) first.
+
 ## Shortlist with leaderboards, then test with your own prompts
 
 Public leaderboards are a good way to narrow the field before you spend time and money testing:
@@ -50,6 +61,40 @@ Public leaderboards are a good way to narrow the field before you spend time and
 * **[Artificial Analysis](https://artificialanalysis.ai/)** - Compares models on intelligence benchmarks, speed, and price
 
 Benchmarks only tell you how a model performs on someone else's tasks. Pick 2-3 candidates, then run them against real prompts from your application to see which one actually works best.
+
+## Set the quality bar before you compare costs
+
+Decide what counts as a good enough result before you run your [evals](/run-evals-on-ai-features). Drop any model that misses the bar, then compare the cost of the ones that are left.
+
+Count the full cost of a usable result, including retries and the time people spend fixing mistakes. A model with cheap tokens can cost more overall. See [how to monitor AI cost and usage](/monitor-ai-cost-and-usage).
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+Model A has the cheapest tokens, so we will use it to tag our product reviews.
+
+  </>}
+  figurePrefix="bad"
+  figure="The token price does not show how many tags are wrong or who fixes them"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+**Quality bar:** No more than 10 wrong tags in 200 product reviews
+
+* **Model A** - $1 to run, 32 wrong tags. Misses the bar
+* **Model B** - $3 to run, 7 wrong tags. Passes
+* **Model C** - $11 to run, 6 wrong tags. Passes, but costs much more for 1 fewer mistake
+
+**Decision:** Use Model B, and test it again when a new model comes out.
+
+  </>}
+  figurePrefix="good"
+  figure="The quality bar removes the cheapest model, then cost decides between the other two (example numbers)"
+/>
 
 ## AI Model Hubs - Experiment with different models
 
@@ -147,3 +192,7 @@ Once you've identified the best model for your needs:
 3. **Re-test regularly** - New models are released every few months, and a newer, cheaper model might beat the one you picked
 
 This approach allows you to make an informed decision before committing financially, ensuring you're using the right AI model for your application.
+
+***
+
+The advice on starting with the task and setting a quality bar is inspired by OpenAI's partner training.
