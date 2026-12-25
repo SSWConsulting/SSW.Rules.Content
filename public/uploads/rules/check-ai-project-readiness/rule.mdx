@@ -1,0 +1,77 @@
+---
+type: rule
+title: Do you check that an AI project is ready before you build it?
+seoDescription: Before you build on an AI demo, check that data access, quality tests, safeguards, and support each have an answer or an owner.
+guid: 7926f761-d880-451f-8677-dfd12e624d10
+uri: check-ai-project-readiness
+created: 2026-12-09T01:16:19.045Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-ai-development.mdx
+archivedreason: null
+isArchived: false
+---
+
+An AI demo reads a supplier invoice perfectly, so the team agrees to build it. During the build, they discover that scanned invoices fail, nobody has agreed how many errors are acceptable, and nobody will support it after go-live.
+
+OpenAI's partner training recommends a short readiness check before you commit to the next step. Before you start a prototype, pilot, or release, write a short list of what is confirmed, what is assumed, and what is unknown. Fix the gaps that block that step, and give the others an owner.
+
+<endIntro />
+
+## Check readiness for the next step only
+
+You do not need every answer before you start. A prototype that uses sanitized records can go ahead while access to live records is still being worked out. A live pilot cannot.
+
+For each gap, ask: **Does this stop the next step?** If it does, fix it first. If it does not, name an owner and the step that needs the answer.
+
+## What should you check?
+
+* **Scope** - What will this step deliver, for whom, and what is left out?
+* **How it works** - What information goes in, which tools can the AI use, and what format must the output have?
+* **Data and access** - Is the data approved for this use, and does the AI see only what each user is allowed to see?
+* **Quality** - Which [evals](/run-evals-on-ai-features) will you run, and what score is good enough?
+* **Safety** - Who reviews the output, and what would make you stop or roll back? See [how to manage AI security risks](/manage-security-risks-when-adopting-ai-solutions)
+* **Running it** - Who supports it, and who [monitors cost and usage](/monitor-ai-cost-and-usage)?
+
+If you [prepared questions for the discovery meeting](/prepare-questions-for-ai-discovery), start from those answers. Keep the detailed design in the [Specification Review](/what-is-a-spec-review).
+
+## Example
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+The demo went well and the customer is happy. Start building on Monday.
+
+  </>}
+  figurePrefix="bad"
+  figure="A good demo does not show who can access the data, how quality is tested, or who supports the result"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+**Next step:** Build a prototype that reads Northwind's supplier invoices and drafts the payment entries
+
+* **Scope (confirmed)** - The prototype only drafts entries, and an accounts officer approves each one. Owner: Accounts manager
+* **How it works (confirmed)** - A PDF invoice goes in, and the supplier, amount, and due date come out. Owner: Developer
+* **Data (unknown, blocks the prototype)** - Nobody has approved the sample invoices for testing. Owner: Accounts manager
+* **Quality (assumed)** - 50 past invoices are enough to measure errors. Owner: Developer
+* **Access (unknown, blocks the pilot)** - Nobody has checked who can see supplier bank details. Owner: Security specialist
+* **Support (unknown, blocks the pilot)** - No support team is named. Owner: Product Owner
+
+**Decision:** Get the sample invoices approved, then start the prototype.
+
+  </>}
+  figurePrefix="good"
+  figure="Each line shows its status and owner, so the team can see that one gap blocks the prototype"
+/>
+
+Check the list again before each new step, and when the data, permissions, or owners change.
+
+***
+
+Inspired by the Implementation Readiness Snapshot in OpenAI's partner training.
