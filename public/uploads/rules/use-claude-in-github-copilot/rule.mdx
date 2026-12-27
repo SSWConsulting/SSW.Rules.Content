@@ -21,13 +21,15 @@ isArchived: false
 
 Your team already pays for GitHub Copilot, but some tasks would suit Claude better. So developers buy a second subscription, or copy code into a chat window and paste the answer back. The chat can't see the whole repository, can't run the tests, and nobody can see what was asked.
 
-GitHub offers Claude as a [third-party coding agent](https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents). It is built on the Claude Agent SDK, runs in the cloud, and uses your existing Copilot subscription. You give it a task, it opens a pull request, and you review it.
+GitHub offers Claude as a [third-party coding agent](https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents). It is built on the Claude Agent SDK, runs in the cloud, and uses your existing Copilot subscription. You give it a task and, if code changes, it opens a pull request for you to review.
 
 <endIntro />
 
 ## How do you turn on Claude?
 
 The Claude agent must be enabled before you can pick it.
+
+**Note:** If your repository uses the Claude GitHub app, don't turn on both. Both answer to `@claude`.
 
 ### Personal account
 
@@ -47,7 +49,7 @@ The Claude agent must be enabled before you can pick it.
 
 ### Organization
 
-On Copilot Business or Enterprise, an administrator must first allow the Claude agent in the [Copilot policies](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies). The owner of the repository must also enable it under **Settings** | **Copilot** | **Cloud agent**.
+On Copilot Business or Enterprise, an organization owner must first allow the Claude agent and give it access to your repository in the [Copilot policies](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies).
 
 ## How do you give Claude a task?
 
@@ -55,9 +57,9 @@ On Copilot Business or Enterprise, an administrator must first allow the Claude 
 | --- | --- | --- |
 | **Agents tab** | Open the repository's **Agents** tab, select Claude and describe the task | New work that has no issue yet |
 | **Issue** | Assign the issue to Claude | Work already in your backlog |
-| **Pull request** | Mention Claude in a comment | Changes after a review |
+| **Pull request** | Mention `@claude` in a comment | Changes after a review |
 
-When you start a task from the **Agents** tab or **Assign to Agent** on an issue, use the agent picker beside the model picker. It is set to **Copilot** by default, so change it to **Claude** before you submit. If Claude is not listed, check that your organization policy and the repository both allow it.
+On the **Agents** tab, click the Copilot icon under the prompt box and select **Claude**. If Claude is not listed, check that your Copilot policies allow it for the repository.
 
 <boxEmbed
   style="tips"
@@ -65,7 +67,7 @@ When you start a task from the **Agents** tab or **Assign to Agent** on an issue
     **Tip:** State the problem, how to prove it is fixed, and what not to touch. Put rules that apply to every task in your [AGENTS.md](/write-agents-md).
   </>}
   figurePrefix="none"
-  figure=""
+  figure="State the goal, the proof and the limits"
 />
 
 ## What should you check before you enable it?
@@ -74,12 +76,3 @@ When you start a task from the **Agents** tab or **Assign to Agent** on an issue
 * **Cost** - Each session uses GitHub Actions minutes and AI credits
 * **Maturity** - Third-party agents are in public preview, so settings and behaviour can change
 * **Review** - Treat the pull request like any other. A person reads it before it is merged
-
-<boxEmbed
-  style="warning"
-  body={<>
-    **Warning:** Don't turn on Claude for a client's repository without their written approval.
-  </>}
-  figurePrefix="none"
-  figure=""
-/>
