@@ -1,6 +1,6 @@
 ---
 type: rule
-title: Do you know the different AI agent orchestration patterns?
+title: Do you pick the right AI agent orchestration pattern?
 seoDescription: Learn when to use one AI agent and when to use several. Compare 13 patterns for delegating tasks, sharing context and reviewing work.
 guid: a908fa49-6063-476c-a068-a12182357e77
 uri: ai-agent-orchestration-patterns
@@ -17,7 +17,7 @@ categories:
 isArchived: false
 ---
 
-When you add a second AI agent to a task, should it work alongside the first, take over the next step or review the result independently?
+Start with one AI agent. Add another only when it has a distinct job, then pick a pattern by asking who gets the work, who makes the plan, how agents share discoveries and how you check the result.
 
 **AI agent orchestration** is how you divide work between agents, decide what they share and bring their results together.
 
@@ -27,7 +27,7 @@ For a **handoff**, pass on what the first agent has already tried. For an **inde
 
 ## When is one agent enough?
 
-Start with one agent. If every step needs the same context and depends on the previous step, handing the work back and forth costs time and can lose important details.
+If every step needs the same context and depends on the previous step, handing the work back and forth costs time and can lose important details.
 
 Before adding another agent, ask yourself, "What can this agent do without repeating work?" If you can't name a distinct job, stick with one.
 
@@ -57,39 +57,53 @@ To try a pattern, add the prompt below it to your own task brief. Check whether 
 
 Use a pipeline when the steps follow a known order and each needs a different skill. Agree on what each agent must deliver before the next one starts.
 
-```text
-Have one agent turn my brief into acceptance criteria.
-Give those criteria to a second agent to do the work.
-Ask a third to check the result against each criterion.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Have one agent turn my brief into acceptance criteria. Give those criteria to a second agent to do the work. Ask a third to check the result against each criterion.
+  </>}
+  figurePrefix="none"
+  figure="Each agent delivers what the next one needs"
+/>
 
 ### Parallel workers - Can you split the work up front?
 
 Give each worker a task it can finish without waiting for the others. If they need to edit the same files, use [Git worktrees](/git-worktrees) to keep the changes separate.
 
-```text
-Run one agent per item on my list. Give each the same reporting
-format. Combine their findings and flag any contradictions.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Run one agent per item on my list. Give each the same reporting format. Combine their findings and flag any contradictions.
+  </>}
+  figurePrefix="none"
+  figure="Every worker reports in the same format, so results are easy to combine"
+/>
 
 ### Router - Can you pick the specialist up front?
 
 A router reads the request and selects one specialist. Give it a way to handle requests that don't fit any of the available roles.
 
-```text
-Choose the specialist whose skills best match this request.
-If two roles fit, ask me one question to decide between them.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Choose the specialist whose skills best match this request. If two roles fit, ask me one question to decide between them.
+  </>}
+  figurePrefix="none"
+  figure="The router asks instead of guessing when two roles fit"
+/>
 
 ### Handoff - Did you discover who should take over?
 
 An agent can discover partway through a task that another agent is better placed to finish it. The new agent takes responsibility for the next decision.
 
-```text
-When you reach the limit of your expertise, hand the task to
-the right specialist. Pass on the goal, what you've ruled out
-and the next question to answer.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    When you reach the limit of your expertise, hand the task to the right specialist. Pass on the goal, what you've ruled out and the next question to answer.
+  </>}
+  figurePrefix="none"
+  figure="The next agent starts from what is already known"
+/>
 
 ## Who makes the plan?
 
@@ -97,31 +111,40 @@ and the next question to answer.
 
 Use an orchestrator when you know the outcome you want but can't list all the subtasks yet. The lead agent decides what to delegate and stays responsible for the final result.
 
-```text
-Read my brief and identify the work you can delegate.
-Give each subagent a clear deliverable. Check their results
-against the brief and return one recommendation.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Read my brief and identify the work you can delegate. Give each subagent a clear deliverable. Check their results against the brief and return one recommendation.
+  </>}
+  figurePrefix="none"
+  figure="The lead agent stays responsible for the final result"
+/>
 
 ### Hierarchical - Does each team need its own lead?
 
 A hierarchy adds another level of delegation. Use it when each part of the work needs several specialists and someone to resolve disagreements between them.
 
-```text
-Assign a lead to each area of work. Let each lead delegate
-to its own specialists and resolve issues within its area.
-Bring decisions that affect multiple areas back to me.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Assign a lead to each area of work. Let each lead delegate to its own specialists and resolve issues within its area. Bring decisions that affect multiple areas back to me.
+  </>}
+  figurePrefix="none"
+  figure="Each lead resolves issues within its own area"
+/>
 
-### Magentic - What happens when the plan stalls?
+### Adaptive manager (Magentic) - What happens when the plan stalls?
 
-A Magentic manager keeps a record of facts, open questions and progress. If the agents keep coming back with the same evidence, the manager changes the plan.
+This pattern is named after Magentic-One, a multi-agent system from Microsoft. The manager keeps a record of facts, open questions and progress. If the agents keep coming back with the same evidence, the manager changes the plan.
 
-```text
-Delegate the open questions and track what each agent learns.
-After 2 attempts with no new evidence, change the plan.
-Stop after 6 attempts and tell me what's still unknown.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Delegate the open questions and track what each agent learns. After 2 attempts with no new evidence, change the plan. Stop after 6 attempts and tell me what's still unknown.
+  </>}
+  figurePrefix="none"
+  figure="Limits stop the manager retrying a plan that isn't working"
+/>
 
 ## How do agents share discoveries?
 
@@ -129,21 +152,27 @@ Stop after 6 attempts and tell me what's still unknown.
 
 In a swarm, agents decide which peer can help next. Set a limit so they can't keep passing the same question around.
 
-```text
-Let the specialists contact each other directly. With each
-request, include what you've learnt and what you still need.
-Stop after 5 exchanges and flag unresolved questions.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Let the specialists contact each other directly. With each request, include what you've learnt and what you still need. Stop after 5 exchanges and flag unresolved questions.
+  </>}
+  figurePrefix="none"
+  figure="A limit stops agents passing the same question around"
+/>
 
 ### Blackboard - Do several agents need the same evidence?
 
 A blackboard is a shared record that agents read and update. Each agent watches for findings relevant to its work. The agent posting a finding doesn't need to know who will use it.
 
-```text
-Give the agents a shared table of claims, sources and open
-questions. Have each agent check the table before starting
-and update it whenever new evidence changes a conclusion.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Give the agents a shared table of claims, sources and open questions. Have each agent check the table before starting and update it whenever new evidence changes a conclusion.
+  </>}
+  figurePrefix="none"
+  figure="A shared table keeps every agent working from the same evidence"
+/>
 
 ## How do you check the result?
 
@@ -173,43 +202,52 @@ Give reviewers the same work and different questions. Keep their first reviews s
 
 Give the checker the original brief and the result. Leave out the maker's reasoning so the checker forms its own view. Send specific issues back to the maker for revision.
 
-```text
-Have one agent draft the work and a fresh agent check it against
-my brief. Give the maker one revision, then ask the checker
-to report which issues remain.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Have one agent draft the work and a fresh agent check it against my brief. Give the maker one revision, then ask the checker to report which issues remain.
+  </>}
+  figurePrefix="none"
+  figure="A fresh checker forms its own view of the work"
+/>
 
 ### Debate - Which assumption would change your decision?
 
 In a council, reviewers work independently. In a debate, they read and challenge each other's arguments. Use a debate to find out what evidence would settle a disagreement.
 
-```text
-Give each agent a different option to defend. Have each challenge
-the strongest argument for the other option. Identify one fact
-I could check that would change the recommendation.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Give each agent a different option to defend. Have each challenge the strongest argument for the other option. Identify one fact I could check that would change the recommendation.
+  </>}
+  figurePrefix="none"
+  figure="The debate ends with a fact you can check"
+/>
 
 ### Tournament - Can you test competing solutions fairly?
 
 Use a tournament when you can afford several attempts and agree on how to judge them before you see the results.
 
-```text
-Have 2 agents solve the task independently. Give a judge both
-results without the authors' names. Apply the same criteria
-to each and tell me if neither meets the brief.
-```
+<boxEmbed
+  style="greybox"
+  body={<>
+    Have 2 agents solve the task independently. Give a judge both results without the authors' names. Apply the same criteria to each and tell me if neither meets the brief.
+  </>}
+  figurePrefix="none"
+  figure="Anonymous results keep the judging fair"
+/>
 
 ## How do you combine patterns?
 
 An **orchestrator** can split the work between **parallel workers**, then ask a **council** to review the combined result. Give the council your original brief. If the lead agent misunderstood a requirement, reviewers who only see its plan may miss the same thing.
 
+For example, to review a pull request, an orchestrator gives parallel workers security, performance and documentation. A council then checks their combined findings against the original issue, not the orchestrator's summary.
+
 ***
 
 ### Learn more
 
-* [Do you introduce a critical agent?](/critical-agent)
-* [Do you let your AI agent sessions message each other?](/ai-agent-session-messaging)
 * [Anthropic - Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 * [Microsoft - AI agent orchestration patterns](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns)
 * [Microsoft - Magentic orchestration](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/magentic)
-* [Strands Agents - Swarm](https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/)
+* [Strands Agents - Swarm](https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm)
