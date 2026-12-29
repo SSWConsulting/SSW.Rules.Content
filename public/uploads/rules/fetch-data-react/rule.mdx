@@ -20,7 +20,7 @@ createdByEmail: LukeMao@ssw.com.au
 archivedreason: null
 ---
 
-While using a regular `useEffect` to run when a component is loaded to fetch data is super easy, it may result in unnecesary duplicate requests for data or unexpected errors when unmounting components. It is best to use a library that can provide hooks for fetching data, as not only does it solve the above issues, but also comes with useful features such as caching, background updates, and pre-fetching.
+While using a regular `useEffect` to run when a component is loaded to fetch data is super easy, it may result in unnecessary duplicate requests for data or unexpected errors when unmounting components. It is best to use a library that can provide hooks for fetching data, as not only does it solve the above issues, but also comes with useful features such as caching, background updates, and pre-fetching.
 
 <endIntro />
 
@@ -41,12 +41,9 @@ const Component = () => {
       })
   }, [])
 
-  return (
-    {loading
-      ? <> {/* Display data here */} </>
-      : <p>Loading...</p>
-    }
-  )
+  return loading
+    ? <p>Loading...</p>
+    : <>{/* Display data here */}</>;
 }
 
 
@@ -56,67 +53,78 @@ const Component = () => {
 
 This example is not ideal, as it means every time we reload this page component, or if we make the same request on another page, there will be an unnecessary request made instead of pulling the data from a cache.
 
-Below are the two recommended options that both serve effectively the same purpose in providing developers with useful hooks for fetching data. These libraries not only give developers a wide range of other features, but also reduces the amount of boilerplate code they have to write.
+Below are 3 popular libraries that give you hooks for fetching data. They all cut boilerplate and add caching, but TanStack Query is the recommended option.
 
 ## TanStack Query (previously React Query) - Recommended
 
-TanStack Query is a feature-rich data fetching library developed by [Tanstack](https://tanstack.com/). It can be used with existing data fetching libraries such as [Axios](https://www.npmjs.com/package/axios), GraphQL packages such as [graphql-request](https://www.npmjs.com/package/graphql-request), or just plain fetch.
+TanStack Query is a feature-rich data fetching library developed by [TanStack](https://tanstack.com/). It can be used with existing data fetching libraries such as [Axios](https://www.npmjs.com/package/axios), GraphQL packages such as [graphql-request](https://www.npmjs.com/package/graphql-request), or just plain fetch.
 
 <youtubeEmbed url="https://www.youtube.com/watch?v=novnyCaa7To" description="Video: React Query in 100 Seconds by Fireship (2 mins)" />
 
-Here's a basic example of how you can use Tanstack Query:
+Here's a basic example of how you can use TanStack Query:
 
 ```tsx
 import {
   useQuery,
   QueryClient,
   QueryClientProvider,
-} from "react-query";
+} from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
 
+// Wrap your app once, above any component that calls useQuery
+export const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TodosPage />
+  </QueryClientProvider>
+);
+
 function useTodos() {
-  return useQuery("todos", async () => {
-    const res = await fetch("/api/todos");
-    const json = await res.json();
-    return json;
-  })
+  return useQuery({
+    queryKey: ["todos"],
+    queryFn: async () => {
+      const res = await fetch("/api/todos");
+      // fetch doesn't reject on 4xx/5xx, so throw to trigger the error state
+      if (!res.ok) throw new Error("Failed to load todos");
+      return res.json();
+    },
+  });
 }
 
-export const Page = () => {
-  const { status, data, error, isFetching } = useTodos();
+const TodosPage = () => {
+  const { data, isPending, isError, error, isFetching } = useTodos();
 
-  if (status === "error") return <div>Error loading data: {error}</div>
-  if (status === "loading") return <div>Loading...</div>
+  if (isPending) return <div>Loading...</div>;
+  if (isError) return <div>Error loading data: {error.message}</div>;
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <div>
-        <div>{/* Display todos here */}</div>
-        {isFetching && <p>Re-fetching data in the background...</p>}
-      </div>
-    </QueryClientProvider>
-}
-
+    <div>
+      <div>{/* Display todos here */}</div>
+      {isFetching && <p>Re-fetching data in the background...</p>}
+    </div>
+  );
+};
 ```
 
-This code employs the useQuery hook for asynchronous data fetching and a QueryClientProvider to manage the query cache in the component tree.
+This code wraps the app in one `QueryClientProvider` so every component shares the same cache, then fetches with `useQuery` using an array query key.
 
-Some features of Tanstack Query:
+If your API has an OpenAPI spec, you can generate these hooks instead of writing them by hand. See [Do you generate API clients?](/generate-api-clients)
 
-* **Request caching** - [key values pairs using `useQuery`](https://tanstack.com/query/latest/docs/react/guides/query-keys)
-* **Duplicate request flattening** -
-* **Background data fetching** - [using the `isFetching` value](https://tanstack.com/query/latest/docs/react/guides/background-fetching-indicators)
-* **Automatic retries** - failed fetches are retried with the [`retry` and `retryDelay` options in `useQuery`](https://tanstack.com/query/latest/docs/react/guides/query-retries), allowing you to specify the number of retries before giving up
-* **Built-in pagination** - using the [`data.hasMore` value](https://tanstack.com/query/latest/docs/react/guides/paginated-queries)
-* **Automatic revalidation** - data revalidated on window focus - [learn more](https://tanstack.com/query/latest/docs/react/guides/window-focus-refetching)
-* **Prefetching data** - [using `prefetchQuery`](https://tanstack.com/query/latest/docs/react/guides/prefetching)
-* **Optimistic updates** - if a request made fails, but a state variable in UI has already been updated optimistically, Tanstack Query can revert to the old UI state - [learn more](https://tanstack.com/query/v4/docs/react/guides/optimistic-updates)
-* **Suspense** - built-in support for [React 18's Suspense](https://react.dev/reference/react/Suspense) with the [`{ queries: { suspense: true &#125;&#125;` option](https://tanstack.com/query/v4/docs/react/guides/suspense) added to `QueryClient`
-* **Scroll Restoration** - maintains the exact position you are scrolled on a webpage - [learn more](https://tanstack.com/query/v4/docs/react/guides/scroll-restoration)
-* **React Query DevTools** - a Chrome extension that allows for easy debugging of data fetches + caching - [learn more](https://tanstack.com/query/v4/docs/react/devtools)
+Some features of TanStack Query:
 
-You can find out more about Tanstack Query at [tanstack.com/query](https://tanstack.com/query/).
+* **Request caching** - results are cached by [query key](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys), so returning to a page shows cached data straight away
+* **Request deduplication** - components asking for the same query key at the same time share one request instead of firing duplicates - [learn more](https://tanstack.com/query/latest/docs/framework/react/overview)
+* **Background data fetching** - [using the `isFetching` value](https://tanstack.com/query/latest/docs/framework/react/guides/background-fetching-indicators)
+* **Automatic retries** - failed fetches are retried with the [`retry` and `retryDelay` options in `useQuery`](https://tanstack.com/query/latest/docs/framework/react/guides/query-retries), allowing you to specify the number of retries before giving up
+* **Pagination and infinite scroll** - keep the current page on screen while the next one loads with [`placeholderData: keepPreviousData`](https://tanstack.com/query/latest/docs/framework/react/guides/paginated-queries), or load more as the user scrolls with [`useInfiniteQuery`](https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries) and `fetchNextPage`
+* **Automatic revalidation** - data revalidated on window focus - [learn more](https://tanstack.com/query/latest/docs/framework/react/guides/window-focus-refetching)
+* **Prefetching data** - [using `prefetchQuery`](https://tanstack.com/query/latest/docs/framework/react/guides/prefetching)
+* **Optimistic updates** - update the cache straight away and roll back if the save fails - see [Do you use optimistic updates so the UI feels instant?](/use-optimistic-updates)
+* **Suspense** - use [`useSuspenseQuery`](https://tanstack.com/query/latest/docs/framework/react/guides/suspense) to let a React `<Suspense>` boundary handle the loading state
+* **Scroll restoration** - maintains the exact position you are scrolled on a webpage - [learn more](https://tanstack.com/query/latest/docs/framework/react/guides/scroll-restoration)
+* **DevTools** - the `@tanstack/react-query-devtools` package adds a panel to your app showing every query and its cache state, and is left out of production builds by default - [learn more](https://tanstack.com/query/latest/docs/framework/react/devtools)
+
+You can find out more about TanStack Query at [tanstack.com/query](https://tanstack.com/query/).
 
 ## SWR
 
@@ -131,7 +139,7 @@ export const Page = () => {
   const { data, error, isLoading } = useSWR("/api/todos", fetcher);
 
   if (error) return <div>Error loading data</div>;
-  if (loading) return <div>Loading...</div>;
+  if (isLoading) return <div>Loading...</div>;
 
   return <div>{/* Display todos here */}</div>;
 };
