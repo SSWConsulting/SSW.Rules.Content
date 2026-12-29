@@ -18,8 +18,10 @@ related:
   - rule: public/uploads/rules/humanise-ai-generated-content/rule.mdx
   - rule: public/uploads/rules/assess-ai-authorship-fairly/rule.mdx
   - rule: public/uploads/rules/avoid-ai-hallucinations/rule.mdx
+  - rule: public/uploads/rules/only-use-ai-for-work-you-can-check/rule.mdx
+  - rule: public/uploads/rules/use-ai-to-enhance-your-craft/rule.mdx
 guid: b67586f8-fc37-44da-96d5-1e8bbfdd87af
-seoDescription: "Review AI-assisted writing for accuracy, clarity, meaning, and audience fit. Use editing suggestions carefully and assess authorship separately."
+seoDescription: "Check AI-assisted writing for accuracy, clarity, and audience fit before you send it. Fix the content instead of disguising AI use."
 created: 2025-12-10T22:35:15.000Z
 createdBy: 'Clara Fang [SSW]'
 createdByEmail: clarafang@ssw.com.au
@@ -29,16 +31,18 @@ lastUpdatedByEmail: TiagoAraujo@ssw.com.au
 isArchived: false
 ---
 
-A fluent draft can repeat itself, overstate a result, or promise something you did not intend. Review AI-assisted writing before sending it, just as you would review any draft.
+A fluent draft can repeat itself, overstate a result, or promise something you did not intend. That risk applies to any draft. It grows when AI writes about a subject you cannot judge yourself.
 
-Check its accuracy, meaning, and usefulness to the reader. Familiar phrasing or punctuation does not establish who wrote it.
+Check AI-assisted writing the way you check generated code. You are responsible for confirming that it meets the requirements before you share it, even if you did not write every line. Familiar phrasing or punctuation does not show who wrote it.
 
 <endIntro />
 
 ## What should you check before sending?
 
-Read the whole draft, then investigate specific problems:
+These checks apply to any writing. AI drafts often fail them, especially when the person sending them does not know the subject well. Read the whole draft, then check for:
 
+* **Claims you cannot judge** - If you cannot tell whether a statement is right, check it with someone who can before you send it. If you cannot check the whole draft, [don't use AI to write it](/only-use-ai-for-work-you-can-check)
+* **Your role in the work** - Check whether AI helped you do work you know how to do, or did work you could not do yourself. The second needs [an expert to review it](/use-ai-to-enhance-your-craft) before you send it
 * **Unsupported claims** - Open the source and check that it supports the statement, including its date, scope, and uncertainty
 * **Praise without information** - Replace vague claims of importance with a supported explanation, or remove them
 * **Unnecessary repetition** - Cut material that repeats a point without helping the reader
@@ -79,8 +83,8 @@ Give the AI your notes, audience, purpose, and a relevant writing sample. Specif
   figure="A review prompt that asks for justified changes"
 />
 
-## Should you use a humanizer?
+## Should you hide that AI helped?
 
-An editing skill such as [humanizer](https://github.com/blader/humanizer) can suggest changes. It is optional, and its instructions are not an authorship test or a guarantee that the rewrite preserves meaning.
+No. A tool that rewrites text to avoid looking AI-generated, such as the `/humanizer` skill, changes how the text sounds. It does not make the content correct. If you could not check the content, hiding that AI wrote it removes the reader's reason to check it more closely.
 
-Compare each suggestion with the original. Check whether a qualification disappeared, a possibility became a promise, or an opinion changed. Read the final version yourself. For a fuller workflow, see [editing AI-assisted writing without changing its meaning](/humanise-ai-generated-content).
+Fix the content instead, and tell the reader what you could not verify. Follow the [disclosure requirements that apply](/indicate-ai-helped). To edit a draft without changing what it says, see [improving AI-assisted writing without changing its meaning](/humanise-ai-generated-content).
