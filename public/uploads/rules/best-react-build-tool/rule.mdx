@@ -1,22 +1,26 @@
 ---
-archivedreason: null
-authors:
-- title: Shane Ye
-  url: https://www.ssw.com.au/people/shane-ye
-created: 2019-04-30 14:08:37+00:00
-guid: 977d7109-6b54-4598-87ec-7455d7ae7a59
-redirects:
-- tools-do-you-know-the-best-build-tool-for-react
-- the-best-build-tool-for-react
-related:
-- rule: public/uploads/rules/the-best-build-tool/rule.mdx
-seoDescription: Best React build tool for production-ready apps, consider Webpack's
-  module bundling capabilities or Create React App's out-of-the-box solution.
+type: rule
 title: Tools - Do you know the best Build Tool for React?
+uri: best-react-build-tool
 categories:
   - category: categories/software-engineering/rules-to-better-react.mdx
-type: rule
-uri: best-react-build-tool
+authors:
+  - title: Shane Ye
+    url: 'https://www.ssw.com.au/people/shane-ye'
+  - title: Michael Qiu
+    url: 'https://www.ssw.com.au/people/michael-qiu'
+related:
+  - rule: public/uploads/rules/the-best-build-tool/rule.mdx
+redirects:
+  - tools-do-you-know-the-best-build-tool-for-react
+  - the-best-build-tool-for-react
+guid: 977d7109-6b54-4598-87ec-7455d7ae7a59
+seoDescription: 'Best React build tool for production-ready apps, consider Webpack''s module bundling capabilities or Create React App''s out-of-the-box solution.'
+created: 2019-04-30T14:08:37.000Z
+createdBy: Michael Qiu
+lastUpdated: 2026-12-29T03:57:04.314Z
+lastUpdatedBy: Michael Qiu
+archivedreason: null
 ---
 
 You start a new React app with Create React App, and a year later every dependency upgrade is a fight. The Webpack config is hidden inside `react-scripts`, nobody is maintaining it, and the only way to change it is to eject and own hundreds of lines of build config forever.
@@ -27,11 +31,11 @@ Modern React apps don't need any of that. Use Vite for a client-side app, or let
 
 ## Which build tool should you use for React?
 
-| Tool | Use it when | Production build |
-| --- | --- | --- |
-| **Vite (Recommended)** | Client-side apps - dashboards, internal tools, SPAs behind a login | `vite build` |
-| **Next.js** | You need server rendering, static generation or SEO | `next build` |
-| **Create React App** ❌ | Never for new apps - it's deprecated | `react-scripts build` |
+| Tool                   | Use it when                                                        | Production build      |
+| ---------------------- | ------------------------------------------------------------------ | --------------------- |
+| **Vite (Recommended)** | Client-side apps - dashboards, internal tools, SPAs behind a login | `vite build`          |
+| **Next.js**            | You need server rendering, static generation or SEO                | `next build`          |
+| **Create React App** ❌ | Never for new apps - it's deprecated                               | `react-scripts build` |
 
 React's own docs also list [Parcel and Rsbuild](https://react.dev/learn/creating-a-react-app) as build tools. They work, but Vite has the biggest ecosystem of plugins and templates.
 
