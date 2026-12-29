@@ -1,0 +1,98 @@
+---
+type: rule
+title: Do you add a story to make your rules memorable?
+seoDescription: Add a short story with a person, a cause, and a consequence to your rules and docs, so readers understand the advice and remember it.
+guid: 0ffbccfc-e5b9-47ce-b8af-38b8cf6872a1
+uri: add-stories-to-rules
+created: 2026-11-10T21:09:27.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/use-comprehensible-input/rule.mdx
+  - rule: public/uploads/rules/use-bad-and-good-examples/rule.mdx
+  - rule: public/uploads/rules/use-generic-consistent-names-on-examples/rule.mdx
+categories:
+  - category: categories/communication/rules-to-better-technical-documentation.mdx
+archivedreason: null
+isArchived: false
+---
+
+You read a rule that says "Test your backups". You agree with it, close the tab, and forget it by Friday. Six months later, a restore fails, and nobody on the team has ever tried one.
+
+A short story fixes this. One person, one mistake, and one consequence give the advice a hook. Readers remember the team that lost 3 days long after they forget a bullet point.
+
+<endIntro />
+
+## Why do stories help people learn?
+
+A 2021 meta-analysis compared stories with expository text across 37 articles and more than 33,000 participants. Readers recalled stories much better than essays and also understood them better. The advantage held for children and adults, and for reading and listening.
+
+Stories work because they carry 3 things that a list of instructions does not:
+
+* **Cause and effect** - The story links the action to the result, so the reader sees why the rule exists
+* **A timeline** - "First, then, finally" gives the reader an order to attach each step to
+* **A character** - The reader puts themselves in that person's place and asks "Would I do that?"
+
+## What does a rule story look like?
+
+The same advice, written 2 ways:
+
+<boxEmbed
+  style="greybox"
+  body={<>
+
+* Test your backups regularly
+* Document the restore process
+* Back up file storage as well as the database
+
+  </>}
+  figurePrefix="bad"
+  figure="Correct advice, but nothing for the reader to remember it by"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    On Monday, a bad migration deleted the Northwind production database. Bob was not worried. The backup job ran every night for 2 years.
+
+    Nobody had ever restored one. The first restore worked for the database, but the backup job skipped the file store. The team rebuilt customer documents by hand for 3 days.
+
+    Now Bob restores last night's backup to a test server every Friday.
+  </>}
+  figurePrefix="good"
+  figure="A 6 sentence story shows the cost of skipping the practice, then the fix"
+/>
+
+The good example does not replace the list. Put the story first, then give the steps as a list so the reader can act on them.
+
+## How do you add a story to a rule?
+
+1. **Start with the pain** - Put the failure in the intro, where the reader decides whether to keep reading
+2. **Keep it short** - Use 3 to 6 sentences. The story supports the rule, it does not replace it
+3. **Use 1 person and 1 consequence** - "Bob lost 3 days" beats "teams can experience issues"
+4. **Use real incidents when you can** - Remove names and client details. Use Northwind and Bob for anything you make up
+5. **Follow it with the steps** - End with a list or a good example, so the reader knows what to do next
+
+## When should you skip the story?
+
+Skip the story in reference material. Readers scan a command list, a settings table, or a checklist for one line. A story only slows them down.
+
+<boxEmbed
+  style="info"
+  body={<>
+    **Note:** A story helps a reader understand and remember advice. It does not prove that the advice is correct. Never present an invented anecdote as evidence, and never invent a statistic to make a story land.
+  </>}
+  figurePrefix="none"
+  figure=""
+/>
+
+***
+
+### Learn more
+
+* [Do you use comprehensible input when you explain something?](/use-comprehensible-input) - Pitch the story at the level of your reader
+* [Do you show 'Bad' and 'Good' examples when giving instructions?](/use-bad-and-good-examples) - The contrast format that this rule uses
+* [Do you use generic and consistent sample names on examples?](/use-generic-consistent-names-on-examples) - Why the story uses Northwind and Bob
+* [Memory and comprehension of narrative versus expository texts: A meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC8219577/) - Mar et al. (2021), the research behind the first section
+* [Using narratives and storytelling to communicate science with nonexpert audiences](https://pmc.ncbi.nlm.nih.gov/articles/PMC4183170/) - Dahlstrom (2014), on cause, timeline, and character, and on the ethics of persuasive stories
