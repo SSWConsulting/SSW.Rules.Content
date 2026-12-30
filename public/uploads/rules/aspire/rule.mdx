@@ -22,7 +22,7 @@ A cloud-native app can leave you juggling APIs, databases, caches, and a growing
 
 Aspire (formerly .NET Aspire) brings local orchestration and integrations together so you can focus on the app instead of wiring services by hand. You describe the system once in an AppHost, then start everything with one command.
 
-Aspire isn't only for .NET. Write the AppHost in [C#, TypeScript or Go](https://aspire.dev/languages-and-runtimes/), and use it to run services in those languages, Python, Java and more.
+Aspire isn't only for .NET. Write the AppHost in [C#, TypeScript or Go (preview)](https://aspire.dev/languages-and-runtimes/), and use it to run services in those languages, Python, Java and more.
 
 <endIntro />
 
@@ -82,7 +82,7 @@ Each copy gets its own random ports and user secrets. This doesn't separate ever
 
 ### Let AI agents see what is running
 
-Without runtime data, an AI agent can only guess why a request failed. Run this once to teach your agent how to use Aspire:
+Without runtime data, an AI agent can only guess why a request failed. Run this in each repository to teach your agent how to use Aspire, or choose global scope to cover them all:
 
 ```bash
 aspire agent init
@@ -134,12 +134,20 @@ Docker Compose remains a valid choice. Aspire removes this example's manual conn
 
 ### Simplified setup - with Aspire
 
-Aspire handles Redis setup and connection string injection for you. In AppHost, configure the Redis resource and reference it from the API:
+Aspire handles Redis setup and connection string injection for you. Add the integrations to AppHost first:
+
+```bash
+aspire add redis
+aspire add dotnet # For the C# example
+aspire add javascript # For the TypeScript example
+```
+
+Then configure the Redis resource and reference it from the API:
 
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);
 var cache = builder.AddRedis("cache");
-builder.AddProject<Projects.NorthwindApi>("api")
+builder.AddDotnetProject("api", "../NorthwindApi/NorthwindApi.csproj")
       .WithReference(cache)
       .WaitFor(cache);
 
@@ -169,6 +177,8 @@ builder.AddRedisDistributedCache("cache");
 ```
 
 **✅ Figure: Good example - AppHost supplies the connection for the named Redis resource**
+
+`AddDotnetProject` replaces `AddProject`, which is obsolete in Aspire 17. See the [migration guide](https://aspire.dev/integrations/dotnet/migrate-dotnet-project-resource/) to update an existing AppHost.
 
 The .NET API still uses `IDistributedCache`, while AppHost manages the local Redis container and supplies its connection string. See the [Redis distributed caching integration](https://aspire.dev/integrations/caching/redis-distributed/) for package and setup details. For other languages, see [Connect to Redis](https://aspire.dev/integrations/caching/redis/redis-connect/).
 
