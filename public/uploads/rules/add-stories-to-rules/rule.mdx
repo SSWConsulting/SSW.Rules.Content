@@ -20,15 +20,17 @@ isArchived: false
 
 You read a rule that says "Test your backups". You agree with it, close the tab, and forget it by Friday. Six months later, a restore fails, and nobody on the team has ever tried one.
 
-A short story fixes this. One person, one mistake, and one consequence give the advice a hook. Readers remember the team that lost 3 days long after they forget a bullet point.
+A short story helps. One person, one mistake, and one consequence give the advice a hook. The person who lost 3 days is easier to remember than a bullet point.
 
 <endIntro />
 
 ## Why do stories help people learn?
 
-A 2021 meta-analysis compared stories with expository text across 37 articles and more than 33,000 participants. Readers recalled stories much better than essays and also understood them better. The advantage held for children and adults, and for reading and listening.
+A [2021 meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC8219577/) compared stories with essays, using data from 37 articles and more than 33,000 participants. On average, people understood and recalled stories better. The advantage was medium in size. It held for adults and for people aged 16 and under, and for reading and listening.
 
-Stories work because they carry 3 things that a list of instructions does not:
+The evidence has limits. The authors found signs of publication bias in the memory results, which means studies that favor stories may be more likely to get published. Only 4 studies tested people after a delay. A story improves the odds that a reader remembers, but it is not a guarantee.
+
+Research on [storytelling in science communication](https://pmc.ncbi.nlm.nih.gov/articles/PMC4183170/) describes 3 parts of a story. A plain list of instructions often leaves them out:
 
 * **Cause and effect** - The story links the action to the result, so the reader sees why the rule exists
 * **A timeline** - "First, then, finally" gives the reader an order to attach each step to
@@ -54,21 +56,21 @@ The same advice, written 2 ways:
 <boxEmbed
   style="greybox"
   body={<>
-    On Monday, a bad migration deleted the Northwind production database. Bob was not worried. The backup job ran every night for 2 years.
+    On Monday, a bad cleanup script deleted the Northwind production database and file storage. Bob was not worried, because the backup job had run every night for 2 years.
 
-    Nobody had ever restored one. The first restore worked for the database, but the backup job skipped the file store. The team rebuilt customer documents by hand for 3 days.
+    Nobody had ever tested a restore. The database came back, but the backup job had always skipped file storage. Bob rebuilt customer documents by hand for 3 days.
 
     Now Bob restores last night's backup to a test server every Friday.
   </>}
   figurePrefix="good"
-  figure="A 6 sentence story shows the cost of skipping the practice, then the fix"
+  figure="A short story shows the cost of skipping the practice, then the fix"
 />
 
 The good example does not replace the list. Put the story first, then give the steps as a list so the reader can act on them.
 
 ## How do you add a story to a rule?
 
-1. **Start with the pain** - Put the failure in the intro, where the reader decides whether to keep reading
+1. **Put it before the advice** - Place the story in the intro, or just above the steps it explains
 2. **Keep it short** - Use 3 to 6 sentences. The story supports the rule, it does not replace it
 3. **Use 1 person and 1 consequence** - "Bob lost 3 days" beats "teams can experience issues"
 4. **Use real incidents when you can** - Remove names and client details. Use Northwind and Bob for anything you make up
@@ -84,15 +86,5 @@ Skip the story in reference material. Readers scan a command list, a settings ta
     **Note:** A story helps a reader understand and remember advice. It does not prove that the advice is correct. Never present an invented anecdote as evidence, and never invent a statistic to make a story land.
   </>}
   figurePrefix="none"
-  figure=""
+  figure="Use a story to explain advice, and evidence to support it"
 />
-
-***
-
-### Learn more
-
-* [Do you use comprehensible input when you explain something?](/use-comprehensible-input) - Pitch the story at the level of your reader
-* [Do you show 'Bad' and 'Good' examples when giving instructions?](/use-bad-and-good-examples) - The contrast format that this rule uses
-* [Do you use generic and consistent sample names on examples?](/use-generic-consistent-names-on-examples) - Why the story uses Northwind and Bob
-* [Memory and comprehension of narrative versus expository texts: A meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC8219577/) - Mar et al. (2021), the research behind the first section
-* [Using narratives and storytelling to communicate science with nonexpert audiences](https://pmc.ncbi.nlm.nih.gov/articles/PMC4183170/) - Dahlstrom (2014), on cause, timeline, and character, and on the ethics of persuasive stories
