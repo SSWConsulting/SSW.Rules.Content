@@ -1,7 +1,7 @@
 ---
 type: rule
-title: Do you assess suspected AI authorship fairly?
-seoDescription: Separate writing feedback from AI-authorship claims. Evaluate relevant evidence, consider the applicable policy, and give writers a fair opportunity to respond.
+title: Do you know what AI writing looks like?
+seoDescription: Learn the patterns AI writing often shows, from empty metaphors to unsourced claims, and why they tell you what to check but can't prove who wrote it.
 guid: 0f46d681-de61-4a2f-b46d-e9345b9f1686
 uri: assess-ai-authorship-fairly
 created: 2026-11-18T00:00:00.000Z
@@ -9,7 +9,6 @@ authors:
   - title: Ian Hoffman
     url: https://www.ssw.com.au/people/ian-hoffman
 related:
-  - rule: public/uploads/rules/check-your-ai-writing/rule.mdx
   - rule: public/uploads/rules/use-ai-responsibly/rule.mdx
   - rule: public/uploads/rules/indicate-ai-helped/rule.mdx
   - rule: public/uploads/rules/avoid-automation-bias/rule.mdx
@@ -19,27 +18,67 @@ archivedreason: null
 isArchived: false
 ---
 
-Imagine a reviewer replying "AI slop" to a report because it contains long sentences and three-part lists. The writer is left defending their honesty, while the review offers no clear explanation of what should change.
+"Our roadmap is a living bridge that breathes clarity into delivery." The grammar is fine and there isn't an em dash in sight, but it tells you nothing about the roadmap. You'll miss sentences like this if you only look for em dashes.
 
-Give feedback about specific problems in the text. If authorship matters, assess that question using evidence about how the work was produced.
+AI writing goes wrong when nobody checks that it's accurate and makes sense, often because the person using AI doesn't know the subject well enough to tell. Vague or unsupported sentences make any writing worse, whoever wrote it. Use the patterns below to decide where to look closer. They don't prove that someone used AI.
 
 <endIntro />
 
-## What concern are you raising?
+## What patterns should you look for?
 
-Identify the question before drawing a conclusion:
+AI drafts often show these patterns, and so do drafts written by people. When you find one, check what the sentence is claiming. If it's accurate and makes sense, it doesn't matter how it was written. If it isn't, rewording it won't help, because the problem is in the content.
+
+### Look closely at these
+
+These are easy to skim past, because the sentences sound finished. Read them slowly and ask what they tell you.
+
+* **Metaphors that mean nothing** - The image falls apart when you try to picture it, e.g. "a tapestry of insights that anchors our journey". Ask the writer to say it in plain words. Keep a metaphor that helps the reader understand how something works
+* **Analysis that says nothing** - It sounds deep, but it would be true of any project, e.g. "This highlights the complex interplay between people and process". Ask what the reader should do differently because of it
+* **Praise without facts** - The text says something is important without showing why, e.g. "This pivotal release delivers exceptional value". Ask what changed, and by how much
+* **Claims with no source** - Nobody is named, e.g. "Studies show that most teams prefer this approach". Ask which study, then open it and check that it says so
+* **Empty contrasts** - "It's not X, it's Y", when nobody thought it was X, e.g. "This isn't just a dashboard, it's a new way of thinking". Ask whether the contrast clears up a mistake the reader could really make
+* **Repetition** - The introduction, body, and conclusion make the same point in different words. Ask what the reader would lose if you cut one
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Our migration plan is a living bridge that breathes clarity into the fabric of delivery.
+  </>}
+  figurePrefix="bad"
+  figure="The metaphor sounds good, but it doesn't say what the plan does"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Our migration plan moves 1 customer at a time, so a failed step affects 1 customer instead of all 200.
+  </>}
+  figurePrefix="good"
+  figure="The reader can see how the plan works and why it's safer"
+/>
+
+### Don't read much into these
+
+These are the weakest signals. They're easy to spot, but they're ordinary writing choices and they don't make a sentence wrong.
+
+* **Em dashes and lists of 3** - Plenty of people use both. Wikipedia's editors list overused em dashes as a sign of [older AI models](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing#Historical_indicators). Change them if they break your house style or make the sentence hard to follow
+* **Emojis** - They can suit a team chat and look out of place in a contract. Ask whether they fit the reader
+* **Overly formal words** - "Utilize" says nothing that "use" doesn't. Ask whether a plainer word is clearer
+* **Length** - A long document isn't a problem by itself. Ask which parts the reader doesn't need
+
+If it's your own draft, see [what to check before you send it](/check-your-ai-writing).
+
+## How should you give feedback?
+
+Work out what your concern is first:
 
 * **Writing quality** - Is a claim unsupported, a section repetitive, or the explanation unclear?
 * **Authorship or assistance** - Who researched, outlined, drafted, translated, or edited the work?
 * **Policy or disclosure** - Did the process meet a stated requirement?
 
-A human-written draft can need substantial editing. An AI-assisted draft can be useful and accurate. Neither tells you whether the author followed a policy.
+Start with the writing. A human-written draft can need a lot of editing, and an AI-assisted draft can be useful and accurate. Neither tells you whether the author followed a policy.
 
-Length alone does not establish verbosity. Ask which material the reader does not need. Three-part lists, em dashes, formal language, and polished structure are ordinary writing choices. Their presence, individually or together, does not establish authorship.
-
-## How should you give writing feedback?
-
-Quote the passage and explain its effect on the reader. Distinguish errors from preferences, and propose a useful change. A house style can specify punctuation without turning a style deviation into an accusation.
+Quote the passage, explain the problem it causes for the reader, and suggest a change. Say whether it's an error or your preference. "AI slop" gives the writer nothing to fix, and leaves them defending their honesty instead.
 
 Consider this sentence:
 
@@ -51,7 +90,7 @@ Consider this sentence:
     Three items and an em dash. This must have been written by AI.
   </>}
   figurePrefix="bad"
-  figure="A familiar writing pattern does not establish the production process"
+  figure="A familiar writing pattern does not show who wrote the text"
 />
 
 <boxEmbed
@@ -63,23 +102,37 @@ Consider this sentence:
   figure="Identify the missing information the reader needs"
 />
 
-## What can detection evidence establish?
+## Can you tell who wrote it?
 
-Think of a sommelier blind-tasting wines. Familiar aromas may suggest a grape or region, but recognizing those clues does not guarantee proper identification. Expertise means explaining both what the clues suggest and considering the limits and consequences of making a judgment.
+Think of a sommelier blind-tasting wines. Familiar aromas may suggest a grape or region, but recognizing those clues does not guarantee proper identification. Expertise means explaining what the clues suggest while considering the limits and consequences of making a judgment.
 
 In a [study of wine competition judges](https://wine-economics.org/wp-content/uploads/2012/10/Vol.3-No.2-2008-An-Examination-of-Judge-Reliability-at-a-Major-U.S.-Wine-Competition.pdf), each judge tasted the same wine 3 times, poured from the same bottle. Only about 1 in 10 judges scored it consistently. Another 1 in 10 sometimes gave the same wine anything from Bronze to Gold. Experience makes experts confident, but it does not make them right every time.
 
-Spotting AI writing has the same trap. AI-generated content can have recognizable patterns, and experience may help you notice them. Those tells are **suggestive, not conclusive**: human writers can use the same patterns, and AI-generated text can avoid them. Explain what makes you suspicious without claiming that your professional experience proves how the passage was produced.
+Spotting AI writing has the same trap. The patterns are **suggestive, not conclusive**: people use them too, and AI-generated text can avoid them. Say what makes you suspicious, without claiming that your experience proves how the passage was produced.
 
 > "This phrasing resembles AI output I have seen. It gives me a reason to ask about the writing process, but it does not establish that AI wrote it."
 
-Some readers and tools perform well in particular tests. An [ACL 2025 study](https://aclanthology.org/2025.acl-long.267) reported strong results from a group of experienced readers on a defined set of articles. [RAID](https://aclanthology.org/2024.acl-long.674) found that detector performance changed across generators, domains, and attacks. Neither result means that a reader's hunch or a detector will be right about new text. A [PNAS study](https://doi.org/10.1073/pnas.2208839120) also found that the cues people use to spot AI-generated language are flawed.
+Some people are good at this. In an [ACL 2025 study](https://aclanthology.org/2025.acl-long.267), 5 people who often use AI for writing judged 300 articles, and their majority vote was wrong about only 1. The 4,600 people in a 2023 [PNAS study](https://doi.org/10.1073/pnas.2208839120) did much worse. They couldn't tell AI-written personal profiles from human ones, and the cues they relied on were flawed. Neither result means that your hunch about a new piece of text is right.
 
-Detector scores are often wrong, especially on short or edited text. Treat a score as a reason to ask, never as proof.
+## Can a detector tell you?
+
+A detector can give you a better starting point than a hunch. [Pangram](https://www.pangram.com) says it wrongly flags about 1 in 10,000 human-written documents, and independent tests agree that it rarely accuses people by mistake. [Epoch AI](https://epoch.ai/data-insights/ai-detectors-false-negatives) gave it 495 passages written by people, and it flagged none of them. A [University of Chicago working paper](https://bfi.uchicago.edu/wp-content/uploads/2025/09/BFI_WP_2025-116.pdf) also found error rates near zero. That's useful when you have hundreds of submissions and need to know where to look first.
+
+It still makes mistakes. In the same Epoch AI test, Pangram didn't fully flag about 1 in 10 AI passages that imitated a specific author. [RAID](https://aclanthology.org/2024.acl-long.674), a 2024 test of 12 detectors, found that they struggled with AI models and types of text they hadn't seen before.
+
+Detector scores can be wrong, especially on short or edited text. Treat a score as a reason to ask, never as proof.
+
+### What happens when the score becomes the goal?
+
+[Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law) says that "when a measure becomes a target, it ceases to be a good measure". A detector estimates whether AI wrote the text. It doesn't check whether the facts are right or whether the reader can use them. If a draft has to score "human" before it goes out, people edit it until it does, and any wrong numbers in it are still wrong.
+
+[Prosode](https://prosode.dev) shows how far apart the score and the quality can be. It trains a private AI model on your past writing so that AI drafts sound like you, and it publishes how those drafts score on Pangram. In [its own small test](https://prosode.dev/benchmarks) in December 2026, its standard model got the best detector result of the 5 options it compared, with 3 of its 5 drafts from notes passing as human. When another AI model ranked the 5 options on writing quality without knowing which was which, the same model came last. Prosode makes the same point about drafts that score as human: "Low detector scores mean very little if prose becomes erratic or drops key facts."
+
+This isn't a recommendation to use a tool like that. A draft that passes a detector still needs someone to check it. Ask whether anyone made sure the content is right and useful, the same way you check that code meets its requirements.
 
 ## How do you handle a genuine process concern?
 
-State which activity is in question and identify the policy or disclosure requirement that applies. Ask the writer privately how they produced the work. Consider available notes, sources, or revision history alongside other relevant evidence.
+Sometimes authorship does matter, e.g. when a client contract says not to use AI. State which activity is in question and which policy or disclosure requirement applies. Ask the writer privately how they produced the work. Consider notes, sources, or revision history alongside other relevant evidence.
 
 These records can help, but none is infallible. Missing drafts are not proof of AI use. Being able to explain the argument does not prove sole authorship, and difficulty explaining it does not prove AI use.
 
