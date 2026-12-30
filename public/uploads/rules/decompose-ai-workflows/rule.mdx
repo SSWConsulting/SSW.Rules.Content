@@ -59,13 +59,13 @@ The AI will handle maintenance requests from start to finish.
 
 * **Input** - The problem and the signed lease
 * **Output** - Landlord or tenant, with the lease clause
-* **Check** - The property manager approves each answer
+* **Check** - Compare with who paid for past repairs. The property manager still approves each live answer
 * **Fallback** - Send unclear leases to the property manager
 
 **Task 3: Choose a contractor**
 
-* **Input** - The problem, urgency, and address
-* **Output** - One contractor from the approved list
+* **Input** - The problem, urgency, address, and list of approved contractors
+* **Output** - One contractor from the list
 * **Check** - The contractor covers that trade and area
 * **Fallback** - Leave the job unassigned and alert the property manager
 
