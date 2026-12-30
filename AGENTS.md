@@ -115,10 +115,10 @@ Fill out [the pull request template](.github/pull_request_template.md) completel
 
 Validate only the files relevant to the change. Install script-local dependencies when their `node_modules` directory is absent.
 
-Frontmatter (this command runs from the validator directory, so content paths need `../../`):
+Frontmatter (write paths from the repository root, without `../../`; the script adds it, and skips any file it can't find without an error):
 
 ```bash
-(cd scripts/frontmatter-validator && npm install --silent && node frontmatter-validator.js '../../public/uploads/rules/[uri]/rule.mdx,../../categories/[top-category]/[category].mdx')
+(cd scripts/frontmatter-validator && npm install --silent && node frontmatter-validator.js 'public/uploads/rules/[uri]/rule.mdx,categories/[top-category]/[category].mdx')
 ```
 
 MDX compilation and repository-specific fixes:
