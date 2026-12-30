@@ -1,7 +1,7 @@
 ---
 type: rule
-title: Do you use AI to enhance your craft, or to do work you don't know how to do?
-seoDescription: Use AI to make your own expertise faster and better. When AI does work you can't do yourself, get an expert to review it before you rely on it.
+title: Do you use AI to enhance your craft?
+seoDescription: Use AI to get better at your work as well as faster. Keep the decisions that need your judgment, ask for criticism, and get AI to teach you.
 guid: cfdf25e5-280b-4843-95ed-750c867c305b
 uri: use-ai-to-enhance-your-craft
 created: 2026-12-24T04:28:10.000Z
@@ -9,7 +9,6 @@ authors:
   - title: Ian Hoffman
     url: https://www.ssw.com.au/people/ian-hoffman
 related:
-  - rule: public/uploads/rules/check-your-ai-writing/rule.mdx
   - rule: public/uploads/rules/avoid-automation-bias/rule.mdx
   - rule: public/uploads/rules/use-ai-responsibly/rule.mdx
 categories:
@@ -18,50 +17,52 @@ archivedreason: null
 isArchived: false
 ---
 
-A developer who uses AI to write code can test it, read it, and spot a bad design. A non-developer who uses AI to write the same code can only hope it works. The tool is the same, but the results aren't.
+Imagine 2 developers who use AI every day for a year. One pastes in whatever it writes. The other asks it to find problems in their designs, and to explain anything they don't understand. Both ship more code, but only one becomes a better developer.
 
-Use AI to do your own work faster and better. When AI does work you don't know how to do, treat the output as unchecked until someone with the right skills reviews it.
+Use AI to get better at your work, as well as faster. Keep the decisions that need your judgment, and hand over the routine parts.
 
 <endIntro />
 
-## What does enhancing your craft look like?
+## Which parts should you keep?
 
-You already know how to do the work, and AI speeds up the parts you could do yourself:
+Hand over work you've already mastered. Keep the decisions that make the result good, because that's where your skill grows.
 
-* **A writer** asks AI to suggest cuts to a long draft, then decides which cuts keep the meaning
-* **A developer** asks AI to write tests for a function, then checks that the tests cover the real edge cases
-* **A designer** asks AI for 10 layout options, then picks and refines the one that fits the brand
+| Your craft | Hand over | Keep |
+| --- | --- | --- |
+| **Writer** | Finding possible cuts in a long draft | Deciding what to say, and which cuts keep the meaning |
+| **Developer** | Boilerplate and a first set of tests | Choosing the design, and which edge cases matter |
+| **Designer** | Drafting 10 layout options | Picking the one that fits the brand, and refining it |
 
-In each case, you can judge the result, because you know what good looks like.
+## How can AI make you better?
 
-## What happens when AI does work you can't do?
-
-You can't tell good output from bad. AI produces confident, fluent output whether it is right or wrong, so the problems show up later: in a bug, a complaint from a client, or a question you can't answer.
+* **Go first** - Write your own outline or plan before you ask AI for one. Then compare them and see what you missed
+* **Ask for criticism** - Get AI to point out the problems, then fix them yourself
+* **Ask why** - If AI's version is better than yours, find out what it did so you can do it next time
 
 <boxEmbed
   style="greybox"
   body={<>
-    I don't know SQL, so I asked AI to write the query for the sales report and sent the numbers to the client.
+    Rewrite this proposal so it sounds better.
   </>}
   figurePrefix="bad"
-  figure="Bad example - Nobody checked that the numbers are right"
+  figure="Bad example - You might get a better proposal, but you don't learn why it's better"
 />
 
 <boxEmbed
   style="greybox"
   body={<>
-    I don't know SQL, so I asked AI to write the query for the sales report. Then I asked a developer to check it before I sent the numbers to the client.
+    Here's my proposal. What are the 3 weakest parts, and why? Don't rewrite it.
   </>}
   figurePrefix="good"
-  figure="Good example - Someone who knows SQL checked the work"
+  figure="Good example - You fix the problems yourself, and know what to look for next time"
 />
 
 ## Can you use AI to learn something new?
 
-Yes. AI is a good way to learn a new skill, as long as you treat it as learning:
+Yes, if you get it to teach you instead of doing the work for you.
 
-* **Check what it teaches you** - Use trusted sources or ask an expert
+In [a small study](https://arxiv.org/abs/2601.20245), 52 developers used a Python library that was new to them. The half with an AI assistant scored about 15 percentage points lower on a quiz afterwards, and they weren't significantly faster. But some of them still scored well. They asked AI to explain the code, or only asked about the concepts and wrote the code themselves.
+
+* **Ask for explanations** - Keep asking until you could do it without AI
 * **Start where mistakes are cheap** - Practice on internal or low-risk work before work a client relies on
-* **Get your work reviewed** - Until you can check the output yourself, ask someone who can
-
-For writing in particular, see [only using AI to write about things you can check](/only-use-ai-for-work-you-can-check).
+* **Get your work reviewed** - While you're learning, you can't always tell when AI is wrong. [Get someone who can to check it](/only-use-ai-for-work-you-can-check)
