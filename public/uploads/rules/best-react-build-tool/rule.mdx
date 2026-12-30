@@ -1,36 +1,88 @@
 ---
-archivedreason: null
-authors:
-- title: Shane Ye
-  url: https://www.ssw.com.au/people/shane-ye
-created: 2019-04-30 14:08:37+00:00
-guid: 977d7109-6b54-4598-87ec-7455d7ae7a59
-redirects:
-- tools-do-you-know-the-best-build-tool-for-react
-- the-best-build-tool-for-react
-related:
-- rule: public/uploads/rules/the-best-build-tool/rule.mdx
-seoDescription: Best React build tool for production-ready apps, consider Webpack's
-  module bundling capabilities or Create React App's out-of-the-box solution.
+type: rule
 title: Tools - Do you know the best Build Tool for React?
+uri: best-react-build-tool
 categories:
   - category: categories/software-engineering/rules-to-better-react.mdx
-type: rule
-uri: best-react-build-tool
+authors:
+  - title: Shane Ye
+    url: 'https://www.ssw.com.au/people/shane-ye'
+  - title: Michael Qiu
+    url: 'https://www.ssw.com.au/people/michael-qiu'
+related:
+  - rule: public/uploads/rules/the-best-build-tool/rule.mdx
+redirects:
+  - tools-do-you-know-the-best-build-tool-for-react
+  - the-best-build-tool-for-react
+guid: 977d7109-6b54-4598-87ec-7455d7ae7a59
+seoDescription: 'Best React build tool for production-ready apps, consider Webpack''s module bundling capabilities or Create React App''s out-of-the-box solution.'
+created: 2019-04-30T14:08:37.000Z
+lastUpdated: 2026-12-29T03:57:04.314Z
+lastUpdatedBy: Michael Qiu
+archivedreason: null
 ---
 
-Creating a Production Build of a React project is complicated, you need great tools.
+You start a new React app with Create React App, and a year later every dependency upgrade is a fight. The Webpack config is hidden inside `react-scripts`, nobody is maintaining it, and the only supported way to change it is to eject and own hundreds of lines of build config forever.
+
+Modern React apps don't need any of that. Use Vite for a client-side app, or let your framework's own build handle it if you're on Next.js.
 
 <endIntro />
 
-### Webpack
+## Which build tool should you use for React?
 
-**[Webpack](https://webpack.js.org/concepts)** is a module bundler. It packs CommonJs/AMD modules.
+| Tool | Use it when | Production build |
+| --- | --- | --- |
+| **Vite (Recommended)** | Client-side apps - dashboards, internal tools, SPAs behind a login | `vite build` |
+| **Next.js** | You need server rendering, static generation or SEO | `next build` |
+| **Create React App** ❌ | Never for new apps - it's deprecated | `react-scripts build` |
 
-### Create React App
+React's own docs also list [Parcel and Rsbuild](https://react.dev/learn/creating-a-react-app) as build tools. They work, but Vite has the biggest ecosystem of plugins and templates.
 
-```shell
+### Vite (Recommended)
+
+Vite serves your source over native ES modules in development, so it doesn't bundle the whole app before the dev server starts. For production, `vite build` bundles and minifies everything into `dist/`, ready for any static host.
+
+```bash
+# Scaffold a React + TypeScript app
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+
+# Create a production build in dist/
 npm run build
 ```
 
-**[Create React App](https://create-react-app.dev/docs/production-build)** uses Webpack under the hood.npm run build creates a build directory with a production build of your app.
+* **TypeScript and JSX with no config** - The `react-ts` template works without a Babel or Webpack config file
+* **Safer environment variables** - Only variables prefixed with `VITE_` reach the browser, so a `DATABASE_URL` in your `.env` doesn't leak into the bundle by accident
+* **Plugins when you need them** - Add things like importing SVGs as React components or PWA support through `vite.config.ts` instead of ejecting
+
+See [Do you know how to easily start a React project?](/how-to-easily-start-a-react-project) for the full setup.
+
+### Next.js
+
+If you're on Next.js, don't add a separate bundler. `next build` creates an optimized production build and uses Turbopack by default. If a plugin still needs Webpack, run `next build --webpack`.
+
+## What about Create React App and Webpack?
+
+<boxEmbed
+  style="warning"
+  body={<>
+    **Warning:** React [deprecated Create React App for new apps](https://react.dev/blog/2025/02/14/sunsetting-create-react-app) in February 2025. It has no active maintainers and only runs in maintenance mode.
+  </>}
+  figurePrefix="none"
+  figure="Create React App is deprecated, so don't start new apps with it"
+/>
+
+If you have an existing CRA app, move it to Vite or Next.js. See [Do you know how to migrate React projects to Next.js?](/migrate-react-to-nextjs)
+
+Don't hand-roll a Webpack config for a new React app either. Vite and Next.js already make the bundling choices for you, and a custom config is one more thing to maintain on every upgrade.
+
+***
+
+### Learn more
+
+* [Do you know how to easily start a React project?](/how-to-easily-start-a-react-project)
+* [Do you know how to migrate React projects to Next.js?](/migrate-react-to-nextjs)
+* [Vite - Building for production](https://vite.dev/guide/build)
+* [Next.js - `next build` CLI reference](https://nextjs.org/docs/app/api-reference/cli/next)
+* [React - Sunsetting Create React App](https://react.dev/blog/2025/02/14/sunsetting-create-react-app) - why CRA was deprecated and what to use instead
