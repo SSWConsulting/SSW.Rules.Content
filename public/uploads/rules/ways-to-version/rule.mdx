@@ -33,17 +33,17 @@ Use this on websites and applications, it is generally found in the **Help | Abo
 
 ## Calendar Versioning
 
-Calendar Versioning (sometimes called CalVer) is using the date of a release or build to denote a version. For example, in Microsoft Office they use the last two numbers of the year and the two numbers of the month (e.g. 2201).
+Calendar Versioning (sometimes called CalVer) is using the date of a release or build to denote a version. For example, in Microsoft 365 Apps they use the last two numbers of the year and the two numbers of the month (e.g. 2611).
 
-If the Microsoft Office user also wants the hairy details, Microsoft also gives them the less user-friendly build number.
+If the Microsoft 365 user also wants the hairy details, Microsoft also gives them the less user-friendly build number.
 
 <imageEmbed
-  alt="Image"
+  alt="Microsoft Word's account page with an arrow pointing to Version 2611"
   size="large"
   showBorder={false}
   figurePrefix="none"
   figure="Microsoft Word uses Calendar Versioning"
-  src="/uploads/rules/ways-to-version/wordversion.png"
+  src="/uploads/rules/ways-to-version/word-calendar-version.png"
 />
 
 For your own applications, a good format is `YYYY.M.D.{run-number}` (e.g. 2026.6.10.142). The date means any user of the system can see how old their version is, and the run number means developers can easily identify the CI/CD run that built it.
@@ -58,7 +58,9 @@ For your own applications, a good format is `YYYY.M.D.{run-number}` (e.g. 2026.6
 
 **When to use?**
 
-Use this on websites and applications that are deployed often, where it's important to easily convey **how old a build is**. It is a better choice than Semantic Versioning when no other developers consume your project, because there is nobody to warn about breaking changes.
+Use this on websites and web applications that are deployed often, where it's important to easily convey **how old a build is**. It is a better choice than Semantic Versioning when no other developers consume your project, because there is nobody to warn about breaking changes.
+
+Calendar Versioning is not Semantic Versioning. A version like 2026.6.10.142 has 4 parts, so it is not a valid semantic version and npm will reject it. It also doesn't work for MSI installers, because the first number can't be [higher than 255](https://learn.microsoft.com/en-us/windows/win32/msi/productversion).
 
 ## Semantic Versioning
 
@@ -69,12 +71,14 @@ Semantic Versioning has a multi part version (e.g. 2.1.0). Changes in each of th
 Use Semantic Versioning if you are producing libraries or APIs where it's important to easily convey whether a **consumer might expect breaking changes**.
 Read more about [Semantic Versioning](/semantic-versioning).
 
+Web APIs often only show consumers a major version or a date. See [Do you use API Versioning to avoid breaking changes?](/use-api-versioning)
+
 <imageEmbed
-  alt="Image"
+  alt="Newtonsoft.Json on nuget.org with an arrow pointing to version 13.0.1"
   size="large"
   showBorder={false}
   figurePrefix="none"
-  figure="Nuget packages use Semantic Versioning (as do APIs)"
+  figure="NuGet packages use Semantic Versioning"
   src="/uploads/rules/ways-to-version/semanticversion.png"
 />
 
@@ -90,5 +94,5 @@ Whichever type you use:
 
 * **Generate the version in your pipeline** - Don't rely on someone remembering to bump it
 * **Version once per build** - Deploy the same build to every environment, and give parts that are deployed together (e.g. UI and API) the same version
-* **Never reuse a version** - Packages are cached, so consumers could end up with the old code
+* **Never reuse a version** - Packages are cached, so consumers could end up with the old code. In GitHub Actions, start a new run instead of re-running one that already published, because a re-run keeps the same run number
 * **Make it traceable** - Record the commit in the build, and on continuously deployed websites [show the deployed commit](/show-deployed-commit) as well
