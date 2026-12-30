@@ -48,7 +48,7 @@ Ultimately you need to test against different models to find one that fits your 
 
 * **Input** - Can it read what you have, such as images, audio, or long documents?
 * **Output** - Can it return the format your app needs?
-* **Speed** - Is someone waiting for the answer, or can it run overnight?
+* **Speed** - Can it keep up with your app, such as replying while a customer is on a call?
 * **Hosting** - Is it available in your region, with enough [quota](/ai-model-quotas-and-regions)?
 
 If the model gives wrong answers because it cannot see the right information, fix [the data you give it](/feed-data-to-ai) first.
@@ -64,9 +64,9 @@ Benchmarks only tell you how a model performs on someone else's tasks. Pick 2-3 
 
 ## Agree on a pass mark before you test
 
-Agree on a pass mark before you run your [evals](/run-evals-on-ai-features). Without one, the most impressive answer tends to win, even when a cheaper model would do.
+A pass mark is the result a model must reach in your [evals](/run-evals-on-ai-features). Without one, the most impressive answer tends to win, even when a cheaper model would do.
 
-Test a small, cheap model first and stop if it passes. Try a larger or reasoning model only when the small one falls short. Token prices are only part of the bill, so add the time people spend checking and fixing the answers. See [how to monitor AI cost and usage](/monitor-ai-cost-and-usage).
+Test the cheapest model on your shortlist first and stop if it passes. Try a larger or reasoning model only when it falls short. Token prices are only part of the bill, so add the time people spend checking and fixing the answers. See [how to monitor AI cost and usage](/monitor-ai-cost-and-usage).
 
 <boxEmbed
   style="greybox"
@@ -87,7 +87,7 @@ The largest model wrote the nicest show notes for our podcast, so we will use it
 
 **Pass mark:** On 40 past episodes, every guest name and link is correct, and an editor spends less than 5 minutes on each one
 
-**Small model:** Every name and link was correct, and editing took about 3 minutes
+**Small model:** Every name and link was correct, and no episode took more than 4 minutes to edit
 
 **Decision:** Use the small model. A larger one could only save a few minutes per episode
 
