@@ -1,7 +1,7 @@
 ---
-seoDescription: Stop chasing connection strings across services. Use .NET Aspire to simplify local orchestration, configuration, and onboarding.
+seoDescription: Stop chasing connection strings across services. Use Aspire to simplify local orchestration, configuration, and onboarding.
 type: rule
-title: Do you use .NET Aspire to simplify cloud-native development?
+title: Do you use Aspire to simplify cloud-native development?
 categories:
   - category: categories/infrastructure-and-networking/rules-to-better-azure.mdx
 uri: aspire
@@ -13,21 +13,25 @@ authors:
   - title: Jernej Kavka
     url: https://www.ssw.com.au/people/jernej-kavka
 created: 2024-12-19T21:36:54.519Z
+related:
+  - rule: public/uploads/rules/git-worktrees/rule.mdx
 guid: 7a96c83a-1d97-4904-a429-c71d5c7f3410
 ---
 
 A cloud-native app can leave you juggling APIs, databases, caches, and a growing pile of connection strings. Getting a fresh clone running becomes a hunt for the right ports, secrets, and startup order.
 
-.NET Aspire brings local orchestration and integrations together so you can focus on the app instead of wiring services by hand. Its AppHost project is the local orchestrator that wires resources.
+Aspire (formerly .NET Aspire) brings local orchestration and integrations together so you can focus on the app instead of wiring services by hand. You describe the system once in an AppHost, then start everything with one command.
+
+Aspire isn't only for .NET. Write the AppHost in [C#, TypeScript or Go](https://aspire.dev/languages-and-runtimes/), and use it to run services in those languages, Python, Java and more.
 
 <endIntro />
 
 ## What Aspire gives you
 
 * **Orchestration** - AppHost starts your projects, containers and cloud resources together, and wires up service discovery between them
-* **Integrations** - NuGet packages for services such as Redis, PostgreSQL and Azure Service Bus configure connections, health checks and telemetry for you
+* **Integrations** - Add services such as Redis, PostgreSQL and Azure Service Bus to AppHost in a line of code. .NET apps can also use client NuGet packages that configure connections, health checks and telemetry
 * **Dashboard** - Logs, metrics and distributed traces from every service in one place while you develop
-* **Templates** - Starter templates and the ServiceDefaults project give new solutions health checks, telemetry and resilience from day one
+* **Templates** - Starter templates get you going quickly, and the ServiceDefaults project gives new .NET solutions health checks, telemetry and resilience from day one
 
 ## Make AppHost the local configuration entry point
 
@@ -56,7 +60,41 @@ Document any extra configuration needed to launch a service outside AppHost.
 
 ---
 
-## Example - Adding Redis Cache to a .NET app
+## Run the whole app with one command
+
+[Install the Aspire CLI](https://aspire.dev/get-started/install-cli/), then run this from the repository root:
+
+```bash
+aspire run
+```
+
+Aspire starts every resource and prints the dashboard link. Use `aspire start` instead to run it in the background.
+
+### Run several worktrees at once
+
+Two copies of the same app normally fight over the same ports. In each [Git worktree](/git-worktrees), run:
+
+```bash
+aspire start --isolated
+```
+
+Each copy gets its own random ports and user secrets. This doesn't separate everything: named data volumes and shared cloud resources can still clash, so give each worktree its own.
+
+### Let AI agents see what is running
+
+Without runtime data, an AI agent can only guess why a request failed. Run this once to teach your agent how to use Aspire:
+
+```bash
+aspire agent init
+```
+
+The agent can then start the app, wait for it to be healthy, and read the same logs and traces you see in the dashboard. See [Use AI coding agents with Aspire](https://aspire.dev/get-started/ai-coding-agents/).
+
+**Note:** For GitHub Copilot and Claude Code, this command also adds [telemetry hooks](https://aspire.dev/reference/cli/commands/aspire-agent-init/) to your user settings, so they apply in every repository. Set `ASPIRE_CLI_TELEMETRY_OPTOUT=true` to [opt out](https://aspire.dev/reference/cli/microsoft-collected-cli-telemetry/).
+
+---
+
+## Example - Adding Redis Cache to an app
 
 ### Manual setup - with Docker Compose
 
@@ -94,7 +132,7 @@ services.AddStackExchangeRedisCache(options =>
 
 Docker Compose remains a valid choice. Aspire removes this example's manual connection wiring; it does not remove the need to configure each environment.
 
-### Simplified setup - with .NET Aspire
+### Simplified setup - with Aspire
 
 Aspire handles Redis setup and connection string injection for you. In AppHost, configure the Redis resource and reference it from the API:
 
@@ -108,7 +146,22 @@ builder.AddProject<Projects.NorthwindApi>("api")
 builder.Build().Run();
 ```
 
-In the API project, install `Aspire.StackExchange.Redis.DistributedCaching` and register `IDistributedCache` using the same resource name:
+The same AppHost in TypeScript, running a Node.js API:
+
+```ts
+import { createBuilder } from './.aspire/modules/aspire.mjs';
+
+const builder = await createBuilder();
+const cache = await builder.addRedis('cache');
+await builder
+  .addNodeApp('api', './api', 'index.js')
+  .withReference(cache)
+  .waitFor(cache);
+
+await builder.build().run();
+```
+
+In a .NET API project, install `Aspire.StackExchange.Redis.DistributedCaching` and register `IDistributedCache` using the same resource name:
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -117,7 +170,7 @@ builder.AddRedisDistributedCache("cache");
 
 **✅ Figure: Good example - AppHost supplies the connection for the named Redis resource**
 
-The API still uses `IDistributedCache`, while AppHost manages the local Redis container and supplies its connection string. See the [Redis distributed caching integration](https://aspire.dev/integrations/caching/redis-distributed/) for package and setup details.
+The .NET API still uses `IDistributedCache`, while AppHost manages the local Redis container and supplies its connection string. See the [Redis distributed caching integration](https://aspire.dev/integrations/caching/redis-distributed/) for package and setup details. For other languages, see [Connect to Redis](https://aspire.dev/integrations/caching/redis/redis-connect/).
 
 ---
 
@@ -125,7 +178,7 @@ The API still uses `IDistributedCache`, while AppHost manages the local Redis co
 
 [Follow the Aspire getting-started guide](https://aspire.dev/get-started/what-is-aspire/).
 
-Try Aspire by running the [SSW.CleanArchitecture template](https://github.com/SSWConsulting/SSW.CleanArchitecture?tab=readme-ov-file#installing-the-template).
+For a .NET example, run the [SSW.CleanArchitecture template](https://github.com/SSWConsulting/SSW.CleanArchitecture?tab=readme-ov-file#installing-the-template).
 
 <youtubeEmbed
   url="https://www.youtube.com/watch?v=59G9Cd-rV9w"
