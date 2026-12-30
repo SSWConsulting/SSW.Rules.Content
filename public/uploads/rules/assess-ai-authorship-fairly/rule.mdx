@@ -116,19 +116,17 @@ Some people are good at this. In an [ACL 2025 study](https://aclanthology.org/20
 
 ## Can a detector tell you?
 
-A detector can give you a better starting point than a hunch. [Pangram](https://www.pangram.com) says it wrongly flags about 1 in 10,000 human-written documents, and independent tests agree that it rarely accuses people by mistake. [Epoch AI](https://epoch.ai/data-insights/ai-detectors-false-negatives) gave it 495 passages written by people, and it flagged none of them. A [University of Chicago working paper](https://bfi.uchicago.edu/wp-content/uploads/2025/09/BFI_WP_2025-116.pdf) also found error rates near zero. That's useful when you have hundreds of submissions and need to know where to look first.
+A detector can give you a better starting point than a hunch. [Pangram](https://www.pangram.com) says it wrongly flags about 1 in 10,000 human-written documents. When [Epoch AI](https://epoch.ai/data-insights/ai-detectors-false-negatives) tested it on 495 passages written by people, it flagged none of them. That helps when you have hundreds of submissions and need to know where to look first.
 
-It still makes mistakes. In the same Epoch AI test, Pangram didn't fully flag about 1 in 10 AI passages that imitated a specific author. [RAID](https://aclanthology.org/2024.acl-long.674), a 2024 test of 12 detectors, found that they struggled with AI models and types of text they hadn't seen before.
-
-Detector scores can be wrong, especially on short or edited text. Treat a score as a reason to ask, never as proof.
+It still misses things. In the same test, Pangram didn't fully flag about 1 in 10 AI passages that imitated a specific author. Detector scores can be wrong, especially on short or edited text. Treat a score as a reason to ask, never as proof.
 
 ### What happens when the score becomes the goal?
 
-[Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law) says that "when a measure becomes a target, it ceases to be a good measure". A detector estimates whether AI wrote the text. It doesn't check whether the facts are right or whether the reader can use them. If a draft has to score "human" before it goes out, people edit it until it does, and any wrong numbers in it are still wrong.
+[Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law) says that "when a measure becomes a target, it ceases to be a good measure". A detector doesn't check whether the facts are right or whether the reader can use them. If a draft has to score "human" before it goes out, people edit it until it does, and any wrong numbers in it are still wrong.
 
-[Prosode](https://prosode.dev) shows how far apart the score and the quality can be. It trains a private AI model on your past writing so that AI drafts sound like you, and it publishes how those drafts score on Pangram. In [its own small test](https://prosode.dev/benchmarks) in December 2026, its standard model got the best detector result of the 5 options it compared, with 3 of its 5 drafts from notes passing as human. When another AI model ranked the 5 options on writing quality without knowing which was which, the same model came last. Prosode makes the same point about drafts that score as human: "Low detector scores mean very little if prose becomes erratic or drops key facts."
+[Prosode](https://prosode.dev) shows how far apart the score and the quality can be. It trains a private AI model on your past writing so that AI drafts sound like you. In [its own small test](https://prosode.dev/benchmarks) in December 2026, its standard model got the best Pangram result of the 5 options compared, with 3 of its 5 drafts from notes passing as human. The same model came last when another AI model ranked the 5 options on writing quality.
 
-This isn't a recommendation to use a tool like that. A draft that passes a detector still needs someone to check it. Ask whether anyone made sure the content is right and useful, the same way you check that code meets its requirements.
+This isn't a recommendation to use a tool like that. Whatever the score, someone still needs to check that the content is right and useful.
 
 ## How do you handle a genuine process concern?
 
