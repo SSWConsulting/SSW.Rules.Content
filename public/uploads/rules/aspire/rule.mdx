@@ -22,7 +22,7 @@ A cloud-native app can leave you juggling APIs, databases, caches, and a growing
 
 Aspire (formerly .NET Aspire) brings local orchestration and integrations together so you can focus on the app instead of wiring services by hand. You describe the system once in an AppHost, then start everything with one command.
 
-Aspire isn't only for .NET. Write the AppHost in [C#, TypeScript or Go (preview)](https://aspire.dev/languages-and-runtimes/), and use it to run services in those languages, Python, Java and more.
+Aspire isn't only for .NET. Write the AppHost in [C#, TypeScript or Go](https://aspire.dev/languages-and-runtimes/) ([Go is in preview](https://aspire.dev/whats-new/aspire-17/)), and use it to run services in those languages, Python, Java and more.
 
 <endIntro />
 
@@ -138,9 +138,9 @@ Aspire handles Redis setup and connection string injection for you. Add the inte
 
 ```bash
 aspire add redis
-aspire add dotnet # For the C# example
-aspire add javascript # For the TypeScript example
 ```
+
+For the C# example, also run `aspire add dotnet`. For the TypeScript example, also run `aspire add javascript`.
 
 Then configure the Redis resource and reference it from the API:
 
