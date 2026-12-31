@@ -1,0 +1,77 @@
+---
+type: rule
+title: Do you explain one new idea at a time?
+seoDescription: Write docs, rules, and training one step past what your reader already knows, so they learn each new idea from the words around it.
+guid: 85090cc5-cefd-43f3-8f00-50b60f943680
+uri: explain-one-new-idea-at-a-time
+created: 2026-11-10T21:09:27.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/catering-to-audience/rule.mdx
+  - rule: public/uploads/rules/zooming-in-and-out/rule.mdx
+  - rule: public/uploads/rules/avoid-acronyms/rule.mdx
+  - rule: public/uploads/rules/avoid-micro-jargon/rule.mdx
+categories:
+  - category: categories/communication/rules-to-better-technical-documentation.mdx
+archivedreason: null
+isArchived: false
+---
+
+A new developer opens the onboarding doc and reads "Put the BFF behind APIM, then pass the MSAL token through the YARP transform". Every word is correct. The developer understands none of it, and has to ask in Teams what it means.
+
+Instead, give the reader content they mostly understand, with one new idea at a time. The words they know explain the word they do not. This is called comprehensible input.
+
+<endIntro />
+
+## What is comprehensible input?
+
+The linguist Stephen Krashen used the term to explain how people pick up a language. In [Principles and Practice in Second Language Acquisition](https://www.sdkrashen.com/content/books/principles_and_practice.pdf) (1982), he argued that you improve when you understand messages a little beyond your current level. He wrote this as **i+1**: **i** is your level now, and **+1** is the next step.
+
+A child learns the word "dog" because someone points at a dog. The known context explains the new word. This rule borrows that idea for technical writing. The known part of a sentence explains the new part.
+
+Use i+1 as a writing guide, not as a law. Linguists still debate Krashen's theory, and [critics say a learner's level and i+1 are hard to define](https://web.stanford.edu/~hakuta/www/LAU/ICLangLit/NaturalApproach.htm). Krashen was also writing about language, not documentation, and he advised teachers against targeting i+1 on purpose.
+
+## Why do experts write above the reader's level?
+
+In [a 1990 Stanford study](https://hbr.org/2006/12/the-curse-of-knowledge), people tapped out well-known songs on a table. The tappers predicted that listeners would name half of the songs. Listeners named 3 out of 120. The tappers heard the tune in their heads, and the listeners heard only knocks.
+
+Experts write docs the same way. You hear the full meaning of "BFF" and "YARP", so the sentence feels clear to you. This is the curse of knowledge. Each sentence lands at one of 3 levels (i+5 and i+0 are this rule's shorthand, not Krashen's terms):
+
+* **Too much new at once (i+5)** - The reader has no context to decode anything, and stops reading
+* **Nothing new (i+0)** - The reader skims, gets bored, and misses the one line that matters
+* **One new idea (i+1)** - The reader decodes the new idea from the known words around it
+
+## What does i+1 look like in a doc?
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Put the BFF behind APIM, then pass the MSAL token through the YARP transform.
+  </>}
+  figurePrefix="bad"
+  figure="4 unexplained acronyms in one sentence is i+5 for a new developer"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    The web app does not call the main API directly. A request goes through these steps:
+
+    1. The web app calls a small API of its own, called a [Backend for Frontend (BFF)](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends?WT.mc_id=WDIT-MVP-33518)
+    2. Each call to the BFF first passes through a gateway that checks it, called [Azure API Management (APIM)](https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts?WT.mc_id=WDIT-MVP-33518)
+    3. The BFF gets an access token for the main API, using the [Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/en-us/entra/identity-platform/msal-overview?WT.mc_id=WDIT-MVP-33518)
+    4. The BFF adds the token to the request and forwards it to the main API, using a .NET library called [YARP](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/yarp-overview?WT.mc_id=WDIT-MVP-33518)
+  </>}
+  figurePrefix="good"
+  figure="The same design, with one new term per step, plain words around it, and a link for the next step"
+/>
+
+## How do you write at i+1?
+
+1. **Name your reader** - Write "a developer who knows ASP.NET but not Azure" at the top of your draft, and write for that one person
+2. **Add at most 1 new term per sentence** - Define it in plain words the first time, then use the same term every time after that
+3. **Explain the new with the known** - Tie the new idea to something the reader already uses, or to a short story
+4. **Link to prerequisites** - Link to a beginner guide for background knowledge, instead of explaining all of it inline
+5. **Test with a real reader** - Ask someone at the target level to read it aloud. Where they stop, you jumped too far
