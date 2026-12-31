@@ -13,7 +13,7 @@ lastUpdatedBy: Tiago Araújo [SSW]
 lastUpdatedByEmail: tiagov8@gmail.com
 redirects: []
 seoDescription: Test a responsive website's layout and usability on various devices
-  using Chrome DevTools' Device Mode and Mobile Emulation features.
+  using Chrome DevTools' Device Mode, then confirm on a real phone.
 title: Do you use Chrome DevTools Device Mode to design and test your mobile views?
 categories:
   - category: categories/design/rules-to-better-mobile-ui-ux.mdx
@@ -26,7 +26,7 @@ Making a responsive website work well on a mobile is not easy but with the right
 <endIntro />
 
 <imageEmbed
-  alt="Image"
+  alt="A website in a narrow desktop browser window, with DevTools open beside it"
   size="large"
   showBorder={false}
   figurePrefix="bad"
@@ -34,25 +34,30 @@ Making a responsive website work well on a mobile is not easy but with the right
   src="/uploads/rules/do-you-use-chrome-devtools-device-mode-to-design-and-test-your-mobile-views/bad-rules-testing-responsivewebsites.jpg"
 />
 
-
 <imageEmbed
-  alt="Image"
+  alt="The same website in Device Mode, shown at the size of an iPhone 6 screen"
   size="large"
   showBorder={false}
   figurePrefix="good"
-  figure="Using Device Mode & Mobile Emulation in Chrome"
+  figure="Using Device Mode in Chrome DevTools"
   src="/uploads/rules/do-you-use-chrome-devtools-device-mode-to-design-and-test-your-mobile-views/2015-02-16_17-44-01.jpg"
 />
 
+## How to test a responsive website with Device Mode
 
-#### How to test a responsive website with Chrome DevTools Device Mode
+Watch the video for an introduction, then follow the [Device Mode documentation](https://developer.chrome.com/docs/devtools/device-mode) for the current steps.
 
-1. Watch this video below
-2. Read the documentation on the [Chrome Developer Website.](https://developer.chrome.com/devtools/docs/device-mode)
+<youtubeEmbed
+  url="https://www.youtube.com/embed/FrAZWiMWRa4"
+  description={"Video: DevBytes - Chrome DevTools Device Mode"}
+/>
 
+## Confirm on a real phone
 
-<youtubeEmbed url="https://www.youtube.com/embed/FrAZWiMWRa4" description={"Additional resources:"} />
+Device Mode only approximates a phone. The page still runs on your computer, so some things, like the speed of a phone's processor, can't be fully simulated.
 
+Use Device Mode while you design and build, then check your important pages on a real phone before you release. [Remote debugging](https://developer.chrome.com/docs/devtools/remote-debugging) lets you inspect a page on an Android phone from your computer.
 
-- [Chrome Device Mode & Mobile Emulation](https://developer.chrome.com/devtools/docs/device-mode)
-- [CHRISPEDERICK.COM](http://chrispederick.com/work/web-developer/)
+## Additional resources
+
+* [Web Developer browser extension](https://chrispederick.com/work/web-developer/)
