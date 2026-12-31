@@ -10,39 +10,56 @@ lastUpdated: 2015-08-05 01:01:05+00:00
 lastUpdatedBy: Rebecca Liu
 lastUpdatedByEmail: RebeccaLiu@ssw.com.au
 redirects: []
-seoDescription: Designing mobile interfaces that cater to touch screens and varying
-  user experiences is crucial for a seamless user experience.
+seoDescription: Give people the same content on every device, and make it easy to use
+  by touch with bigger targets, no reliance on hover, and clear priorities.
 title: Do you design for touch interfaces?
 categories:
   - category: categories/design/rules-to-better-mobile-ui-ux.mdx
+related:
+  - rule: public/uploads/rules/responsive-design/rule.mdx
+  - rule: public/uploads/rules/hamburger-menu/rule.mdx
+  - rule: public/uploads/rules/do-you-use-chrome-devtools-device-mode-to-design-and-test-your-mobile-views/rule.mdx
 type: rule
 uri: do-you-design-for-touch-interfaces
 ---
 
-With the internet moving so fast into the world of mobile devices, it's important to design for a variety of platforms. Many websites these days have a unique mobile optimized site which is great for usability.
+You open a website on your phone to do something you do every day on your computer. The links are too small to tap, the menu only opens on hover, and the page you need is missing from the mobile version.
+
+A good mobile design gives people the same content on every device, and makes it easy to use by touch.
 
 <endIntro />
 
-Although mobile browsers are capable of rendering your normal website, some functionality does not carry across. Touch screens have no concept of "hover", so drop-down menus must open on tap. Screen real estate is limited and a finger is less precise than a mouse, so links and buttons need to be bigger. The WCAG 2.2 accessibility standard sets a [minimum target size of 24×24 CSS pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) (Level AA), with some exceptions, and [44×44 CSS pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) for its stricter Level AAA.
-
-The key thing to remember is that a mobile phone is a different device and have completely different use cases. EBay on a desktop can be used for a large variety of cases, including the creation of new bids, while EBay Mobile is primarily for checking activity while on the move. The focus of a mobile design for EBay centers on browsing, bidding and status updates for products - it doesn't need to cover all cases, just the right ones.
-
-True mobile interface design focuses that which is used on mobile and simplifies the process.
-
 <imageEmbed
-  alt="Image"
+  alt="TimePro on a phone in a desktop layout, with tiny calendar dates and an Add Timesheet button with its text cut off"
   size="large"
   showBorder={false}
   figurePrefix="bad"
-  figure="TimePro as it renders on mobile. It is near unusable!"
+  figure="A desktop layout squeezed onto a phone. The dates are tiny and the button text is cut off"
   src="/uploads/rules/do-you-design-for-touch-interfaces/TimePro-NotMobile.png"
 />
 
 <imageEmbed
-  alt="Image"
+  alt="TimePro on a phone, with each day shown as a full-width row with its hours and an arrow"
   size="large"
   showBorder={false}
   figurePrefix="good"
-  figure="TimePro designed for mobile."
+  figure="A layout designed for touch. Each day is a full-width row that is easy to tap"
   src="/uploads/rules/do-you-design-for-touch-interfaces/TimePro-Mobile.png"
 />
+
+## Keep the same content
+
+Don't build a separate, cut-down mobile site. People expect to do the same things on their phone as on their computer, and a second site is more work to keep up to date. Use one [responsive website](/responsive-design) that adapts to every screen.
+
+If a page feels too busy on a small screen, prioritize instead of removing:
+
+* **Put the most common tasks first** - People should see them without scrolling far
+* **Move less common items** - Put them further down the page or in a [menu](/hamburger-menu), where people can still find them
+
+## Design for touch
+
+* **Make targets big enough** - A finger is less precise than a mouse. The WCAG 2.2 accessibility standard sets a [minimum of 24×24 CSS pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) (Level AA), with some exceptions, and [44×44 CSS pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) for its stricter Level AAA
+* **Leave space between targets** - If links and buttons are too close together, people tap the wrong one
+* **Don't rely on hover** - Open menus on tap, and don't hide important information in tooltips that only appear on hover
+
+Then [test your design at different screen sizes](/do-you-use-chrome-devtools-device-mode-to-design-and-test-your-mobile-views) and on a real phone.
