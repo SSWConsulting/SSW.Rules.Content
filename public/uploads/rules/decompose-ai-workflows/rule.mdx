@@ -29,7 +29,7 @@ For each task, write down:
 * **Check** - How do you know the result is right?
 * **Fallback** - What happens when the AI is unsure or information is missing?
 
-If you cannot fill in one of these, you have found your next question for the customer. If the input depends on company documents or records, see [how to feed data to AI](/feed-data-to-ai).
+If you cannot fill in one of these, you have found your next [question for the customer](/prepare-questions-for-ai-discovery). If the input depends on company documents or records, see [how to feed data to AI](/feed-data-to-ai).
 
 ## Example
 
@@ -76,7 +76,7 @@ The AI will handle maintenance requests from start to finish.
 
 ## Keep the build simple
 
-Separate tasks do not always need separate models or agents. Start with the simplest version that passes your checks, and use normal code where a fixed rule is enough.
+Separate tasks do not always need separate models or agents. Start with the simplest version that passes your checks, and use normal code where a fixed rule is enough. If you do need more than one agent, [pick the right orchestration pattern](/ai-agent-orchestration-patterns).
 
 Split the work into separate AI calls when you need to check a result before the next step, or when tests show that a task needs a different model. Each extra call adds cost and delay, and can pass on an earlier mistake. Test the whole workflow as well as each task.
 
