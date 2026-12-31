@@ -20,6 +20,8 @@ authors:
     url: https://www.ssw.com.au/people/luke-cook
   - title: Lewis Toh
     url: https://www.ssw.com.au/people/lewis-toh
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
 guid: e6891815-5e9b-4626-a1f7-42f13ce53aec
 created: 2025-01-30T18:21:37+11:00
 
@@ -57,8 +59,8 @@ If the model gives wrong answers because it cannot see the right information, fi
 
 Public leaderboards are a good way to narrow the field before you spend time and money testing:
 
-* **[LMArena](https://lmarena.ai/)** - Ranks models by blind, head-to-head human votes
-* **[Artificial Analysis](https://artificialanalysis.ai/)** - Compares models on intelligence benchmarks, speed, and price
+* **[LMArena](https://lmarena.ai)** - Ranks models by blind, head-to-head human votes
+* **[Artificial Analysis](https://artificialanalysis.ai)** - Compares models on intelligence benchmarks, speed, and price
 
 Benchmarks only tell you how a model performs on someone else's tasks. Pick 2-3 candidates, then run them against real prompts from your application to see which one actually works best.
 
@@ -100,7 +102,7 @@ The largest model wrote the nicest show notes for our podcast, so we will use it
 
 These platforms let you call many models from different providers through one API, so switching models is a configuration change rather than a rewrite. Most also let you test model responses interactively in a browser with configurable parameters.
 
-### [OpenRouter](https://openrouter.ai/) (⭐ Recommended for Development)
+### [OpenRouter](https://openrouter.ai) (⭐ Recommended for Development)
 
 * **One API for hundreds of models** - OpenAI, Anthropic, Google, Meta, Mistral, DeepSeek, Qwen, and more
 * **OpenAI-compatible** - Works with the OpenAI SDK, so switching models is as simple as changing the model name
@@ -117,7 +119,7 @@ These platforms let you call many models from different providers through one AP
   figure=""
 />
 
-### [Microsoft Foundry](https://ai.azure.com/) (⭐ Recommended for Production)
+### [Microsoft Foundry](https://ai.azure.com) (⭐ Recommended for Production)
 
 Microsoft Foundry (formerly Azure AI Foundry) is the enterprise option for Azure-based solutions.
 
@@ -126,11 +128,11 @@ Microsoft Foundry (formerly Azure AI Foundry) is the enterprise option for Azure
 * Covers enterprise needs like data residency, private networking, content safety, and Azure billing
 * Enables fine-tuning and optimization for specific business needs
 
-### [Amazon Bedrock](https://aws.amazon.com/bedrock/)
+### [Amazon Bedrock](https://aws.amazon.com/bedrock)
 
 * The AWS equivalent of Microsoft Foundry, offering models from Anthropic, Meta, Mistral, Amazon, and more through one API
 * Built-in model evaluation to compare models on your own data
-* Use [Amazon SageMaker AI](https://aws.amazon.com/sagemaker/) instead only when you need to train or host your own models
+* Use [Amazon SageMaker AI](https://aws.amazon.com/sagemaker) instead only when you need to train or host your own models
 
 ### [Google Vertex AI Model Garden](https://cloud.google.com/model-garden)
 
@@ -141,8 +143,8 @@ Microsoft Foundry (formerly Azure AI Foundry) is the enterprise option for Azure
 If you want one API across providers but need more control than a hosted hub, use an AI gateway:
 
 * **[Vercel AI Gateway](https://vercel.com/ai-gateway)** - Hosted gateway with a single key for hundreds of models, and bring-your-own-key support
-* **[Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/)** - Adds caching, rate limiting, and analytics in front of your existing provider keys
-* **[LiteLLM](https://docs.litellm.ai/)** - Open-source proxy you host yourself, useful when requests must stay inside your own infrastructure
+* **[Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway)** - Adds caching, rate limiting, and analytics in front of your existing provider keys
+* **[LiteLLM](https://docs.litellm.ai)** - Open-source proxy you host yourself, useful when requests must stay inside your own infrastructure
 
 ### Other tools to compare models
 
@@ -155,7 +157,7 @@ If you want one API across providers but need more control than a hosted hub, us
 
 Browser tool which lets you test OpenAI model configurations and get associated code snippets. It has access to the latest OpenAI features first.
 
-#### [LM Studio](https://lmstudio.ai/) and [Ollama](https://ollama.com/)
+#### [LM Studio](https://lmstudio.ai) and [Ollama](https://ollama.com)
 
 Run open models locally. There is no cost per request, but the models you can run are limited by your hardware, and you need to download each model individually. Good for enterprise applications with high security needs, or for working offline.
 
