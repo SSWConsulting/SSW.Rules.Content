@@ -14,7 +14,7 @@ lastUpdatedByEmail: ChristianMWaite@ssw.com.au
 redirects:
 - dbas-do-you-check-your-sql-server-is-up-to-date
 seoDescription: Ensure your SQL Server remains up-to-date by manually checking its
-  version and installing service packs within a fortnight.
+  version and installing updates within a fortnight.
 title: DBAs - Do you check your SQL Server is up-to-date?
 categories:
   - category: categories/software-engineering/rules-to-better-sql-databases-admin.mdx
@@ -22,8 +22,17 @@ type: rule
 uri: check-your-sql-server-is-up-to-date
 ---
 
-Most patches are for security. SQL Slammer showed that it's no good waiting a month before you decide to install a service pack. I would say wait one week and then install the service pack (maximum delay should be 2 weeks)
-
-* Manually check your server using  **@@version**
+Most patches are for security. SQL Slammer showed that it's no good waiting a month before you decide to install an update. Wait 1 week and then install it (maximum delay should be 2 weeks).
 
 <endIntro />
+
+Microsoft no longer releases service packs for SQL Server 2017 and later, so look for cumulative updates (CUs) and security updates (GDRs) instead. See [Microsoft's servicing models for SQL Server](https://learn.microsoft.com/en-us/troubleshoot/sql/releases/servicing-models-sql-server).
+
+1. Run this on each server to get its build number:
+
+   ```sql
+   SELECT @@VERSION;
+   ```
+
+2. Compare the build number with [Microsoft's list of the latest SQL Server updates](https://learn.microsoft.com/en-us/troubleshoot/sql/releases/download-and-install-latest-updates). To check several servers at once, paste their build numbers into the [SQL Server version and build lookup](https://quorumproof.com/tools/sql-server-versions), which also shows when support ends
+3. Install the update that matches your version
