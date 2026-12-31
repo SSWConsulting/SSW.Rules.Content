@@ -1,0 +1,93 @@
+---
+type: rule
+title: Do you only use AI for work you can check?
+seoDescription: Before you rely on AI output, make sure someone can tell whether it is right. If you can't check it, get an expert who can.
+guid: f78effdf-1eef-4c1a-8c46-3cc9936ac213
+uri: only-use-ai-for-work-you-can-check
+created: 2026-12-24T04:28:10.000Z
+authors:
+  - title: Ian Hoffman
+    url: https://www.ssw.com.au/people/ian-hoffman
+related:
+  - rule: public/uploads/rules/check-your-ai-writing/rule.mdx
+  - rule: public/uploads/rules/avoid-automation-bias/rule.mdx
+  - rule: public/uploads/rules/avoid-ai-hallucinations/rule.mdx
+  - rule: public/uploads/rules/ai-tools-voice-translations/rule.mdx
+categories:
+  - category: categories/artificial-intelligence/rules-to-better-ai.mdx
+archivedreason: null
+isArchived: false
+---
+
+Imagine using AI to translate a contract into a language you don't speak. The result reads well, but you can't tell whether a clause changed meaning. Code you can't read and reports on subjects you don't know have the same problem.
+
+Only use AI for work you can check. If you can't check it, get someone who can before anyone relies on it.
+
+<endIntro />
+
+## How do you know if you can check it?
+
+Ask yourself: "If this was wrong, how would I find out?" You need a real answer for the type of work:
+
+* **Writing** - You can compare each claim with a source, or with what you know about the subject
+* **Code** - You can explain what it does, and test the cases where it could fail
+* **Translation** - You read both languages well enough to compare them
+
+"It looks right" doesn't count. AI sounds just as confident when it's wrong.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    A marketer asks AI to write a technical spec for a database migration and sends it to the developers. It reads well, but it names a tool the team doesn't use and skips the rollback plan.
+  </>}
+  figurePrefix="bad"
+  figure="Bad example - The marketer can't tell that key details are wrong"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    A developer asks AI to draft the same spec, then checks each step against the real system and adds the rollback plan before sending it.
+  </>}
+  figurePrefix="good"
+  figure="Good example - The developer knows the subject well enough to check it"
+/>
+
+## What if you can't check it?
+
+Don't send it to a client, publish it, or ship it yet. You have 3 options:
+
+* **Get an expert to check it** - Tell them AI did the work, and which parts you're unsure about. For a translation, ask a fluent speaker
+* **Do less with AI** - Keep the parts you can check, and leave the rest to someone who knows the subject
+* **Learn enough to check it** - This takes longer, but you'll be able to check the next one too. See [Do you use AI to enhance your craft?](/use-ai-to-enhance-your-craft)
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    I don't know SQL, so I asked AI to write the query for the sales report and sent the numbers to the client.
+  </>}
+  figurePrefix="bad"
+  figure="Bad example - Nobody checked that the numbers are right"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    I don't know SQL, so I asked AI to write the query for the sales report. Then I asked a developer to check it before I sent the numbers to the client.
+  </>}
+  figurePrefix="good"
+  figure="Good example - Someone who knows SQL checked the work"
+/>
+
+## Is there an exception?
+
+Only for low-risk internal content, where a mistake is cheap and easy to fix. [Show that AI helped](/indicate-ai-helped), and say what you couldn't check.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    Here's the gist of that Japanese blog post for our team chat. 🤖 AI translated it and I don't read Japanese, so please don't quote it.
+  </>}
+  figurePrefix="good"
+  figure="Good example - Internal, low risk, and clear about what is unchecked"
+/>
