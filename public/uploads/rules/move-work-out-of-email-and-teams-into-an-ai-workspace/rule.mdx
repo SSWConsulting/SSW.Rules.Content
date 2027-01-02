@@ -1,0 +1,62 @@
+---
+type: rule
+title: Do you move recurring work and approvals out of Email and Teams into a governed AI workspace?
+uri: move-work-out-of-email-and-teams-into-an-ai-workspace
+categories:
+  - category: categories/communication/rules-to-better-communication.mdx
+authors:
+  - title: Knox Hart
+    url: 'https://github.com/Tailor-AUS'
+related:
+  - rule: public/uploads/rules/do-not-bury-your-headline/rule.mdx
+  - rule: public/uploads/rules/less-is-more/rule.mdx
+  - rule: public/uploads/rules/f-shaped-pattern/rule.mdx
+guid: e91f2a64-3b8d-4c15-a742-9c6d8e104b53
+seoDescription: Stop trapping engineering decisions, evidence, and AI agent handovers inside Email and Teams threads—move recurring work into a Thread-scoped, human-gated workspace.
+created: 2026-12-12T10:36:00.000Z
+---
+
+Email and Microsoft Teams were designed for human messages, not for coordinating multi-agent engineering work, auditable approvals, or living source documents.
+
+When teams run delivery through inboxes and chat channels, context fragments across reply chains, AI agents cannot safely verify what was approved, and people spend hours chasing status instead of making decisions.
+
+<endIntro />
+
+### Why Email and Teams break down in the AI era
+
+* **Buried decisions** – Critical sign-offs ("Approved", "Done", "Checked by xxx") get lost inside long reply chains with no link to the exact document revision or commit SHA they approved.
+* **No context boundary** – Forwarding an email thread or adding someone to a Teams channel leaks unrelated history instead of exposing only the governed workstream.
+* **Agents cannot act safely on chat chatter** – Unstructured messages mix casual discussion with binding instructions, making it unsafe for AI agents to know what is authoritative.
+
+### The modern rule: Keep Email and Teams at the edge
+
+Treat Email and Teams as **read-only inputs** and **draft-only outbound channels**, while moving active work into a structured, human-gated workspace (such as a dedicated Intelligence Loom):
+
+1. **One Thread per workstream** – Keep source documents, transcripts, working drafts, and AI agent runs anchored to the same Thread with verifiable citations.
+2. **Replace "Reply Done" threads with 1-click Decision Cards** – When human authority is required, surface a structured card with cited evidence, an Impact Check, and explicit **Approve / Reject / Request Changes** actions.
+3. **Freeze approvals as immutable records** – Lock each approved milestone (SHA, evidence, approver, timestamp) so downstream work builds on proven ground rather than memory.
+4. **Collaborate across organisations via governed Seams** – Share only the specific project workstream across company boundaries instead of creating sprawl in guest Teams channels and CC lists.
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    * Engineering status lives in a 40-message Teams thread.
+    * Architecture rulings sit in three separate Outlook emails with different CC lists.
+    * "Checked by Bob" is a screenshot pasted into chat with no link to the tested commit.
+    * AI agents cannot tell which decision is current or which draft is superseded.
+  </>}
+  figurePrefix="bad"
+  figure="Decisions, evidence, and approvals scattered across Email and Teams"
+/>
+
+<boxEmbed
+  style="greybox"
+  body={<>
+    * Inbound client emails are ingested read-only into the project Thread as cited sources.
+    * Agents run inside scoped lanes, verify changes independently, and stop at human gates.
+    * Reviewers open one Decision Card showing the Impact Check, linked evidence, and exact commit SHA, then click **Approve** to lock the milestone.
+    * Outbound client replies are staged as drafts in the reviewer's mailbox—never sent automatically.
+  </>}
+  figurePrefix="good"
+  figure="Structured Threads, 1-click human Decision Cards, immutable approvals, and Email kept strictly at the edge"
+/>
